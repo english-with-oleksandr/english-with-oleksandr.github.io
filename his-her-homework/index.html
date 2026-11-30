@@ -43,10 +43,14 @@
 .house.wait .door{border-color:var(--accent);animation:breathe 1.4s ease-in-out infinite}
 .house.nope{animation:nope .45s}
 .tray{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:56px}
+@media (max-width:560px){.tray{min-height:114px;align-content:flex-start}}
 .tile{min-height:52px;min-width:72px;padding:6px 14px;font-size:24px;font-weight:700;background:var(--card);color:var(--ink);
   border:2px solid var(--line);border-radius:14px;box-shadow:0 4px 0 var(--line)}
 .tile.sel{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);box-shadow:0 7px 0 var(--accent)}
 .tile.gone{display:none}
+#houses .tile{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
+#houses .tile.moving{cursor:grabbing;z-index:10;box-shadow:0 12px 20px #0003;transition:none}
+.house.over .door{border-color:var(--accent);background:var(--this)}
 .status{min-height:1.5em;font-size:17px;text-align:center;margin:8px 0}
 .status.ok{color:var(--ok);font-weight:600}.status.bad{color:var(--bad)}
 @keyframes breathe{50%{transform:scale(1.04)}}
@@ -173,7 +177,7 @@
 </div>
 
 <h2>Завдання 1. Чий будиночок?</h2>
-<p>Натисни слово внизу, а потім — будиночок, до якого воно пасує.</p>
+<p>Перетягни слово до будиночка, до якого воно пасує. Можна й так: натисни слово, а потім — будиночок.</p>
 <div class="card" id="houses">
   <div class="houses">
     <button class="house" data-pos="my" data-answer="I, my."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/me.jpg" alt=""><b lang="en">I</b></span><span class="door" lang="en"></span></button>
@@ -210,35 +214,35 @@
 <h2>Завдання 3. Склади речення</h2>
 <p>Подивись, чия це річ. Натискай слова по черзі й склади речення. Обережно: є зайві слова! Потім <b>напиши речення в зошит</b>.</p>
 <div class="build">
-  <div class="card sent" data-words="This is his car" data-extra="her my" data-answer="This is his car.">
+  <div class="card sent" data-words="This is his car" data-extra="her its" data-answer="This is his car.">
     <span class="n">1</span>
     <div class="pics"><img class="icon art" src="../img/art/boy.jpg" alt=""><img class="icon art thing" src="../img/art/car.jpg" alt=""></div>
     <div class="slots" lang="en"></div>
     <div class="pool" lang="en"></div>
     <div class="result"></div>
   </div>
-  <div class="card sent" data-words="This is her bag" data-extra="his my" data-answer="This is her bag.">
+  <div class="card sent" data-words="This is her bag" data-extra="his its" data-answer="This is her bag.">
     <span class="n">2</span>
     <div class="pics"><img class="icon art" src="../img/art/girl.jpg" alt=""><img class="icon art thing" src="../img/art/bag.jpg" alt=""></div>
     <div class="slots" lang="en"></div>
     <div class="pool" lang="en"></div>
     <div class="result"></div>
   </div>
-  <div class="card sent" data-words="This is his book" data-extra="her my" data-answer="This is his book.">
+  <div class="card sent" data-words="This is his book" data-extra="her its" data-answer="This is his book.">
     <span class="n">3</span>
     <div class="pics"><img class="icon art" src="../img/art/boy.jpg" alt=""><img class="icon art thing" src="../img/art/book.jpg" alt=""></div>
     <div class="slots" lang="en"></div>
     <div class="pool" lang="en"></div>
     <div class="result"></div>
   </div>
-  <div class="card sent" data-words="This is her doll" data-extra="his my" data-answer="This is her doll.">
+  <div class="card sent" data-words="This is her doll" data-extra="his its" data-answer="This is her doll.">
     <span class="n">4</span>
     <div class="pics"><img class="icon art" src="../img/art/girl.jpg" alt=""><img class="icon art thing" src="../img/art/doll.jpg" alt=""></div>
     <div class="slots" lang="en"></div>
     <div class="pool" lang="en"></div>
     <div class="result"></div>
   </div>
-  <div class="card sent" data-words="This is his ball" data-extra="her my" data-answer="This is his ball.">
+  <div class="card sent" data-words="This is his ball" data-extra="her its" data-answer="This is his ball.">
     <span class="n">5</span>
     <div class="pics"><img class="icon art" src="../img/art/boy.jpg" alt=""><img class="icon art thing" src="../img/art/ball.jpg" alt=""></div>
     <div class="slots" lang="en"></div>
@@ -249,7 +253,7 @@
 </div>
 <p>Помилився в зошиті? Нічого страшного — виправ і напиши речення ще раз.</p>
 
-<footer>Для батьків: у завданнях 1 і 2 неправильний вибір трясеться (у завданні 2 картинку можна перетягнути або просто натиснути на власника) — це підказка, спробуйте ще раз. У завданні 3 зайві слова — <i lang="en">my</i> і «чужий» займенник; складене речення дитина переписує в зошит. Якщо вибирає <i lang="en">my</i> — спитайте: «Чия це річ? Хлопчика чи дівчинки?» 🔊 — запис британської вимови.</footer>
+<footer>Для батьків: у завданнях 1 і 2 неправильний вибір трясеться (у завданні 2 картинку можна перетягнути або просто натиснути на власника) — це підказка, спробуйте ще раз. У завданні 3 зайві слова — «чужий» займенник і <i lang="en">its</i> (про тварину); складене речення дитина переписує в зошит. Якщо вибирає не те слово — спитайте: «Чия це річ? Хлопчика чи дівчинки?» 🔊 — запис британської вимови.</footer>
 </main>
 <script src="../site.js"></script>
 <script>
@@ -269,13 +273,15 @@ function status(box, text, kind) {
   let sel = null, done = 0, first = 0;
   const missed = new Set();
   tiles.forEach(t => t.addEventListener('click', () => {
+    if (t.dataset.dragged) { delete t.dataset.dragged; return; }
     tiles.forEach(x => x.classList.remove('sel'));
     sel = sel === t ? null : t;
     if (sel) sel.classList.add('sel');
     houses.forEach(h => h.classList.toggle('wait', !!sel && !h.classList.contains('full')));
     status(box, sel ? 'Тепер натисни будиночок 🏠' : '');
   }));
-  houses.forEach(h => h.addEventListener('click', () => {
+  houses.forEach(h => h.addEventListener('click', () => place(h)));
+  function place(h) {
     if (h.classList.contains('full')) return;
     if (!sel) { status(box, 'Спершу натисни слово внизу 👇'); return; }
     if (sel.textContent !== h.dataset.pos) {
@@ -292,6 +298,37 @@ function status(box, text, kind) {
     status(box, done === houses.length
       ? '🎉 Готово! З першої спроби: ' + first + ' з ' + houses.length
       : '✅ ' + h.dataset.answer.replace(', ', ' → ').replace('.', '') + '   Зроблено: ' + done + ' з ' + houses.length, 'ok');
+  }
+
+  // Перетягування пальцем чи мишкою; короткий дотик без руху — звичайне натискання.
+  const houseAt = (x, y) => document.elementsFromPoint(x, y).map(e => e.closest('.house')).find(h => h && !h.classList.contains('full'));
+  tiles.forEach(t => t.addEventListener('pointerdown', e => {
+    if (t.disabled) return;
+    const sx = e.clientX, sy = e.clientY;
+    let moved = false, over = null;
+    t.setPointerCapture(e.pointerId);
+    const move = ev => {
+      const dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 10) return;
+      moved = true; t.classList.add('moving'); t.style.transform = `translate(${dx}px,${dy}px)`;
+      const h = houseAt(ev.clientX, ev.clientY);
+      if (h !== over) { over?.classList.remove('over'); over = h; over?.classList.add('over'); }
+    };
+    const up = ev => {
+      t.removeEventListener('pointermove', move); t.removeEventListener('pointerup', up); t.removeEventListener('pointercancel', up);
+      over?.classList.remove('over');
+      t.classList.remove('moving'); t.style.transform = '';
+      if (!moved) return;
+      t.dataset.dragged = '1';
+      setTimeout(() => delete t.dataset.dragged, 400);
+      const h = ev.type === 'pointerup' && houseAt(ev.clientX, ev.clientY);
+      if (!h) return;
+      tiles.forEach(x => x.classList.remove('sel'));
+      sel = t;
+      place(h);
+      if (sel) { sel.classList.remove('sel'); sel = null; houses.forEach(x => x.classList.remove('wait')); }
+    };
+    t.addEventListener('pointermove', move); t.addEventListener('pointerup', up); t.addEventListener('pointercancel', up);
   }));
 })();
 
@@ -304,7 +341,7 @@ function status(box, text, kind) {
   let i = 0, first = 0, missed = false, busy = false, cur = rounds[0];
   const show = () => {
     cur = rounds[i];
-    thing.src = '../img/art/' + cur.thing + '.jpg'; thing.hidden = false;
+    thing.src = '../img/art/' + cur.thing + '.jpg'; thing.style.visibility = '';
     said.innerHTML = cur.say.replace(` ${cur.pos} `, ` <b>${cur.pos}</b> `);
   };
   hear.addEventListener('click', () => speak(cur.say));
@@ -320,7 +357,7 @@ function status(box, text, kind) {
     if (!missed) first++;
     missed = false;
     o.querySelector('.shelf').insertAdjacentHTML('beforeend', `<img src="../img/art/${cur.thing}.jpg" alt="">`);
-    thing.hidden = true;
+    thing.style.visibility = 'hidden';
     speak(cur.say);
     i++;
     if (i === rounds.length) { status(box, '🎉 Готово! З першої спроби: ' + first + ' з ' + rounds.length, 'ok'); return; }
@@ -355,7 +392,7 @@ function status(box, text, kind) {
   show();
 })();
 
-// Завдання 3: скласти речення з плиток; зайві — другий займенник і my.
+// Завдання 3: скласти речення з плиток; зайві — другий займенник і its (my не беремо: на картинці дитина могла б сказати це сама).
 (() => {
   const cards = [...document.querySelectorAll('.sent')];
   const score = document.querySelector('.build .score');
