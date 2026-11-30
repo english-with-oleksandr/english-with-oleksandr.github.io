@@ -56,7 +56,11 @@
 .sort{display:flex;flex-direction:column;align-items:center;gap:12px}
 .sort .now{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
 .sort .now .icon.art{height:110px}
-.said{min-height:1.6em;font-size:22px;font-weight:600;text-align:center}
+.said{min-height:1.6em;font-size:28px;font-weight:700;text-align:center}
+#thing.drag{height:110px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 4px 0 var(--line);border:2px solid var(--line);position:relative;z-index:5}
+#thing.moving{cursor:grabbing;box-shadow:0 12px 20px #0003;transition:none}
+#thing.back{transition:transform .25s}
+.owner.over{border-color:var(--accent);background:var(--this)}
 .said b{color:var(--that-ink)}
 .owners{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
 .owner{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink)}
@@ -180,7 +184,7 @@
 </div>
 
 <h2>Завдання 2. Ben, Anna чи собачка Venya?</h2>
-<p>Натисни 🔊 і послухай. Чия це річ? Натисни на того, чия вона.</p>
+<p>Прочитай речення. Чия це річ? <b>Перетягни картинку</b> до того, чия вона (або натисни на нього).</p>
 <div class="card sort" id="sort">
   <div class="rounds" hidden>
     <span data-say="This is her bike." data-pos="her" data-thing="bike"></span>
@@ -190,8 +194,8 @@
     <span data-say="This is its car." data-pos="its" data-thing="car"></span>
     <span data-say="This is her book." data-pos="her" data-thing="book"></span>
   </div>
-  <div class="now"><img class="icon art" id="thing" src="../img/art/bike.jpg" alt=""><button class="say" id="hear">🔊 Послухай</button></div>
-  <div class="said" id="said" lang="en"></div>
+  <div class="now"><div class="said" id="said" lang="en"></div><button class="say" id="hear" aria-label="Послухати">🔊</button></div>
+  <img class="icon art drag" id="thing" src="../img/art/bike.jpg" alt="" draggable="false">
   <div class="owners">
     <button class="owner" data-pos="his"><img class="icon art" src="../img/art/boy.jpg" alt=""><b lang="en">Ben</b><span class="shelf"></span></button>
     <button class="owner" data-pos="her"><img class="icon art" src="../img/art/girl.jpg" alt=""><b lang="en">Anna</b><span class="shelf"></span></button>
@@ -258,7 +262,7 @@
 </div>
 <p>Помилився? Нічого страшного — виправ у зошиті й напиши речення ще раз.</p>
 
-<footer>Для батьків: у завданнях 1 і 2 неправильний вибір трясеться — це підказка, спробуйте ще раз. У завданні 3 дитина пише в зошит усе речення, а не одне слово; після «Перевір себе» звірте зошит разом. Якщо дитина пише <i lang="en">my</i> — спитайте: «Чия це річ? Хлопчика чи дівчинки?» 🔊 — запис британської вимови.</footer>
+<footer>Для батьків: у завданнях 1 і 2 неправильний вибір трясеться (у завданні 2 картинку можна перетягнути або просто натиснути на власника) — це підказка, спробуйте ще раз. У завданні 3 дитина пише в зошит усе речення, а не одне слово; після «Перевір себе» звірте зошит разом. Якщо дитина пише <i lang="en">my</i> — спитайте: «Чия це річ? Хлопчика чи дівчинки?» 🔊 — запис британської вимови.</footer>
 </main>
 <script src="../site.js"></script>
 <script>
@@ -304,35 +308,63 @@ function status(box, text, kind) {
   }));
 })();
 
-// Завдання 2: послухати речення й віднести річ до власника.
+// Завдання 2: прочитати речення й перетягнути річ до власника (або натиснути на власника).
 (() => {
   const box = document.getElementById('sort');
   const rounds = [...box.querySelectorAll('.rounds span')].map(s => s.dataset);
   const owners = [...box.querySelectorAll('.owner')];
   const thing = document.getElementById('thing'), said = document.getElementById('said'), hear = document.getElementById('hear');
-  let i = 0, first = 0, missed = false, busy = false;
-  let cur = rounds[0];
-  const show = () => { cur = rounds[i]; thing.src = '../img/art/' + cur.thing + '.jpg'; said.textContent = ''; };
+  let i = 0, first = 0, missed = false, busy = false, cur = rounds[0];
+  const show = () => {
+    cur = rounds[i];
+    thing.src = '../img/art/' + cur.thing + '.jpg'; thing.hidden = false;
+    said.innerHTML = cur.say.replace(` ${cur.pos} `, ` <b>${cur.pos}</b> `);
+  };
   hear.addEventListener('click', () => speak(cur.say));
-  owners.forEach(o => o.addEventListener('click', () => {
+
+  function drop(o) {
     if (busy || i >= rounds.length) return;
-    const r = rounds[i];
-    if (o.dataset.pos !== r.pos) {
+    if (o.dataset.pos !== cur.pos) {
       missed = true; shake(o);
-      status(box, 'Спробуй ще раз 🙂 Натисни 🔊 ще раз.', 'bad');
+      status(box, 'Спробуй ще раз 🙂', 'bad');
       return;
     }
     busy = true;
     if (!missed) first++;
     missed = false;
-    o.querySelector('.shelf').insertAdjacentHTML('beforeend', `<img src="../img/art/${r.thing}.jpg" alt="">`);
-    said.innerHTML = r.say.replace(` ${r.pos} `, ` <b>${r.pos}</b> `);
-    speak(r.say);
+    o.querySelector('.shelf').insertAdjacentHTML('beforeend', `<img src="../img/art/${cur.thing}.jpg" alt="">`);
+    thing.hidden = true;
+    speak(cur.say);
     i++;
     if (i === rounds.length) { status(box, '🎉 Готово! З першої спроби: ' + first + ' з ' + rounds.length, 'ok'); return; }
     status(box, '✅ Так! Зроблено: ' + i + ' з ' + rounds.length, 'ok');
-    setTimeout(() => { show(); speak(cur.say); busy = false; }, 2200);
-  }));
+    setTimeout(() => { show(); busy = false; }, 1600);
+  }
+  owners.forEach(o => o.addEventListener('click', () => drop(o)));
+
+  // Перетягування пальцем чи мишкою.
+  const ownerAt = (x, y) => document.elementsFromPoint(x, y).map(e => e.closest('.owner')).find(Boolean);
+  thing.addEventListener('pointerdown', e => {
+    if (busy) return;
+    e.preventDefault();
+    const sx = e.clientX, sy = e.clientY;
+    let over = null;
+    thing.setPointerCapture(e.pointerId);
+    thing.classList.remove('back'); thing.classList.add('moving');
+    const move = ev => {
+      thing.style.transform = `translate(${ev.clientX - sx}px,${ev.clientY - sy}px)`;
+      const o = ownerAt(ev.clientX, ev.clientY);
+      if (o !== over) { over?.classList.remove('over'); over = o; over?.classList.add('over'); }
+    };
+    const up = ev => {
+      thing.removeEventListener('pointermove', move); thing.removeEventListener('pointerup', up); thing.removeEventListener('pointercancel', up);
+      over?.classList.remove('over');
+      thing.classList.remove('moving'); thing.classList.add('back'); thing.style.transform = '';
+      const o = ev.type === 'pointerup' && ownerAt(ev.clientX, ev.clientY);
+      if (o) drop(o);
+    };
+    thing.addEventListener('pointermove', move); thing.addEventListener('pointerup', up); thing.addEventListener('pointercancel', up);
+  });
   show();
 })();
 
