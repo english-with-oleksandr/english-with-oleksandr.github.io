@@ -155,7 +155,7 @@
 <p>Як у класі: видно першу літеру. Знаєш слово — натисни на картинку. Не знаєш — натисни «Ще літера».</p>
 <div class="card guess" id="guess">
   <div class="rounds" hidden>
-    <span data-word="rollerblades"></span><span data-word="toys"></span><span data-word="winner"></span><span data-word="train"></span><span data-word="prize"></span>
+    <span data-word="rollerblades"></span><span data-word="toys"></span><span data-word="winner"></span><span data-word="robot"></span><span data-word="prize"></span>
   </div>
   <div class="letters" lang="en"></div>
   <button class="more">🔤 Ще літера</button>
@@ -168,8 +168,8 @@
 <p>Прочитай речення вголос. Натисни «Сховати» і <b>напиши речення в зошит з пам'яті</b>. Потім натисни «Перевір себе».</p>
 <div class="copy">
   <div class="card"><span class="n">1</span><img class="icon art" src="../img/art/toys.jpg" alt=""><div class="line" lang="en">They're our toys.</div><div class="btns"><button class="say" aria-label="Послухати" data-say="They're our toys.">🔊</button><button class="check">🙈 Сховати</button></div></div>
-  <div class="card"><span class="n">2</span><img class="icon art" src="../img/art/cat.jpg" alt=""><div class="line" lang="en">The cat is fast.</div><div class="btns"><button class="say" aria-label="Послухати" data-say="The cat is fast.">🔊</button><button class="check">🙈 Сховати</button></div></div>
-  <div class="card"><span class="n">3</span><img class="icon art" src="../img/art/slow.jpg" alt=""><div class="line" lang="en">It is slow.</div><div class="btns"><button class="say" aria-label="Послухати" data-say="It is slow.">🔊</button><button class="check">🙈 Сховати</button></div></div>
+  <div class="card"><span class="n">2</span><img class="icon art" src="../img/art/prize.jpg" alt=""><div class="line" lang="en">Here is your prize.</div><div class="btns"><button class="say" aria-label="Послухати" data-say="Here is your prize.">🔊</button><button class="check">🙈 Сховати</button></div></div>
+  <div class="card"><span class="n">3</span><img class="icon art" src="../img/art/new-ball.jpg" alt=""><div class="line" lang="en">The ball is new.</div><div class="btns"><button class="say" aria-label="Послухати" data-say="The ball is new.">🔊</button><button class="check">🙈 Сховати</button></div></div>
   <div class="card"><span class="n">4</span><img class="icon art" src="../img/art/winner.jpg" alt=""><div class="line" lang="en">We are the winners!</div><div class="btns"><button class="say" aria-label="Послухати" data-say="We are the winners!">🔊</button><button class="check">🙈 Сховати</button></div></div>
 </div>
 <p>Помилився в зошиті? Нічого страшного — виправ і напиши речення ще раз.</p>
@@ -219,7 +219,7 @@ const mix = (a, bad) => { a = a.slice(); do { for (let i = a.length - 1; i > 0; 
 (() => {
   const box = document.getElementById('guess');
   const words = [...box.querySelectorAll('.rounds span')].map(s => s.dataset.word);
-  const all = ['toys', 'rollerblades', 'train', 'slow', 'fast', 'winner', 'prize'];
+  const all = ['toys', 'rollerblades', 'winner', 'prize', 'robot', 'kite', 'cat'];
   const letters = box.querySelector('.letters'), more = box.querySelector('.more'), choices = box.querySelector('.choices');
   const result = box.querySelector('.result'), score = box.querySelector('.score');
   let i = 0, open = 1, first = 0, missed = false, busy = false;
@@ -230,9 +230,7 @@ const mix = (a, bad) => { a = a.slice(); do { for (let i = a.length - 1; i > 0; 
   };
   const show = () => {
     const w = words[i]; open = 1; missed = false;
-    // На картинці toys видно іграшковий паровозик — toys і train разом не показуємо.
-    const clash = { toys: 'train', train: 'toys' };
-    const opts = mix([w, ...mix(all.filter(x => x !== w && x !== clash[w])).slice(0, 2)]);
+    const opts = mix([w, ...mix(all.filter(x => x !== w)).slice(0, 2)]);
     choices.innerHTML = opts.map(o => `<button class="choice pick" data-w="${o}"><img src="../img/art/${o}.jpg" alt=""></button>`).join('');
     result.textContent = ''; result.className = 'result';
     draw();
