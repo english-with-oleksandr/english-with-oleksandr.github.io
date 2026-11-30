@@ -15,6 +15,9 @@
 .words .ua{color:var(--muted);font-size:16px}
 .note{background:var(--this);border-color:var(--this-ink)}
 .note b{color:var(--this-ink)}
+.who{display:flex;align-items:flex-end;justify-content:center;gap:6px}
+.quiz .q .who .icon.art{height:96px}
+.quiz .q .who .icon.art.thing{height:66px}
 .seq{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:nowrap}
 .quiz .q .seq .icon.art{height:56px;border-radius:8px}
 .seq .qm{font-size:34px;font-weight:700;color:var(--accent);min-width:40px;text-align:center}
@@ -103,22 +106,31 @@
   <p class="score"></p>
 </div>
 
-<h2>Завдання 2. What comes next?</h2>
-<p>Що далі? Подивись на ряд картинок і вибери, яка йде наступною.</p>
+<h2>Завдання 2. Чия це річ?</h2>
+<p>Повторюємо минулий урок: хлопчик — <b lang="en">his</b>, дівчинка — <b lang="en">her</b>, собачка — <b lang="en">its</b>. Вибери слово.</p>
 <div class="quiz">
-  <div class="card q" data-answer="rollerblades">
-    <div class="seq"><img class="icon art" src="../img/art/toys.jpg" alt=""><img class="icon art" src="../img/art/rollerblades.jpg" alt=""><img class="icon art" src="../img/art/toys.jpg" alt=""><span class="qm">?</span></div>
-    <div class="choices"><button class="choice pick" aria-label="потяг"><img src="../img/art/train.jpg" alt=""></button><button class="choice pick" aria-label="ролики" data-ok><img src="../img/art/rollerblades.jpg" alt=""></button></div>
+  <div class="card q" data-answer="This is his car.">
+    <div class="who"><img class="icon art" src="../img/art/boy.jpg" alt=""><img class="icon art thing" src="../img/art/car.jpg" alt=""></div>
+    <div class="ask" lang="en">This is ___ car.</div>
+    <div class="choices"><button class="choice word" lang="en" data-ok>his</button><button class="choice word" lang="en">her</button><button class="choice word" lang="en">its</button></div>
     <div class="result"></div>
   </div>
-  <div class="card q" data-answer="train">
-    <div class="seq"><img class="icon art" src="../img/art/train.jpg" alt=""><img class="icon art" src="../img/art/prize.jpg" alt=""><img class="icon art" src="../img/art/prize.jpg" alt=""><span class="qm">?</span></div>
-    <div class="choices"><button class="choice pick" aria-label="потяг" data-ok><img src="../img/art/train.jpg" alt=""></button><button class="choice pick" aria-label="приз"><img src="../img/art/prize.jpg" alt=""></button></div>
+  <div class="card q" data-answer="This is her doll.">
+    <div class="who"><img class="icon art" src="../img/art/girl.jpg" alt=""><img class="icon art thing" src="../img/art/doll.jpg" alt=""></div>
+    <div class="ask" lang="en">This is ___ doll.</div>
+    <div class="choices"><button class="choice word" lang="en">his</button><button class="choice word" lang="en" data-ok>her</button><button class="choice word" lang="en">its</button></div>
     <div class="result"></div>
   </div>
-  <div class="card q" data-answer="fast">
-    <div class="seq"><img class="icon art" src="../img/art/slow.jpg" alt=""><img class="icon art" src="../img/art/fast.jpg" alt=""><img class="icon art" src="../img/art/slow.jpg" alt=""><span class="qm">?</span></div>
-    <div class="choices"><button class="choice pick" aria-label="повільний"><img src="../img/art/slow.jpg" alt=""></button><button class="choice pick" aria-label="швидкий" data-ok><img src="../img/art/fast.jpg" alt=""></button></div>
+  <div class="card q" data-answer="This is its ball.">
+    <div class="who"><img class="icon art" src="../img/art/dog.jpg" alt=""><img class="icon art thing" src="../img/art/ball.jpg" alt=""></div>
+    <div class="ask" lang="en">This is ___ ball.</div>
+    <div class="choices"><button class="choice word" lang="en">his</button><button class="choice word" lang="en">her</button><button class="choice word" lang="en" data-ok>its</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="This is her book.">
+    <div class="who"><img class="icon art" src="../img/art/girl.jpg" alt=""><img class="icon art thing" src="../img/art/book.jpg" alt=""></div>
+    <div class="ask" lang="en">This is ___ book.</div>
+    <div class="choices"><button class="choice word" lang="en">his</button><button class="choice word" lang="en" data-ok>her</button><button class="choice word" lang="en">its</button></div>
     <div class="result"></div>
   </div>
   <p class="score"></p>
@@ -127,9 +139,9 @@
 <h2>Завдання 3. Slow or fast?</h2>
 <p>Повільний чи швидкий? Вибери слово.</p>
 <div class="quiz">
-  <div class="card q" data-answer="The elephant is slow.">
-    <img class="icon art" src="../img/art/elephant.jpg" alt="">
-    <div class="ask" lang="en">The elephant is …</div>
+  <div class="card q" data-answer="It is slow.">
+    <img class="icon art" src="../img/art/slow.jpg" alt="">
+    <div class="ask" lang="en">It is …</div>
     <div class="choices"><button class="choice word" lang="en" data-ok>slow</button><button class="choice word" lang="en">fast</button></div>
     <div class="result"></div>
   </div>
