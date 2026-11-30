@@ -35,15 +35,15 @@
 .roof{display:block;width:100%;height:38px;background:var(--roof1);clip-path:polygon(50% 0,100% 100%,0 100%)}
 .house:nth-child(2) .roof{background:var(--roof2)}.house:nth-child(3) .roof{background:var(--roof3)}
 .house:nth-child(4) .roof{background:var(--roof4)}.house:nth-child(5) .roof{background:var(--roof5)}
-.walls{width:88%;background:var(--card);border:1px solid var(--line);border-top:0;display:flex;flex-direction:column;align-items:center;padding:6px 4px;gap:4px}
+.walls{width:calc(100% - 12px);background:var(--card);border:1px solid var(--line);border-top:0;display:flex;flex-direction:column;align-items:center;padding:6px 4px;gap:4px}
 .walls .icon.art{height:86px;border-radius:8px}
 .walls b{font-size:26px;line-height:1.1}
-.door{width:88%;min-height:56px;border:2px dashed var(--muted);border-top:0;border-radius:0 0 12px 12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.door{width:calc(100% - 12px);min-height:56px;border:2px dashed var(--muted);border-top:0;border-radius:0 0 12px 12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
 .house.full .door{border-style:solid;border-color:var(--ok);color:var(--ok);background:var(--this)}
 .house.wait .door{border-color:var(--accent);animation:breathe 1.4s ease-in-out infinite}
 .house.nope{animation:nope .45s}
 .tray{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:56px}
-@media (max-width:560px){.tray{min-height:114px;align-content:flex-start}}
+@media (max-width:560px){.tray{min-height:102px;align-content:flex-start}}
 .tile{min-height:52px;min-width:72px;padding:6px 14px;font-size:24px;font-weight:700;background:var(--card);color:var(--ink);
   border:2px solid var(--line);border-radius:14px;box-shadow:0 4px 0 var(--line)}
 .tile.sel{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);box-shadow:0 7px 0 var(--accent)}
@@ -51,7 +51,7 @@
 #houses .tile{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
 #houses .tile.moving{cursor:grabbing;z-index:10;box-shadow:0 12px 20px #0003;transition:none}
 .house.over .door{border-color:var(--accent);background:var(--this)}
-.status{min-height:1.5em;font-size:17px;text-align:center;margin:8px 0}
+.status{min-height:1.5em;font-size:17px;text-align:center;margin:4px 0 0}
 .status.ok{color:var(--ok);font-weight:600}.status.bad{color:var(--bad)}
 @keyframes breathe{50%{transform:scale(1.04)}}
 @keyframes nope{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
@@ -71,27 +71,29 @@
 .owner .icon.art{height:90px}
 .owner b{font-size:20px}
 .owner.nope{animation:nope .45s;border-color:var(--bad)}
-.shelf{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:44px}
+.shelf{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:40px}
 .shelf img{width:40px;height:40px;border-radius:6px}
 
 /* Завдання 3 — склади речення */
 .build{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:12px 0}
-.sent{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.sent .n{font-weight:700;color:var(--muted)}
+.sent{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative;padding:12px}
+.sent .n{position:absolute;left:14px;top:10px;font-weight:700;color:var(--muted)}
 .sent .pics{display:flex;align-items:flex-end;gap:6px}
 .sent .pics .icon.art{height:96px}
 .sent .pics .icon.art.thing{height:70px}
-.sent .slots{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;min-height:52px}
-.sent .slot{display:inline-flex;min-width:64px;min-height:48px;border-bottom:3px dashed var(--muted)}
+.sent .slots{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;min-height:46px}
+.sent .slot{display:inline-flex;min-width:52px;min-height:44px;border:2px dashed var(--muted);border-radius:12px}
+.sent .slot.full{min-width:0;min-height:0}
 .sent .slot.next{border-color:var(--accent)}
 .sent .slot.full{border-color:transparent}
-.sent .dot{font-size:26px;font-weight:700}
-.sent .pool{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:52px}
+.sent .dot{font-size:26px;font-weight:700;line-height:1}
+.sent .pool{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.sent .tile{min-width:0;min-height:44px;padding:4px 12px;font-size:21px;box-shadow:0 3px 0 var(--line)}
+.sent .result{min-height:1.4em;font-size:16px;margin:0}
+.sent .pool .result{min-height:0;align-self:center}
 .sent .slot .tile{box-shadow:none;background:var(--this);color:var(--this-ink);border-color:var(--this-ink)}
 .sent .tile.nope{animation:nope .45s;border-color:var(--bad);color:var(--bad)}
-.sent .tile.ghost{visibility:hidden}
 .sent.done{border-color:var(--ok)}
-.sent.done .pool{display:none}
 .result{text-align:center}
 @media (max-width:560px){
   .row{grid-template-columns:64px 1fr auto;gap:8px 12px}
@@ -99,17 +101,26 @@
   .row .text{grid-column:1/-1}
   .row .say{grid-row:1;grid-column:3}
   .houses{gap:4px}
-  .roof{height:26px}
-  .walls{width:94%;padding:4px 2px}
+  .roof{height:24px}
+  .walls{width:calc(100% - 6px);padding:4px 2px}
   .walls .icon.art{height:54px}
   .walls b{font-size:19px}
-  .door{width:94%;min-height:46px;font-size:16px}
-  .tile{min-width:60px;font-size:21px}
-  .owner .icon.art{height:70px}
+  .door{width:calc(100% - 6px);min-height:44px;font-size:16px}
+  #houses .tile{min-width:58px;font-size:21px;min-height:46px;padding:4px 10px}
+  .sort{gap:8px}
+  .said{font-size:24px}
+  #thing.drag{height:90px}
+  .owner{padding:8px 4px;gap:4px}
+  .owner .icon.art{height:64px}
   .owner b{font-size:17px}
+  .shelf{min-height:34px}
   .shelf img{width:32px;height:32px}
   .build{grid-template-columns:1fr}
-  .sent .slot{min-width:52px}
+  .sent .pics .icon.art{height:72px}
+  .sent .pics .icon.art.thing{height:52px}
+  .sent .slot{min-width:46px;min-height:42px}
+  .sent .pool{gap:5px}
+  .sent .tile{font-size:18px;padding:4px 8px;min-height:42px}
 }
 @media (prefers-color-scheme: dark){
   .walls .icon.art,.owner .icon.art{box-shadow:none;margin:0}
@@ -407,22 +418,24 @@ function status(box, text, kind) {
     let next = 0, missed = false;
     const mark = () => slots.forEach((s, k) => s.classList.toggle('next', k === next));
     mark();
+    // Висота місця для плиток фіксується: плитки зникають, а картка не змінює висоту.
+    const keep = () => { pool.style.minHeight = ''; pool.style.minHeight = pool.offsetHeight + 'px'; };
+    requestAnimationFrame(keep); addEventListener('resize', () => { if (!card.classList.contains('done')) keep(); });
     pool.addEventListener('click', e => {
       const t = e.target.closest('.tile');
-      if (!t || t.classList.contains('ghost') || next >= words.length) return;
+      if (!t || next >= words.length) return;
       if (t.textContent !== words[next]) {
         missed = true; shake(t);
         result.textContent = 'Спробуй ще раз 🙂'; result.className = 'result bad';
         return;
       }
-      const ghost = t.cloneNode(true); ghost.classList.add('ghost'); t.replaceWith(ghost);
       slots[next].appendChild(t); slots[next++].classList.add('full');
       result.textContent = ''; mark();
       if (next < words.length) return;
       card.classList.add('done');
-      pool.querySelectorAll('.tile').forEach(x => x.classList.add('ghost'));
+      // Місце плиток лишається тієї ж висоти — сторінка не стрибає.
+      pool.innerHTML = '<p class="result ok">✅ Тепер напиши речення в зошит ✏️</p>';
       speak(card.dataset.answer);
-      result.textContent = '✅ Тепер напиши речення в зошит ✏️'; result.className = 'result ok';
       done++; if (!missed) first++;
       score.textContent = done === cards.length
         ? '🎉 Готово! З першої спроби: ' + first + ' з ' + cards.length
