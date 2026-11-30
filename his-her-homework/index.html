@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>My, your, his, her, its: тренуємося · English with Oleksandr</title>
+<meta name="description" content="2 клас, додаткове завдання: коли my, your, his, her, its — пояснення з перекладом, будиночки, чия це річ, напиши про нього чи про неї.">
+<link rel="stylesheet" href="../style.css">
+<style>
+:root{--roof1:#ff8787;--roof2:#74c0fc;--roof3:#8ce99a;--roof4:#ffd43b;--roof5:#b197fc}
+
+.notebook{background:var(--that);border-color:var(--that-ink)}
+.notebook b{color:var(--that-ink)}
+
+/* Пояснення */
+.rows{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.row{display:grid;grid-template-columns:84px 150px 1fr auto;gap:14px;align-items:center;margin:0}
+.row .icon.art{height:80px}
+.row .pair{font-size:26px;font-weight:700;white-space:nowrap}
+.row .pair b{color:var(--that-ink)}
+.row .pair small{display:block;font-size:15px;font-weight:400;color:var(--muted);white-space:normal}
+.row .en{font-size:20px;font-weight:600;line-height:1.3}
+.row .ua{color:var(--muted);font-size:16px}
+.key{background:var(--this);border-color:var(--this-ink)}
+.key b{color:var(--this-ink)}
+.key ol{margin:6px 0 0;padding-left:22px}
+.key li{margin:6px 0}
+.bad-good{white-space:nowrap}
+.bad-good s{color:var(--bad)}
+
+/* Завдання 1 — будиночки */
+.houses{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.house{display:flex;flex-direction:column;align-items:center;cursor:pointer;background:none;border:0;padding:0;color:var(--ink)}
+.roof{display:block;width:100%;height:38px;background:var(--roof1);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.house:nth-child(2) .roof{background:var(--roof2)}.house:nth-child(3) .roof{background:var(--roof3)}
+.house:nth-child(4) .roof{background:var(--roof4)}.house:nth-child(5) .roof{background:var(--roof5)}
+.walls{width:88%;background:var(--card);border:1px solid var(--line);border-top:0;display:flex;flex-direction:column;align-items:center;padding:6px 4px;gap:4px}
+.walls .icon.art{height:86px;border-radius:8px}
+.walls b{font-size:26px;line-height:1.1}
+.door{width:88%;min-height:56px;border:2px dashed var(--muted);border-top:0;border-radius:0 0 12px 12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.house.full .door{border-style:solid;border-color:var(--ok);color:var(--ok);background:var(--this)}
+.house.wait .door{border-color:var(--accent);animation:breathe 1.4s ease-in-out infinite}
+.house.nope{animation:nope .45s}
+.tray{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:56px}
+.tile{min-height:52px;min-width:72px;padding:6px 14px;font-size:24px;font-weight:700;background:var(--card);color:var(--ink);
+  border:2px solid var(--line);border-radius:14px;box-shadow:0 4px 0 var(--line)}
+.tile.sel{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);box-shadow:0 7px 0 var(--accent)}
+.tile.gone{display:none}
+.status{min-height:1.5em;font-size:17px;text-align:center;margin:8px 0}
+.status.ok{color:var(--ok);font-weight:600}.status.bad{color:var(--bad)}
+@keyframes breathe{50%{transform:scale(1.04)}}
+@keyframes nope{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+
+/* Завдання 2 — Ben, Anna чи Venya */
+.sort{display:flex;flex-direction:column;align-items:center;gap:12px}
+.sort .now{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.sort .now .icon.art{height:110px}
+.said{min-height:1.6em;font-size:22px;font-weight:600;text-align:center}
+.said b{color:var(--that-ink)}
+.owners{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.owner{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink)}
+.owner .icon.art{height:90px}
+.owner b{font-size:20px}
+.owner.nope{animation:nope .45s;border-color:var(--bad)}
+.shelf{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:44px}
+.shelf img{width:40px;height:40px;border-radius:6px}
+
+/* Завдання 3 — напиши про нього / про неї */
+.write{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:12px 0}
+.write .card{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.write .n{font-weight:700;color:var(--muted)}
+.write .pics{display:flex;align-items:flex-end;gap:6px}
+.write .pics .icon.art{height:96px}
+.write .pics .icon.art.thing{height:70px}
+.bubble{position:relative;background:var(--this);border:2px solid var(--this-ink);border-radius:16px;padding:6px 14px;font-size:20px;font-weight:600}
+.write .task{font-size:16px;color:var(--muted)}
+.write .gapline{font-size:21px;font-weight:600}
+.write .gapline i{display:inline-block;min-width:56px;border-bottom:2px dashed var(--muted)}
+.check{border:2px solid var(--line);background:var(--card);color:var(--accent);border-radius:12px;min-height:44px;padding:4px 12px;font-size:16px}
+.reveal{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:600;color:var(--ok)}
+.reveal[hidden]{display:none}
+.example{border:2px solid var(--this-ink)}
+.example .tag{font-size:14px;font-weight:700;color:var(--this-ink);text-transform:uppercase;letter-spacing:.05em}
+
+@media (max-width:560px){
+  .row{grid-template-columns:64px 1fr auto;gap:8px 12px}
+  .row .icon.art{height:64px}
+  .row .text{grid-column:1/-1}
+  .row .say{grid-row:1;grid-column:3}
+  .houses{gap:4px}
+  .roof{height:26px}
+  .walls{width:94%;padding:4px 2px}
+  .walls .icon.art{height:54px}
+  .walls b{font-size:19px}
+  .door{width:94%;min-height:46px;font-size:16px}
+  .tile{min-width:60px;font-size:21px}
+  .owner .icon.art{height:70px}
+  .owner b{font-size:17px}
+  .shelf img{width:32px;height:32px}
+  .write{grid-template-columns:1fr}
+}
+@media (prefers-color-scheme: dark){
+  .walls .icon.art,.owner .icon.art{box-shadow:none;margin:0}
+  .shelf img{background:#fffaf0}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="site"><b>English with Oleksandr</b> · 2 клас</header>
+
+<h1>My, your, his, her, its: тренуємося!</h1>
+<p class="lead">Додаткове завдання до уроку <b lang="en">His or her?</b> (Fly High 2, стор. 51).</p>
+
+<div class="card notebook">
+  <p><b>Знадобиться звичайний зошит у лінію і ручка</b> (не робочий зошит Fly High) — для завдання 3. Увімкніть звук. Разом 15–20 хвилин.</p>
+</div>
+
+<h2>Коли яке слово?</h2>
+<p>Ці слова відповідають на питання <b>«чий? чия? чиє?»</b>. Натисни 🔊 і повтори вголос.</p>
+<div class="rows">
+  <div class="card row">
+    <img class="icon art" src="../img/art/me.jpg" alt="">
+    <div class="pair" lang="en">I → <b>my</b><small lang="uk">я → мій, моя, моє</small></div>
+    <div class="text"><div class="en" lang="en">This is my bag.</div><div class="ua">Це моя сумка.</div></div>
+    <button class="say" aria-label="Послухати" data-say="This is my bag.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/you.jpg" alt="">
+    <div class="pair" lang="en">you → <b>your</b><small lang="uk">ти → твій, твоя, твоє</small></div>
+    <div class="text"><div class="en" lang="en">This is your book.</div><div class="ua">Це твоя книжка.</div></div>
+    <button class="say" aria-label="Послухати" data-say="This is your book.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/boy.jpg" alt="">
+    <div class="pair" lang="en">he → <b>his</b><small lang="uk">він → його (хлопчик, тато, дідусь)</small></div>
+    <div class="text"><div class="en" lang="en">This is his kite.</div><div class="ua">Це його повітряний змій.</div></div>
+    <button class="say" aria-label="Послухати" data-say="This is his kite.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/girl.jpg" alt="">
+    <div class="pair" lang="en">she → <b>her</b><small lang="uk">вона → її (дівчинка, мама, бабуся)</small></div>
+    <div class="text"><div class="en" lang="en">This is her bike.</div><div class="ua">Це її велосипед.</div></div>
+    <button class="say" aria-label="Послухати" data-say="This is her bike.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/dog.jpg" alt="">
+    <div class="pair" lang="en">it → <b>its</b><small lang="uk">воно → його / її (тварина)</small></div>
+    <div class="text"><div class="en" lang="en">This is its ball.</div><div class="ua">Це мʼячик собачки.</div></div>
+    <button class="say" aria-label="Послухати" data-say="This is its ball.">🔊</button>
+  </div>
+</div>
+
+<div class="card key">
+  <b>Для батьків — головне:</b>
+  <ol>
+    <li><b lang="en">his</b> чи <b lang="en">her</b> — дивимося, <b>чия</b> це річ, а не яка вона. Річ хлопчика — <i lang="en">his</i>, річ дівчинки — <i lang="en">her</i>. Тому <i lang="en">his doll</i> (лялька хлопчика) і <i lang="en">her car</i> (машинка дівчинки) — правильно.</li>
+    <li>Українською «мій / моя / моє» змінюється від речі. Англійською — ні: <i lang="en">my bag, my book, my kite</i> — завжди <i lang="en">my</i>. Так само <i lang="en">your, his, her</i>.</li>
+    <li>Про тварину кажемо не <i lang="en">his</i> чи <i lang="en">her</i>, а <i lang="en">its</i>: <i lang="en">This is its ball.</i> — Це мʼячик собачки.</li>
+    <li>Діти плутають «він» і «його»: <span class="bad-good" lang="en"><s>He bike</s> → His bike</span>, <span class="bad-good" lang="en"><s>She bag</s> → Her bag</span>.</li>
+  </ol>
+</div>
+
+<h2>Завдання 1. Чий будиночок?</h2>
+<p>Натисни слово внизу, а потім — будиночок, до якого воно пасує.</p>
+<div class="card" id="houses">
+  <div class="houses">
+    <button class="house" data-pos="my" data-answer="I, my."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/me.jpg" alt=""><b lang="en">I</b></span><span class="door" lang="en"></span></button>
+    <button class="house" data-pos="your" data-answer="you, your."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/you.jpg" alt=""><b lang="en">you</b></span><span class="door" lang="en"></span></button>
+    <button class="house" data-pos="his" data-answer="he, his."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/boy.jpg" alt=""><b lang="en">he</b></span><span class="door" lang="en"></span></button>
+    <button class="house" data-pos="her" data-answer="she, her."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/girl.jpg" alt=""><b lang="en">she</b></span><span class="door" lang="en"></span></button>
+    <button class="house" data-pos="its" data-answer="it, its."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/dog.jpg" alt=""><b lang="en">it</b></span><span class="door" lang="en"></span></button>
+  </div>
+  <div class="tray" lang="en"><button class="tile">her</button><button class="tile">my</button><button class="tile">its</button><button class="tile">his</button><button class="tile">your</button></div>
+  <p class="status"></p>
+</div>
+
+<h2>Завдання 2. Ben, Anna чи собачка Venya?</h2>
+<p>Натисни 🔊 і послухай. Чия це річ? Натисни на того, чия вона.</p>
+<div class="card sort" id="sort">
+  <div class="rounds" hidden>
+    <span data-say="This is her bike." data-pos="her" data-thing="bike"></span>
+    <span data-say="This is his robot." data-pos="his" data-thing="robot"></span>
+    <span data-say="This is its ball." data-pos="its" data-thing="ball"></span>
+    <span data-say="This is his doll." data-pos="his" data-thing="doll"></span>
+    <span data-say="This is its car." data-pos="its" data-thing="car"></span>
+    <span data-say="This is her book." data-pos="her" data-thing="book"></span>
+  </div>
+  <div class="now"><img class="icon art" id="thing" src="../img/art/bike.jpg" alt=""><button class="say" id="hear">🔊 Послухай</button></div>
+  <div class="said" id="said" lang="en"></div>
+  <div class="owners">
+    <button class="owner" data-pos="his"><img class="icon art" src="../img/art/boy.jpg" alt=""><b lang="en">Ben</b><span class="shelf"></span></button>
+    <button class="owner" data-pos="her"><img class="icon art" src="../img/art/girl.jpg" alt=""><b lang="en">Anna</b><span class="shelf"></span></button>
+    <button class="owner" data-pos="its"><img class="icon art" src="../img/art/dog.jpg" alt=""><b lang="en">Venya</b><span class="shelf"></span></button>
+  </div>
+  <p class="status"></p>
+</div>
+
+<h2>Завдання 3. Скажи про нього чи про неї</h2>
+<p>Діти кажуть про свої речі <b lang="en">my</b>. А ти розкажи про них: <b lang="en">his</b> чи <b lang="en">her</b>? Натисни 🔊, <b>напиши речення в зошит</b>, потім натисни «Перевір себе».</p>
+<div class="write">
+  <div class="card example">
+    <span class="tag">Приклад</span>
+    <div class="pics"><img class="icon art" src="../img/art/girl.jpg" alt=""><img class="icon art thing" src="../img/art/doll.jpg" alt=""></div>
+    <div class="bubble" lang="en">Anna: “This is my doll.”</div>
+    <button class="say" aria-label="Послухати" data-say="This is my doll.">🔊</button>
+    <div class="reveal"><span lang="en">This is her doll.</span><button class="say" aria-label="Послухати" data-say="This is her doll.">🔊</button></div>
+  </div>
+  <div class="card">
+    <span class="n">1</span>
+    <div class="pics"><img class="icon art" src="../img/art/boy.jpg" alt=""><img class="icon art thing" src="../img/art/car.jpg" alt=""></div>
+    <div class="bubble" lang="en">Ben: “This is my car.”</div>
+    <button class="say" aria-label="Послухати" data-say="This is my car.">🔊</button>
+    <div class="gapline" lang="en">This is <i></i> car.</div>
+    <button class="check">👀 Перевір себе</button>
+    <div class="reveal" hidden><span lang="en">This is his car.</span><button class="say" aria-label="Послухати" data-say="This is his car.">🔊</button></div>
+  </div>
+  <div class="card">
+    <span class="n">2</span>
+    <div class="pics"><img class="icon art" src="../img/art/girl.jpg" alt=""><img class="icon art thing" src="../img/art/bag.jpg" alt=""></div>
+    <div class="bubble" lang="en">Anna: “This is my bag.”</div>
+    <button class="say" aria-label="Послухати" data-say="This is my bag.">🔊</button>
+    <div class="gapline" lang="en">This is <i></i> bag.</div>
+    <button class="check">👀 Перевір себе</button>
+    <div class="reveal" hidden><span lang="en">This is her bag.</span><button class="say" aria-label="Послухати" data-say="This is her bag.">🔊</button></div>
+  </div>
+  <div class="card">
+    <span class="n">3</span>
+    <div class="pics"><img class="icon art" src="../img/art/boy.jpg" alt=""><img class="icon art thing" src="../img/art/doll.jpg" alt=""></div>
+    <div class="bubble" lang="en">Ben: “This is my doll.”</div>
+    <button class="say" aria-label="Послухати" data-say="This is my doll.">🔊</button>
+    <div class="gapline" lang="en">This is <i></i> doll.</div>
+    <button class="check">👀 Перевір себе</button>
+    <div class="reveal" hidden><span lang="en">This is his doll.</span><button class="say" aria-label="Послухати" data-say="This is his doll.">🔊</button></div>
+  </div>
+  <div class="card">
+    <span class="n">4</span>
+    <div class="pics"><img class="icon art" src="../img/art/girl.jpg" alt=""><img class="icon art thing" src="../img/art/car.jpg" alt=""></div>
+    <div class="bubble" lang="en">Anna: “This is my car.”</div>
+    <button class="say" aria-label="Послухати" data-say="This is my car.">🔊</button>
+    <div class="gapline" lang="en">This is <i></i> car.</div>
+    <button class="check">👀 Перевір себе</button>
+    <div class="reveal" hidden><span lang="en">This is her car.</span><button class="say" aria-label="Послухати" data-say="This is her car.">🔊</button></div>
+  </div>
+  <div class="card">
+    <span class="n">5</span>
+    <div class="pics"><img class="icon art" src="../img/art/boy.jpg" alt=""><img class="icon art thing" src="../img/art/bag.jpg" alt=""></div>
+    <div class="bubble" lang="en">Ben: “This is my bag.”</div>
+    <button class="say" aria-label="Послухати" data-say="This is my bag.">🔊</button>
+    <div class="gapline" lang="en">This is <i></i> bag.</div>
+    <button class="check">👀 Перевір себе</button>
+    <div class="reveal" hidden><span lang="en">This is his bag.</span><button class="say" aria-label="Послухати" data-say="This is his bag.">🔊</button></div>
+  </div>
+</div>
+<p>Помилився? Нічого страшного — виправ у зошиті й напиши речення ще раз.</p>
+
+<footer>Для батьків: у завданнях 1 і 2 неправильний вибір трясеться — це підказка, спробуйте ще раз. У завданні 3 дитина пише в зошит усе речення, а не одне слово; після «Перевір себе» звірте зошит разом. Якщо дитина пише <i lang="en">my</i> — спитайте: «Чия це річ? Хлопчика чи дівчинки?» 🔊 — запис британської вимови.</footer>
+</main>
+<script src="../site.js"></script>
+<script>
+function shake(el) {
+  el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope');
+  el.addEventListener('animationend', () => el.classList.remove('nope'), { once: true });
+}
+function status(box, text, kind) {
+  const s = box.querySelector('.status');
+  s.textContent = text; s.className = 'status ' + (kind || '');
+}
+
+// Завдання 1: вибрати слово, потім будиночок.
+(() => {
+  const box = document.getElementById('houses');
+  const tiles = [...box.querySelectorAll('.tile')], houses = [...box.querySelectorAll('.house')];
+  let sel = null, done = 0, first = 0;
+  const missed = new Set();
+  tiles.forEach(t => t.addEventListener('click', () => {
+    tiles.forEach(x => x.classList.remove('sel'));
+    sel = sel === t ? null : t;
+    if (sel) sel.classList.add('sel');
+    houses.forEach(h => h.classList.toggle('wait', !!sel && !h.classList.contains('full')));
+    status(box, sel ? 'Тепер натисни будиночок 🏠' : '');
+  }));
+  houses.forEach(h => h.addEventListener('click', () => {
+    if (h.classList.contains('full')) return;
+    if (!sel) { status(box, 'Спершу натисни слово внизу 👇'); return; }
+    if (sel.textContent !== h.dataset.pos) {
+      missed.add(sel.textContent); shake(h);
+      status(box, 'Спробуй ще раз 🙂', 'bad');
+      return;
+    }
+    h.classList.add('full'); h.querySelector('.door').textContent = h.dataset.pos;
+    sel.classList.remove('sel'); sel.classList.add('gone'); sel.disabled = true;
+    if (!missed.has(sel.textContent)) first++;
+    sel = null; done++;
+    houses.forEach(x => x.classList.remove('wait'));
+    speak(h.dataset.answer);
+    status(box, done === houses.length
+      ? '🎉 Готово! З першої спроби: ' + first + ' з ' + houses.length
+      : '✅ ' + h.dataset.answer.replace(', ', ' → ').replace('.', '') + '   Зроблено: ' + done + ' з ' + houses.length, 'ok');
+  }));
+})();
+
+// Завдання 2: послухати речення й віднести річ до власника.
+(() => {
+  const box = document.getElementById('sort');
+  const rounds = [...box.querySelectorAll('.rounds span')].map(s => s.dataset);
+  const owners = [...box.querySelectorAll('.owner')];
+  const thing = document.getElementById('thing'), said = document.getElementById('said'), hear = document.getElementById('hear');
+  let i = 0, first = 0, missed = false, busy = false;
+  let cur = rounds[0];
+  const show = () => { cur = rounds[i]; thing.src = '../img/art/' + cur.thing + '.jpg'; said.textContent = ''; };
+  hear.addEventListener('click', () => speak(cur.say));
+  owners.forEach(o => o.addEventListener('click', () => {
+    if (busy || i >= rounds.length) return;
+    const r = rounds[i];
+    if (o.dataset.pos !== r.pos) {
+      missed = true; shake(o);
+      status(box, 'Спробуй ще раз 🙂 Натисни 🔊 ще раз.', 'bad');
+      return;
+    }
+    busy = true;
+    if (!missed) first++;
+    missed = false;
+    o.querySelector('.shelf').insertAdjacentHTML('beforeend', `<img src="../img/art/${r.thing}.jpg" alt="">`);
+    said.innerHTML = r.say.replace(` ${r.pos} `, ` <b>${r.pos}</b> `);
+    speak(r.say);
+    i++;
+    if (i === rounds.length) { status(box, '🎉 Готово! З першої спроби: ' + first + ' з ' + rounds.length, 'ok'); return; }
+    status(box, '✅ Так! Зроблено: ' + i + ' з ' + rounds.length, 'ok');
+    setTimeout(() => { show(); speak(cur.say); busy = false; }, 2200);
+  }));
+  show();
+})();
+
+// Завдання 3: відповідь схована до «Перевір себе».
+document.querySelectorAll('.write .check').forEach(b => b.addEventListener('click', () => {
+  const r = b.nextElementSibling;
+  r.hidden = !r.hidden;
+  b.textContent = r.hidden ? '👀 Перевір себе' : '🙈 Сховати';
+  if (!r.hidden) speak(r.querySelector('[data-say]').dataset.say);
+}));
+</script>
+</body>
+</html>
