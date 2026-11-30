@@ -15,7 +15,7 @@
 
 /* Пояснення */
 .rows{display:flex;flex-direction:column;gap:10px;margin:12px 0}
-.row{display:grid;grid-template-columns:84px 150px 1fr auto;gap:14px;align-items:center;margin:0}
+.row{display:grid;grid-template-columns:96px 150px 1fr auto;gap:14px;align-items:center;margin:0}
 .row .icon.art{height:80px}
 .row .pair{font-size:26px;font-weight:700;white-space:nowrap}
 .row .pair b{color:var(--that-ink)}
@@ -96,8 +96,8 @@
 .sent.done{border-color:var(--ok)}
 .result{text-align:center}
 @media (max-width:560px){
-  .row{grid-template-columns:64px 1fr auto;gap:8px 12px}
-  .row .icon.art{height:64px}
+  .row{grid-template-columns:72px 1fr auto;gap:8px 12px}
+  .row .icon.art{height:60px}
   .row .text{grid-column:1/-1}
   .row .say{grid-row:1;grid-column:3}
   .houses{gap:4px}
@@ -124,6 +124,7 @@
 }
 @media (prefers-color-scheme: dark){
   .walls .icon.art,.owner .icon.art{box-shadow:none;margin:0}
+  .row .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
   .shelf img{background:#fffaf0}
 }
 @media (prefers-reduced-motion: reduce){
