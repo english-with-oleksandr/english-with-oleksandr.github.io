@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Toys, slow, fast: тренуємося · English with Oleksandr</title>
+<meta name="description" content="2 клас, додаткове завдання: They're our toys — пояснення з перекладом, розплутай слово, вгадай слово, прочитай і напиши.">
+<link rel="stylesheet" href="../style.css">
+<style>
+.notebook{background:var(--that);border-color:var(--that-ink)}
+.notebook b{color:var(--that-ink)}
+
+/* Пояснення */
+.rows{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.row{display:grid;grid-template-columns:96px 170px 1fr auto;gap:14px;align-items:center;margin:0}
+.row .icon.art{height:80px}
+.row .pair{font-size:24px;font-weight:700}
+.row .pair b{color:var(--that-ink)}
+.row .pair small{display:block;font-size:15px;font-weight:400;color:var(--muted)}
+.row .en{font-size:20px;font-weight:600;line-height:1.3}
+.row .ua{color:var(--muted);font-size:16px}
+.key{background:var(--this);border-color:var(--this-ink)}
+.key b{color:var(--this-ink)}
+.key ol{margin:6px 0 0;padding-left:22px}
+.key li{margin:6px 0}
+.key s{color:var(--bad)}
+
+/* Плитки */
+.tile{min-height:48px;min-width:48px;padding:4px 12px;font-size:24px;font-weight:700;background:var(--card);color:var(--ink);
+  border:2px solid var(--line);border-radius:14px;box-shadow:0 3px 0 var(--line)}
+.tile.nope{animation:nope .45s;border-color:var(--bad);color:var(--bad)}
+@keyframes nope{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+
+/* Завдання 1 — розплутай слово */
+.spell{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:12px 0}
+.task{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:12px}
+.task .icon.art{height:96px}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;min-height:50px;align-items:center}
+.slot{display:inline-flex;min-width:44px;min-height:46px;border:2px dashed var(--muted);border-radius:12px}
+.slot.next{border-color:var(--accent)}
+.slot.full{border:0;min-width:0;min-height:0}
+.slot .tile{box-shadow:none;background:var(--this);color:var(--this-ink);border-color:var(--this-ink)}
+.pool{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.task .result{min-height:1.4em;font-size:16px;margin:0}
+.task.done{border-color:var(--ok)}
+
+/* Завдання 2 — вгадай слово */
+.guess{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.letters{display:flex;gap:6px;justify-content:center;flex-wrap:nowrap;min-height:52px}
+.letters span{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:48px;border-bottom:3px solid var(--muted);font-size:28px;font-weight:700}
+.more{border:2px solid var(--line);background:var(--card);color:var(--accent);border-radius:12px;min-height:44px;padding:4px 14px;font-size:17px}
+.guess .choices{gap:6px}
+.guess .choice.pick img{height:64px}
+.guess .result{min-height:1.5em}
+
+/* Завдання 3 — прочитай, сховай, напиши */
+.copy{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:12px 0}
+.copy .card{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.copy .n{font-weight:700;color:var(--muted)}
+.copy .icon.art{height:90px}
+.copy .line{font-size:24px;font-weight:700;min-height:1.4em}
+.copy .line.covered{visibility:hidden}
+.copy .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.check{border:2px solid var(--line);background:var(--card);color:var(--accent);border-radius:12px;min-height:44px;padding:4px 12px;font-size:16px}
+
+@media (max-width:560px){
+  .row{grid-template-columns:72px 1fr auto;gap:8px 12px}
+  .row .icon.art{height:60px}
+  .row .text{grid-column:1/-1}
+  .row .say{grid-row:1;grid-column:3}
+  .spell,.copy{grid-template-columns:1fr}
+  .task .icon.art{height:72px}
+  .tile{font-size:21px;min-width:42px;min-height:44px;padding:4px 9px}
+  .slot{min-width:40px;min-height:44px}
+  .guess .choice.pick img{height:52px}
+  .letters{gap:3px}
+  .letters span{min-width:22px;font-size:22px;height:44px}
+  .copy .line{font-size:21px}
+}
+@media (prefers-color-scheme: dark){
+  .row .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="site"><b>English with Oleksandr</b> · 2 клас</header>
+
+<h1>Toys, slow, fast: тренуємося!</h1>
+<p class="lead">Додаткове завдання до уроку <b lang="en">They're our toys</b> (Fly High 2, стор. 52).</p>
+
+<div class="card notebook">
+  <p><b>Знадобиться звичайний зошит у лінію і ручка</b> (не робочий зошит Fly High) — у завданнях 1 і 3 дитина пише в зошит. Увімкніть звук. Разом 15–20 хвилин.</p>
+</div>
+
+<h2>Коли що кажемо?</h2>
+<p>Натисни 🔊 і повтори вголос.</p>
+<div class="rows">
+  <div class="card row">
+    <img class="icon art" src="../img/art/toys.jpg" alt="">
+    <div class="pair" lang="en"><b>They're</b><small lang="uk">= They are — вони, це (про багато речей)</small></div>
+    <div class="text"><div class="en" lang="en">They're our toys.</div><div class="ua">Це наші іграшки.</div></div>
+    <button class="say" aria-label="Послухати" data-say="They're our toys.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/rollerblades.jpg" alt="">
+    <div class="pair" lang="en"><b>my</b> / <b>our</b><small lang="uk">мій, мої — коли моє; наш, наші — коли спільне</small></div>
+    <div class="text"><div class="en" lang="en">They're my rollerblades.</div><div class="ua">Це мої ролики.</div></div>
+    <button class="say" aria-label="Послухати" data-say="They're my rollerblades.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/slow.jpg" alt="">
+    <div class="pair" lang="en"><b>slow</b><small lang="uk">повільний</small></div>
+    <div class="text"><div class="en" lang="en">The old car is slow.</div><div class="ua">Стара машина повільна.</div></div>
+    <button class="say" aria-label="Послухати" data-say="The old car is slow.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/fast.jpg" alt="">
+    <div class="pair" lang="en"><b>fast</b><small lang="uk">швидкий</small></div>
+    <div class="text"><div class="en" lang="en">The cat is fast.</div><div class="ua">Кіт швидкий.</div></div>
+    <button class="say" aria-label="Послухати" data-say="The cat is fast.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/winner.jpg" alt="">
+    <div class="pair" lang="en"><b>winner</b> · <b>prize</b><small lang="uk">переможець · приз</small></div>
+    <div class="text"><div class="en" lang="en">We are the winners!</div><div class="ua">Ми переможці!</div></div>
+    <button class="say" aria-label="Послухати" data-say="We are the winners!">🔊</button>
+  </div>
+</div>
+
+<div class="card key">
+  <b>Для батьків — головне:</b>
+  <ol>
+    <li><b lang="en">They're</b> — це скорочення від <i lang="en">They are</i>. Кажемо так про кілька речей: <i lang="en">They're our toys.</i> Про одну річ — <i lang="en">It's</i>: <i lang="en">It's a train.</i></li>
+    <li><i lang="en">rollerblades</i> — завжди «багато» (два ролики), тому <i lang="en">They're my rollerblades</i>, а не <s lang="en">It's my rollerblades</s>.</li>
+    <li><b lang="en">slow</b> і <b lang="en">fast</b> стоять після <i lang="en">is</i>: <i lang="en">The cat is fast.</i> Українською «кіт швидкий» — без «є», тому діти часто пропускають <i lang="en">is</i>: <s lang="en">The cat fast</s>.</li>
+  </ol>
+</div>
+
+<h2>Завдання 1. Розплутай слово</h2>
+<p>Літери переплуталися! Подивись на картинку й натискай літери по черзі. Потім <b>напиши слово в зошит двічі</b>.</p>
+<div class="spell">
+  <div class="card task" data-word="train"><img class="icon art" src="../img/art/train.jpg" alt=""><div class="slots"></div><div class="pool"></div><p class="result"></p></div>
+  <div class="card task" data-word="prize"><img class="icon art" src="../img/art/prize.jpg" alt=""><div class="slots"></div><div class="pool"></div><p class="result"></p></div>
+  <div class="card task" data-word="slow"><img class="icon art" src="../img/art/slow.jpg" alt=""><div class="slots"></div><div class="pool"></div><p class="result"></p></div>
+  <div class="card task" data-word="fast"><img class="icon art" src="../img/art/fast.jpg" alt=""><div class="slots"></div><div class="pool"></div><p class="result"></p></div>
+  <div class="card task" data-word="winner"><img class="icon art" src="../img/art/winner.jpg" alt=""><div class="slots"></div><div class="pool"></div><p class="result"></p></div>
+  <p class="score"></p>
+</div>
+
+<h2>Завдання 2. Вгадай слово</h2>
+<p>Як у класі: видно першу літеру. Знаєш слово — натисни на картинку. Не знаєш — натисни «Ще літера».</p>
+<div class="card guess" id="guess">
+  <div class="rounds" hidden>
+    <span data-word="rollerblades"></span><span data-word="toys"></span><span data-word="winner"></span><span data-word="train"></span><span data-word="prize"></span>
+  </div>
+  <div class="letters" lang="en"></div>
+  <button class="more">🔤 Ще літера</button>
+  <div class="choices"></div>
+  <p class="result"></p>
+  <p class="score"></p>
+</div>
+
+<h2>Завдання 3. Прочитай, сховай, напиши</h2>
+<p>Прочитай речення вголос. Натисни «Сховати» і <b>напиши речення в зошит з пам'яті</b>. Потім натисни «Перевір себе».</p>
+<div class="copy">
+  <div class="card"><span class="n">1</span><img class="icon art" src="../img/art/toys.jpg" alt=""><div class="line" lang="en">They're our toys.</div><div class="btns"><button class="say" aria-label="Послухати" data-say="They're our toys.">🔊</button><button class="check">🙈 Сховати</button></div></div>
+  <div class="card"><span class="n">2</span><img class="icon art" src="../img/art/cat.jpg" alt=""><div class="line" lang="en">The cat is fast.</div><div class="btns"><button class="say" aria-label="Послухати" data-say="The cat is fast.">🔊</button><button class="check">🙈 Сховати</button></div></div>
+  <div class="card"><span class="n">3</span><img class="icon art" src="../img/art/elephant.jpg" alt=""><div class="line" lang="en">The elephant is slow.</div><div class="btns"><button class="say" aria-label="Послухати" data-say="The elephant is slow.">🔊</button><button class="check">🙈 Сховати</button></div></div>
+  <div class="card"><span class="n">4</span><img class="icon art" src="../img/art/winner.jpg" alt=""><div class="line" lang="en">We are the winners!</div><div class="btns"><button class="say" aria-label="Послухати" data-say="We are the winners!">🔊</button><button class="check">🙈 Сховати</button></div></div>
+</div>
+<p>Помилився в зошиті? Нічого страшного — виправ і напиши речення ще раз.</p>
+
+<footer>Для батьків: у завданнях 1 і 2 неправильна літера чи картинка трясеться — це підказка, спробуйте ще раз. У завданні 3 після «Сховати» речення зникає — дитина пише його з пам'яті, а «Перевір себе» показує знову; звірте зошит разом, особливо апостроф у <i lang="en">They're</i> і слово <i lang="en">is</i>. 🔊 — запис британської вимови.</footer>
+</main>
+<script src="../site.js"></script>
+<script>
+function shake(el) {
+  el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope');
+  el.addEventListener('animationend', () => el.classList.remove('nope'), { once: true });
+}
+const mix = (a, bad) => { a = a.slice(); do { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } } while (bad && bad(a)); return a; };
+
+// Завдання 1: розплутати слово — літери по черзі; висота картки не змінюється.
+(() => {
+  const cards = [...document.querySelectorAll('.spell .task')];
+  const score = document.querySelector('.spell .score');
+  let done = 0, first = 0;
+  cards.forEach(card => {
+    const word = card.dataset.word;
+    const slotsBox = card.querySelector('.slots'), pool = card.querySelector('.pool'), result = card.querySelector('.result');
+    const slots = [...word].map(() => slotsBox.appendChild(Object.assign(document.createElement('span'), { className: 'slot' })));
+    mix([...word], a => a.join('') === word).forEach(l => pool.appendChild(Object.assign(document.createElement('button'), { className: 'tile', textContent: l })));
+    let next = 0, missed = false;
+    const mark = () => slots.forEach((s, k) => s.classList.toggle('next', k === next));
+    mark();
+    requestAnimationFrame(() => { pool.style.minHeight = pool.offsetHeight + 'px'; });
+    pool.addEventListener('click', e => {
+      const t = e.target.closest('.tile');
+      if (!t || next >= word.length) return;
+      // Однакові літери взаємозамінні: перевіряємо саму літеру.
+      if (t.textContent !== word[next]) { missed = true; shake(t); result.textContent = 'Спробуй ще раз 🙂'; result.className = 'result bad'; return; }
+      slots[next].appendChild(t); slots[next++].classList.add('full');
+      result.textContent = ''; mark();
+      if (next < word.length) return;
+      card.classList.add('done');
+      pool.innerHTML = '<p class="result ok">✅ Тепер напиши в зошит двічі ✏️</p>';
+      speak(word);
+      done++; if (!missed) first++;
+      score.textContent = done === cards.length ? '🎉 Готово! З першої спроби: ' + first + ' з ' + cards.length : 'Зроблено: ' + done + ' з ' + cards.length;
+    });
+  });
+})();
+
+// Завдання 2: вгадати слово за літерами, вибрати картинку.
+(() => {
+  const box = document.getElementById('guess');
+  const words = [...box.querySelectorAll('.rounds span')].map(s => s.dataset.word);
+  const all = ['toys', 'rollerblades', 'train', 'slow', 'fast', 'winner', 'prize'];
+  const letters = box.querySelector('.letters'), more = box.querySelector('.more'), choices = box.querySelector('.choices');
+  const result = box.querySelector('.result'), score = box.querySelector('.score');
+  let i = 0, open = 1, first = 0, missed = false, busy = false;
+  const draw = () => {
+    const w = words[i];
+    letters.innerHTML = [...w].map((l, k) => `<span>${k < open ? l : ''}</span>`).join('');
+    more.disabled = open >= w.length;
+  };
+  const show = () => {
+    const w = words[i]; open = 1; missed = false;
+    const opts = mix([w, ...mix(all.filter(x => x !== w)).slice(0, 2)]);
+    choices.innerHTML = opts.map(o => `<button class="choice pick" data-w="${o}"><img src="../img/art/${o}.jpg" alt=""></button>`).join('');
+    result.textContent = ''; result.className = 'result';
+    draw();
+  };
+  more.addEventListener('click', () => { if (busy) return; open++; draw(); });
+  choices.addEventListener('click', e => {
+    const b = e.target.closest('.choice');
+    if (!b || busy) return;
+    const w = words[i];
+    if (b.dataset.w !== w) { missed = true; b.classList.add('wrong'); shake(b); result.textContent = 'Спробуй ще раз 🙂'; result.className = 'result bad'; return; }
+    busy = true; b.classList.add('right'); open = w.length; draw();
+    speak(w); if (!missed) first++;
+    result.textContent = '✅ ' + w; result.className = 'result ok';
+    i++;
+    if (i === words.length) { score.textContent = '🎉 Готово! З першої спроби: ' + first + ' з ' + words.length; more.disabled = true; return; }
+    score.textContent = 'Зроблено: ' + i + ' з ' + words.length;
+    setTimeout(() => { show(); busy = false; }, 1600);
+  });
+  show();
+})();
+
+// Завдання 3: сховати речення, написати з пам'яті, перевірити.
+document.querySelectorAll('.copy .check').forEach(b => b.addEventListener('click', () => {
+  const line = b.closest('.card').querySelector('.line');
+  const hide = !line.classList.contains('covered');
+  line.classList.toggle('covered', hide);
+  b.textContent = hide ? '👀 Перевір себе' : '🙈 Сховати';
+}));
+</script>
+</body>
+</html>
