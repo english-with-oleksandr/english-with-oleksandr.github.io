@@ -230,7 +230,9 @@ const mix = (a, bad) => { a = a.slice(); do { for (let i = a.length - 1; i > 0; 
   };
   const show = () => {
     const w = words[i]; open = 1; missed = false;
-    const opts = mix([w, ...mix(all.filter(x => x !== w)).slice(0, 2)]);
+    // На картинці toys видно іграшковий паровозик — toys і train разом не показуємо.
+    const clash = { toys: 'train', train: 'toys' };
+    const opts = mix([w, ...mix(all.filter(x => x !== w && x !== clash[w])).slice(0, 2)]);
     choices.innerHTML = opts.map(o => `<button class="choice pick" data-w="${o}"><img src="../img/art/${o}.jpg" alt=""></button>`).join('');
     result.textContent = ''; result.className = 'result';
     draw();
