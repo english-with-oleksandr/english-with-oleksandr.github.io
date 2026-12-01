@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Our, your, their · English with Oleksandr</title>
+<meta name="description" content="2 клас: our, your, their — наш, ваш, їхній. What's your favourite toy?">
+<link rel="stylesheet" href="../style.css">
+<style>
+.rows{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.row{display:grid;grid-template-columns:96px 150px 1fr auto;gap:14px;align-items:center;margin:0}
+.row .icon.art{height:80px}
+.row .pair{font-size:26px;font-weight:700;white-space:nowrap}
+.row .pair b{color:var(--that-ink)}
+.row .pair small{display:block;font-size:15px;font-weight:400;color:var(--muted);white-space:normal}
+.row .en{font-size:20px;font-weight:600;line-height:1.3}
+.row .ua{color:var(--muted);font-size:16px}
+.note{background:var(--this);border-color:var(--this-ink)}
+.note b{color:var(--this-ink)}
+.quiz .q .icon.art{height:110px}
+.quiz .q .ask{font-size:22px}
+@media (max-width:560px){
+  .row{grid-template-columns:72px 1fr auto;gap:8px 12px}
+  .row .icon.art{height:60px}
+  .row .text{grid-column:1/-1}
+  .row .say{grid-row:1;grid-column:3}
+}
+@media (prefers-color-scheme: dark){
+  .row .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="site"><b>English with Oleksandr</b> · 2 клас</header>
+
+<h1>Our, your, their</h1>
+<p class="lead">Наш, ваш, їхній. Fly High 2, стор. 53.</p>
+
+<h2>Чий? Чия? Чиє?</h2>
+<p>Речення з книжки (Learn with Tag). Натисни 🔊 і повтори вголос.</p>
+<div class="rows">
+  <div class="card row">
+    <img class="icon art" src="../img/art/family.jpg" alt="">
+    <div class="pair" lang="en">we → <b>our</b><small lang="uk">ми → наш, наша, наші</small></div>
+    <div class="text"><div class="en" lang="en">We are brothers and sisters. Our family is big.</div><div class="ua">Ми брати й сестри. Наша сімʼя велика.</div></div>
+    <button class="say" aria-label="Послухати" data-say="We are brothers and sisters. Our family is big.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/children.jpg" alt="">
+    <div class="pair" lang="en">you → <b>your</b><small lang="uk">ви → ваш, ваша, ваші</small></div>
+    <div class="text"><div class="en" lang="en">You are the winners. Your prizes are here.</div><div class="ua">Ви переможці. Ваші призи тут.</div></div>
+    <button class="say" aria-label="Послухати" data-say="You are the winners. Your prizes are here.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/old-bike.jpg" alt="">
+    <div class="pair" lang="en">they → <b>their</b><small lang="uk">вони → їхній, їхня, їхні</small></div>
+    <div class="text"><div class="en" lang="en">They are slow. Their bikes are old.</div><div class="ua">Вони повільні. Їхні велосипеди старі.</div></div>
+    <button class="say" aria-label="Послухати" data-say="They are slow. Their bikes are old.">🔊</button>
+  </div>
+</div>
+<div class="card note"><b lang="en">your</b> — і «твій», і «ваш»: одне слово. <b lang="en">their</b> (їхній) звучить так само, як <b lang="en">they're</b> (вони є), — пишуться по-різному.</div>
+
+<h2>Послухай і повтори</h2>
+<p>Кенгуру Карла розповідає про свої іграшки (стор. 53). Натисни 🔊 і повтори вголос.</p>
+<div class="card ex">
+  <img class="icon art" src="../img/art/toys.jpg" alt="">
+  <div class="text"><div class="en" lang="en">Here are my toys.</div><div class="ua">Ось мої іграшки.</div></div>
+  <button class="say" aria-label="Послухати" data-say="Here are my toys.">🔊</button>
+</div>
+<div class="card ex">
+  <img class="icon art" src="../img/art/computer-game.jpg" alt="">
+  <div class="text"><div class="en" lang="en">This is my computer game.</div><div class="ua">Це моя компʼютерна гра.</div></div>
+  <button class="say" aria-label="Послухати" data-say="This is my computer game.">🔊</button>
+</div>
+<div class="card ex">
+  <img class="icon art" src="../img/art/ball.jpg" alt="">
+  <div class="text"><div class="en" lang="en">This is my ball.</div><div class="ua">Це мій мʼяч.</div></div>
+  <button class="say" aria-label="Послухати" data-say="This is my ball.">🔊</button>
+</div>
+<div class="card ex">
+  <img class="icon art" src="../img/art/doll.jpg" alt="">
+  <div class="text"><div class="en" lang="en">My favourite toy is my doll.</div><div class="ua">Моя улюблена іграшка — моя лялька.</div></div>
+  <button class="say" aria-label="Послухати" data-say="My favourite toy is my doll.">🔊</button>
+</div>
+<p>А яка твоя улюблена іграшка? Скажи вголос: <i lang="en">My favourite toy is my …</i></p>
+
+<h2>Завдання 1. Our, your чи their?</h2>
+<p>Подивись на картинку й вибери слово.</p>
+<div class="quiz">
+  <div class="card q" data-answer="We are boys. Our bikes are blue.">
+    <img class="icon art" src="../img/art/we.jpg" alt="">
+    <div class="ask" lang="en">We are boys. ___ bikes are blue.</div>
+    <div class="choices"><button class="choice word" lang="en" data-ok>Our</button><button class="choice word" lang="en">Your</button><button class="choice word" lang="en">Their</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="They are animals. Their toys are nice.">
+    <img class="icon art" src="../img/art/animals.jpg" alt="">
+    <div class="ask" lang="en">They are animals. ___ toys are nice.</div>
+    <div class="choices"><button class="choice word" lang="en">Our</button><button class="choice word" lang="en">Your</button><button class="choice word" lang="en" data-ok>Their</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="You are children. Your books are new.">
+    <img class="icon art" src="../img/art/children.jpg" alt="">
+    <div class="ask" lang="en">You are children. ___ books are new.</div>
+    <div class="choices"><button class="choice word" lang="en">Our</button><button class="choice word" lang="en" data-ok>Your</button><button class="choice word" lang="en">Their</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="We are sisters. Our dog is small.">
+    <img class="icon art" src="../img/art/friends.jpg" alt="">
+    <div class="ask" lang="en">We are sisters. ___ dog is small.</div>
+    <div class="choices"><button class="choice word" lang="en" data-ok>Our</button><button class="choice word" lang="en">Your</button><button class="choice word" lang="en">Their</button></div>
+    <div class="result"></div>
+  </div>
+  <p class="score"></p>
+</div>
+
+<h2>Завдання 2. Знайди картинку</h2>
+<p>Прочитай речення й натисни на картинку.</p>
+<div class="quiz">
+  <div class="card q" data-answer="My favourite toy is my kite.">
+    <div class="ask" lang="en">My favourite toy is my <b>kite</b>.</div>
+    <div class="choices"><button class="choice pick" aria-label="мʼяч"><img src="../img/art/ball.jpg" alt=""></button><button class="choice pick" aria-label="повітряний змій" data-ok><img src="../img/art/kite.jpg" alt=""></button><button class="choice pick" aria-label="лялька"><img src="../img/art/doll.jpg" alt=""></button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="Look at their train.">
+    <div class="ask" lang="en">Look at their <b>train</b>.</div>
+    <div class="choices"><button class="choice pick" aria-label="потяг" data-ok><img src="../img/art/train.jpg" alt=""></button><button class="choice pick" aria-label="машинка"><img src="../img/art/car.jpg" alt=""></button><button class="choice pick" aria-label="велосипед"><img src="../img/art/bike.jpg" alt=""></button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="This is our computer game.">
+    <div class="ask" lang="en">This is our <b>computer game</b>.</div>
+    <div class="choices"><button class="choice pick" aria-label="робот"><img src="../img/art/robot.jpg" alt=""></button><button class="choice pick" aria-label="радіо"><img src="../img/art/radio.jpg" alt=""></button><button class="choice pick" aria-label="компʼютерна гра" data-ok><img src="../img/art/computer-game.jpg" alt=""></button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="Here are your rollerblades.">
+    <div class="ask" lang="en">Here are your <b>rollerblades</b>.</div>
+    <div class="choices"><button class="choice pick" aria-label="ролики" data-ok><img src="../img/art/rollerblades.jpg" alt=""></button><button class="choice pick" aria-label="приз"><img src="../img/art/prize.jpg" alt=""></button><button class="choice pick" aria-label="мʼяч"><img src="../img/art/ball.jpg" alt=""></button></div>
+    <div class="result"></div>
+  </div>
+  <p class="score"></p>
+</div>
+
+<h2>Завдання 3. Пара</h2>
+<p>Хто → чий? Вибери слово до пари. Останні три — повторюємо минулий тиждень.</p>
+<div class="quiz">
+  <div class="card q" data-answer="we, our.">
+    <div class="ask" lang="en"><b>we</b> → ?</div>
+    <div class="choices"><button class="choice word" lang="en">their</button><button class="choice word" lang="en" data-ok>our</button><button class="choice word" lang="en">your</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="they, their.">
+    <div class="ask" lang="en"><b>they</b> → ?</div>
+    <div class="choices"><button class="choice word" lang="en" data-ok>their</button><button class="choice word" lang="en">our</button><button class="choice word" lang="en">his</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="you, your.">
+    <div class="ask" lang="en"><b>you</b> → ?</div>
+    <div class="choices"><button class="choice word" lang="en">our</button><button class="choice word" lang="en">their</button><button class="choice word" lang="en" data-ok>your</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="I, my.">
+    <div class="ask" lang="en"><b>I</b> → ?</div>
+    <div class="choices"><button class="choice word" lang="en" data-ok>my</button><button class="choice word" lang="en">her</button><button class="choice word" lang="en">our</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="he, his.">
+    <div class="ask" lang="en"><b>he</b> → ?</div>
+    <div class="choices"><button class="choice word" lang="en">her</button><button class="choice word" lang="en" data-ok>his</button><button class="choice word" lang="en">their</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="she, her.">
+    <div class="ask" lang="en"><b>she</b> → ?</div>
+    <div class="choices"><button class="choice word" lang="en">his</button><button class="choice word" lang="en">my</button><button class="choice word" lang="en" data-ok>her</button></div>
+    <div class="result"></div>
+  </div>
+  <p class="score"></p>
+</div>
+
+<footer>Для батьків: <i lang="en">our</i> — наш, <i lang="en">your</i> — твій або ваш, <i lang="en">their</i> — їхній. Неправильний вибір підсвічується червоним — спробуйте ще раз; після правильної відповіді звучить запис. 🔊 — запис британської вимови. Натискайте й повторюйте разом із дитиною.</footer>
+</main>
+<script src="../site.js"></script>
+</body>
+</html>

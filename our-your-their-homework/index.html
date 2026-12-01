@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Our, your, their: тренуємося · English with Oleksandr</title>
+<meta name="description" content="2 клас, додаткове завдання: our, your, their — пояснення з перекладом, будиночки, послухай і напиши, склади речення.">
+<link rel="stylesheet" href="../style.css">
+<style>
+:root{--roof1:#ff8787;--roof2:#74c0fc;--roof3:#8ce99a;--roof4:#ffd43b;--roof5:#b197fc;--roof6:#ffa94d}
+
+.notebook{background:var(--that);border-color:var(--that-ink)}
+.notebook b{color:var(--that-ink)}
+
+/* Пояснення */
+.rows{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.row{display:grid;grid-template-columns:96px 150px 1fr auto;gap:14px;align-items:center;margin:0}
+.row .icon.art{height:80px}
+.row .pair{font-size:26px;font-weight:700;white-space:nowrap}
+.row .pair b{color:var(--that-ink)}
+.row .pair small{display:block;font-size:15px;font-weight:400;color:var(--muted);white-space:normal}
+.row .en{font-size:20px;font-weight:600;line-height:1.3}
+.row .ua{color:var(--muted);font-size:16px}
+.key{background:var(--this);border-color:var(--this-ink)}
+.key b{color:var(--this-ink)}
+.key ol{margin:6px 0 0;padding-left:22px}
+.key li{margin:6px 0}
+.bad-good{white-space:nowrap}
+.bad-good s{color:var(--bad)}
+
+/* Завдання 1 — будиночки */
+.houses{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin:12px 0;max-width:560px;margin-inline:auto}
+.house{display:flex;flex-direction:column;align-items:center;cursor:pointer;background:none;border:0;padding:0;color:var(--ink)}
+.roof{display:block;width:100%;height:38px;background:var(--roof1);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.house:nth-child(2) .roof{background:var(--roof2)}.house:nth-child(3) .roof{background:var(--roof3)}
+.house:nth-child(4) .roof{background:var(--roof4)}.house:nth-child(5) .roof{background:var(--roof5)}.house:nth-child(6) .roof{background:var(--roof6)}
+.walls{width:calc(100% - 12px);background:var(--card);border:1px solid var(--line);border-top:0;display:flex;flex-direction:column;align-items:center;padding:6px 4px;gap:4px}
+.walls .icon.art{height:86px;border-radius:8px}
+.walls b{font-size:26px;line-height:1.1}
+.door{width:calc(100% - 12px);min-height:56px;border:2px dashed var(--muted);border-top:0;border-radius:0 0 12px 12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.house.full .door{border-style:solid;border-color:var(--ok);color:var(--ok);background:var(--this)}
+.house.wait .door{border-color:var(--accent);animation:breathe 1.4s ease-in-out infinite}
+.house.nope{animation:nope .45s}
+.tray{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:56px}
+@media (max-width:560px){.tray{min-height:102px;align-content:flex-start}}
+.tile{min-height:52px;min-width:72px;padding:6px 14px;font-size:24px;font-weight:700;background:var(--card);color:var(--ink);
+  border:2px solid var(--line);border-radius:14px;box-shadow:0 4px 0 var(--line)}
+.tile.sel{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);box-shadow:0 7px 0 var(--accent)}
+.tile.gone{display:none}
+#houses .tile{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
+#houses .tile.moving{cursor:grabbing;z-index:10;box-shadow:0 12px 20px #0003;transition:none}
+.house.over .door{border-color:var(--accent);background:var(--this)}
+.status{min-height:1.5em;font-size:17px;text-align:center;margin:4px 0 0}
+.status.ok{color:var(--ok);font-weight:600}.status.bad{color:var(--bad)}
+@keyframes breathe{50%{transform:scale(1.04)}}
+@keyframes nope{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+
+/* Завдання 2 — послухай і напиши */
+.dict{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));align-items:start;gap:12px;margin:12px 0}
+.dict .card{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.dict .n{font-weight:700;color:var(--muted)}
+.dict .say{font-size:26px;min-height:56px;min-width:80px}
+.check{border:2px solid var(--line);background:var(--card);color:var(--accent);border-radius:12px;min-height:44px;padding:4px 12px;font-size:16px}
+.reveal{display:flex;flex-direction:column;align-items:center;gap:4px}
+.reveal b{font-size:24px}
+.reveal[hidden]{display:none}
+
+/* Завдання 3 — склади речення */
+.build{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:12px 0}
+.sent{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative;padding:12px}
+.sent .n{position:absolute;left:14px;top:10px;font-weight:700;color:var(--muted)}
+.sent .pics{display:flex;align-items:center;gap:10px}
+.sent .pics .icon.art{height:96px}
+.sent .pics .icon.art.thing{height:70px}
+.sent .pics figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.sent .pics figcaption{font-size:20px;font-weight:700;color:var(--that-ink)}
+.sent .slots{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;min-height:46px}
+.sent .slot{display:inline-flex;min-width:52px;min-height:44px;border:2px dashed var(--muted);border-radius:12px}
+.sent .slot.full{min-width:0;min-height:0}
+.sent .slot.next{border-color:var(--accent)}
+.sent .slot.full{border-color:transparent}
+.sent .dot{font-size:26px;font-weight:700;line-height:1}
+.sent .pool{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.sent .tile{min-width:0;min-height:44px;padding:4px 12px;font-size:21px;box-shadow:0 3px 0 var(--line)}
+.sent .result{min-height:1.4em;font-size:16px;margin:0}
+.sent .pool .result{min-height:0;align-self:center}
+.sent .slot .tile{box-shadow:none;background:var(--this);color:var(--this-ink);border-color:var(--this-ink)}
+.sent .tile.nope{animation:nope .45s;border-color:var(--bad);color:var(--bad)}
+.sent.done{border-color:var(--ok)}
+.result{text-align:center}
+@media (max-width:560px){
+  .row{grid-template-columns:72px 1fr auto;gap:8px 12px}
+  .row .icon.art{height:60px}
+  .row .text{grid-column:1/-1}
+  .row .say{grid-row:1;grid-column:3}
+  .houses{gap:10px 6px}
+  .roof{height:24px}
+  .walls{width:calc(100% - 6px);padding:4px 2px}
+  .walls .icon.art{height:64px}
+  .walls b{font-size:21px}
+  .door{width:calc(100% - 6px);min-height:44px;font-size:19px}
+  #houses .tile{min-width:58px;font-size:21px;min-height:46px;padding:4px 10px}
+  .build{grid-template-columns:1fr}
+  .sent .pics .icon.art{height:72px}
+  .sent .pics .icon.art.thing{height:52px}
+  .sent .slot{min-width:46px;min-height:42px}
+  .sent .pool{gap:5px}
+  .sent .tile{font-size:18px;padding:4px 8px;min-height:42px}
+}
+@media (prefers-color-scheme: dark){
+  .walls .icon.art{box-shadow:none;margin:0}
+  .row .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="site"><b>English with Oleksandr</b> · 2 клас</header>
+
+<h1>Our, your, their: тренуємося!</h1>
+<p class="lead">Додаткове завдання до уроку <b lang="en">What's your favourite toy?</b> (Fly High 2, стор. 53).</p>
+
+<div class="card notebook">
+  <p><b>Знадобиться звичайний зошит у лінію і ручка</b> (не робочий зошит Fly High) — у завданнях 2 і 3 дитина пише в зошит. Увімкніть звук. Разом 15–20 хвилин.</p>
+</div>
+
+<h2>Коли яке слово?</h2>
+<p>Ці слова відповідають на питання <b>«чий? чия? чиє? чиї?»</b>. Натисни 🔊 і повтори вголос.</p>
+<div class="rows">
+  <div class="card row">
+    <img class="icon art" src="../img/art/we.jpg" alt="">
+    <div class="pair" lang="en">we → <b>our</b><small lang="uk">ми → наш, наша, наші</small></div>
+    <div class="text"><div class="en" lang="en">We are boys. Our bikes are blue.</div><div class="ua">Ми хлопчики. Наші велосипеди сині.</div></div>
+    <button class="say" aria-label="Послухати" data-say="We are boys. Our bikes are blue.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/children.jpg" alt="">
+    <div class="pair" lang="en">you → <b>your</b><small lang="uk">ви → ваш, ваша, ваші</small></div>
+    <div class="text"><div class="en" lang="en">You are children. Your books are new.</div><div class="ua">Ви діти. Ваші книжки нові.</div></div>
+    <button class="say" aria-label="Послухати" data-say="You are children. Your books are new.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/animals.jpg" alt="">
+    <div class="pair" lang="en">they → <b>their</b><small lang="uk">вони → їхній, їхня, їхні</small></div>
+    <div class="text"><div class="en" lang="en">They are animals. Their toys are nice.</div><div class="ua">Вони тварини. Їхні іграшки гарні.</div></div>
+    <button class="say" aria-label="Послухати" data-say="They are animals. Their toys are nice.">🔊</button>
+  </div>
+</div>
+
+<div class="card key">
+  <b>Для батьків — головне:</b>
+  <ol>
+    <li><b lang="en">your</b> — і «твій» (одній людині), і «ваш» (кільком): <i lang="en">your book</i> — твоя книжка або ваша книжка.</li>
+    <li>Українською «наш / наша / наші» змінюється від речі. Англійською — ні: <i lang="en">our car, our toys, our family</i> — завжди <i lang="en">our</i>. Так само <i lang="en">your, their</i>.</li>
+    <li>Діти плутають «ми» і «наш»: <span class="bad-good" lang="en"><s>We bikes</s> → Our bikes</span>, <span class="bad-good" lang="en"><s>They toys</s> → Their toys</span>.</li>
+    <li><i lang="en">their</i> (їхній) і <i lang="en">they're</i> (вони є, минулий урок) звучать однаково, а пишуться по-різному: <i lang="en">They're our toys.</i> — <i lang="en">Look at their train.</i></li>
+    <li>Минулого тижня були <i lang="en">I → my, he → his, she → her</i> — вони теж є в будиночках.</li>
+  </ol>
+</div>
+
+<h2>Завдання 1. Чий будиночок?</h2>
+<p>Перетягни слово до будиночка, до якого воно пасує. Можна й так: натисни слово, а потім — будиночок.</p>
+<div class="card" id="houses">
+  <div class="houses">
+    <button class="house" data-pos="our" data-answer="we, our."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/we.jpg" alt=""><b lang="en">we</b></span><span class="door" lang="en"></span></button>
+    <button class="house" data-pos="your" data-answer="you, your."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/children.jpg" alt=""><b lang="en">you</b></span><span class="door" lang="en"></span></button>
+    <button class="house" data-pos="their" data-answer="they, their."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/animals.jpg" alt=""><b lang="en">they</b></span><span class="door" lang="en"></span></button>
+    <button class="house" data-pos="my" data-answer="I, my."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/me.jpg" alt=""><b lang="en">I</b></span><span class="door" lang="en"></span></button>
+    <button class="house" data-pos="his" data-answer="he, his."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/boy.jpg" alt=""><b lang="en">he</b></span><span class="door" lang="en"></span></button>
+    <button class="house" data-pos="her" data-answer="she, her."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/girl.jpg" alt=""><b lang="en">she</b></span><span class="door" lang="en"></span></button>
+  </div>
+  <div class="tray" lang="en"><button class="tile">their</button><button class="tile">my</button><button class="tile">our</button><button class="tile">her</button><button class="tile">your</button><button class="tile">his</button></div>
+  <p class="status"></p>
+</div>
+
+<h2>Завдання 2. Послухай і напиши</h2>
+<p>Натисни 🔊, послухай і <b>напиши два слова в зошит</b>. Потім натисни «Перевір себе».</p>
+<div class="dict">
+  <div class="card"><span class="n">1</span><button class="say" aria-label="Послухати" data-say="our toys">🔊</button><button class="check">👀 Перевір себе</button><div class="reveal" hidden><img class="icon art" src="../img/art/toys.jpg" alt=""><b lang="en">our toys</b></div></div>
+  <div class="card"><span class="n">2</span><button class="say" aria-label="Послухати" data-say="your prize">🔊</button><button class="check">👀 Перевір себе</button><div class="reveal" hidden><img class="icon art" src="../img/art/prize.jpg" alt=""><b lang="en">your prize</b></div></div>
+  <div class="card"><span class="n">3</span><button class="say" aria-label="Послухати" data-say="their bikes">🔊</button><button class="check">👀 Перевір себе</button><div class="reveal" hidden><img class="icon art" src="../img/art/blue-bikes.jpg" alt=""><b lang="en">their bikes</b></div></div>
+  <div class="card"><span class="n">4</span><button class="say" aria-label="Послухати" data-say="our family">🔊</button><button class="check">👀 Перевір себе</button><div class="reveal" hidden><img class="icon art" src="../img/art/family.jpg" alt=""><b lang="en">our family</b></div></div>
+  <div class="card"><span class="n">5</span><button class="say" aria-label="Послухати" data-say="their dog">🔊</button><button class="check">👀 Перевір себе</button><div class="reveal" hidden><img class="icon art" src="../img/art/dog.jpg" alt=""><b lang="en">their dog</b></div></div>
+</div>
+<p>Помилився? Нічого страшного — виправ у зошиті й напиши ще раз.</p>
+
+<h2>Завдання 3. Склади речення</h2>
+<p>Хто на картинці — <b lang="en">we</b>, <b lang="en">you</b> чи <b lang="en">they</b>? Натискай слова по черзі й склади речення. Обережно: є зайві слова! Потім <b>напиши речення в зошит</b>.</p>
+<div class="build">
+  <div class="card sent" data-words="This is our car" data-extra="we their" data-answer="This is our car.">
+    <span class="n">1</span>
+    <div class="pics"><figure><img class="icon art" src="../img/art/we.jpg" alt=""><figcaption lang="en">we</figcaption></figure><img class="icon art thing" src="../img/art/car.jpg" alt=""></div>
+    <div class="slots" lang="en"></div>
+    <div class="pool" lang="en"></div>
+    <div class="result"></div>
+  </div>
+  <div class="card sent" data-words="This is your ball" data-extra="you our" data-answer="This is your ball.">
+    <span class="n">2</span>
+    <div class="pics"><figure><img class="icon art" src="../img/art/children.jpg" alt=""><figcaption lang="en">you</figcaption></figure><img class="icon art thing" src="../img/art/ball.jpg" alt=""></div>
+    <div class="slots" lang="en"></div>
+    <div class="pool" lang="en"></div>
+    <div class="result"></div>
+  </div>
+  <div class="card sent" data-words="This is their robot" data-extra="they our" data-answer="This is their robot.">
+    <span class="n">3</span>
+    <div class="pics"><figure><img class="icon art" src="../img/art/animals.jpg" alt=""><figcaption lang="en">they</figcaption></figure><img class="icon art thing" src="../img/art/robot.jpg" alt=""></div>
+    <div class="slots" lang="en"></div>
+    <div class="pool" lang="en"></div>
+    <div class="result"></div>
+  </div>
+  <div class="card sent" data-words="This is our book" data-extra="we your" data-answer="This is our book.">
+    <span class="n">4</span>
+    <div class="pics"><figure><img class="icon art" src="../img/art/friends.jpg" alt=""><figcaption lang="en">we</figcaption></figure><img class="icon art thing" src="../img/art/book.jpg" alt=""></div>
+    <div class="slots" lang="en"></div>
+    <div class="pool" lang="en"></div>
+    <div class="result"></div>
+  </div>
+  <div class="card sent" data-words="This is their kite" data-extra="they your" data-answer="This is their kite.">
+    <span class="n">5</span>
+    <div class="pics"><figure><img class="icon art" src="../img/art/animals.jpg" alt=""><figcaption lang="en">they</figcaption></figure><img class="icon art thing" src="../img/art/kite.jpg" alt=""></div>
+    <div class="slots" lang="en"></div>
+    <div class="pool" lang="en"></div>
+    <div class="result"></div>
+  </div>
+  <p class="score"></p>
+</div>
+<p>Помилився в зошиті? Нічого страшного — виправ і напиши речення ще раз.</p>
+
+<footer>Для батьків: у завданні 1 неправильний будиночок трясеться — це підказка, спробуйте ще раз. У завданні 2 перевірте зошит разом із дитиною після «Перевір себе». У завданні 3 зайві слова — <i lang="en">we / you / they</i> замість <i lang="en">our / your / their</i> і «чужий» займенник; складене речення дитина переписує в зошит. Якщо вибирає не те слово — спитайте: «Чия це річ? Наша, ваша чи їхня?» 🔊 — запис британської вимови.</footer>
+</main>
+<script src="../site.js"></script>
+<script>
+function shake(el) {
+  el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope');
+  el.addEventListener('animationend', () => el.classList.remove('nope'), { once: true });
+}
+function status(box, text, kind) {
+  const s = box.querySelector('.status');
+  s.textContent = text; s.className = 'status ' + (kind || '');
+}
+
+// Завдання 1: вибрати слово, потім будиночок.
+(() => {
+  const box = document.getElementById('houses');
+  const tiles = [...box.querySelectorAll('.tile')], houses = [...box.querySelectorAll('.house')];
+  let sel = null, done = 0, first = 0;
+  const missed = new Set();
+  tiles.forEach(t => t.addEventListener('click', () => {
+    if (t.dataset.dragged) { delete t.dataset.dragged; return; }
+    tiles.forEach(x => x.classList.remove('sel'));
+    sel = sel === t ? null : t;
+    if (sel) sel.classList.add('sel');
+    houses.forEach(h => h.classList.toggle('wait', !!sel && !h.classList.contains('full')));
+    status(box, sel ? 'Тепер натисни будиночок 🏠' : '');
+  }));
+  houses.forEach(h => h.addEventListener('click', () => place(h)));
+  function place(h) {
+    if (h.classList.contains('full')) return;
+    if (!sel) { status(box, 'Спершу натисни слово внизу 👇'); return; }
+    if (sel.textContent !== h.dataset.pos) {
+      missed.add(sel.textContent); shake(h);
+      status(box, 'Спробуй ще раз 🙂', 'bad');
+      return;
+    }
+    h.classList.add('full'); h.querySelector('.door').textContent = h.dataset.pos;
+    sel.classList.remove('sel'); sel.classList.add('gone'); sel.disabled = true;
+    if (!missed.has(sel.textContent)) first++;
+    sel = null; done++;
+    houses.forEach(x => x.classList.remove('wait'));
+    speak(h.dataset.answer);
+    status(box, done === houses.length
+      ? '🎉 Готово! З першої спроби: ' + first + ' з ' + houses.length
+      : '✅ ' + h.dataset.answer.replace(', ', ' → ').replace('.', '') + '   Зроблено: ' + done + ' з ' + houses.length, 'ok');
+  }
+
+  // Перетягування пальцем чи мишкою; короткий дотик без руху — звичайне натискання.
+  const houseAt = (x, y) => document.elementsFromPoint(x, y).map(e => e.closest('.house')).find(h => h && !h.classList.contains('full'));
+  tiles.forEach(t => t.addEventListener('pointerdown', e => {
+    if (t.disabled) return;
+    const sx = e.clientX, sy = e.clientY;
+    let moved = false, over = null;
+    t.setPointerCapture(e.pointerId);
+    const move = ev => {
+      const dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 10) return;
+      moved = true; t.classList.add('moving'); t.style.transform = `translate(${dx}px,${dy}px)`;
+      const h = houseAt(ev.clientX, ev.clientY);
+      if (h !== over) { over?.classList.remove('over'); over = h; over?.classList.add('over'); }
+    };
+    const up = ev => {
+      t.removeEventListener('pointermove', move); t.removeEventListener('pointerup', up); t.removeEventListener('pointercancel', up);
+      over?.classList.remove('over');
+      t.classList.remove('moving'); t.style.transform = '';
+      if (!moved) return;
+      t.dataset.dragged = '1';
+      setTimeout(() => delete t.dataset.dragged, 400);
+      const h = ev.type === 'pointerup' && houseAt(ev.clientX, ev.clientY);
+      if (!h) return;
+      tiles.forEach(x => x.classList.remove('sel'));
+      sel = t;
+      place(h);
+      if (sel) { sel.classList.remove('sel'); sel = null; houses.forEach(x => x.classList.remove('wait')); }
+    };
+    t.addEventListener('pointermove', move); t.addEventListener('pointerup', up); t.addEventListener('pointercancel', up);
+  }));
+})();
+
+// Завдання 2: «Перевір себе» відкриває картинку і слова.
+document.querySelectorAll('.dict .check').forEach(b => b.addEventListener('click', () => {
+  const r = b.nextElementSibling;
+  r.hidden = !r.hidden;
+  b.textContent = r.hidden ? '👀 Перевір себе' : '🙈 Сховати';
+}));
+
+// Завдання 3: скласти речення з плиток; зайві — займенник «хто» (we / you / they) і «чужий» our / your / their.
+(() => {
+  const cards = [...document.querySelectorAll('.sent')];
+  const score = document.querySelector('.build .score');
+  let done = 0, first = 0;
+  const mix = a => { a = a.slice(); do { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } } while (a[0] === 'This'); return a; };
+  cards.forEach(card => {
+    const words = card.dataset.words.split(' ');
+    const slotsBox = card.querySelector('.slots'), pool = card.querySelector('.pool'), result = card.querySelector('.result');
+    const slots = words.map(() => slotsBox.appendChild(Object.assign(document.createElement('span'), { className: 'slot' })));
+    slotsBox.insertAdjacentHTML('beforeend', '<span class="dot">.</span>');
+    mix([...words, ...card.dataset.extra.split(' ')]).forEach(w => pool.appendChild(Object.assign(document.createElement('button'), { className: 'tile', textContent: w })));
+    let next = 0, missed = false;
+    const mark = () => slots.forEach((s, k) => s.classList.toggle('next', k === next));
+    mark();
+    // Висота місця для плиток фіксується: плитки зникають, а картка не змінює висоту.
+    const keep = () => { pool.style.minHeight = ''; pool.style.minHeight = pool.offsetHeight + 'px'; };
+    requestAnimationFrame(keep); addEventListener('resize', () => { if (!card.classList.contains('done')) keep(); });
+    pool.addEventListener('click', e => {
+      const t = e.target.closest('.tile');
+      if (!t || next >= words.length) return;
+      if (t.textContent !== words[next]) {
+        missed = true; shake(t);
+        result.textContent = 'Спробуй ще раз 🙂'; result.className = 'result bad';
+        return;
+      }
+      slots[next].appendChild(t); slots[next++].classList.add('full');
+      result.textContent = ''; mark();
+      if (next < words.length) return;
+      card.classList.add('done');
+      // Місце плиток лишається тієї ж висоти — сторінка не стрибає.
+      pool.innerHTML = '<p class="result ok">✅ Тепер напиши речення в зошит ✏️</p>';
+      speak(card.dataset.answer);
+      done++; if (!missed) first++;
+      score.textContent = done === cards.length
+        ? '🎉 Готово! З першої спроби: ' + first + ' з ' + cards.length
+        : 'Зроблено: ' + done + ' з ' + cards.length;
+    });
+  });
+})();
+</script>
+</body>
+</html>
