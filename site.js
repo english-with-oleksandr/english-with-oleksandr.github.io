@@ -7,7 +7,8 @@ function slug(text){
 
 function speak(text){
   player.pause();
-  player.src = new URL(slug(text) + '.mp3', AUDIO).href;
+  // ?v=… — щоб браузер не грав старий запис зі свого кешу після заміни mp3.
+  player.src = new URL(slug(text) + '.mp3?v=2', AUDIO).href;
   player.currentTime = 0;
   player.play().catch(() => {});
 }
