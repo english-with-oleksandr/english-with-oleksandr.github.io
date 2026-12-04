@@ -14,6 +14,9 @@
 
 /* Зірки за завдання */
 .stars{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;justify-content:center;gap:6px;padding:8px 0;font-size:30px;border-bottom:1px solid var(--line)}
+.stars{align-items:center}
+.stars .lbl,.stars .cnt{font-size:17px;color:var(--muted);font-weight:600}
+.stars .lbl{margin-right:4px}.stars .cnt{margin-left:6px}
 .stars span{filter:grayscale(1);opacity:.35;transition:transform .3s}
 .stars span.on{filter:none;opacity:1;animation:pop .5s}
 @keyframes pop{50%{transform:scale(1.6) rotate(15deg)}}
@@ -43,7 +46,9 @@
 .pos{min-height:64px;font-size:26px;font-weight:700;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;box-shadow:0 4px 0 var(--line)}
 .who.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
 .who.done{background:var(--c);border-color:var(--c);color:#2b2b33}
-.pos.done{visibility:hidden}
+.who,.pos{height:68px}
+.pos.done{background:var(--c);border-color:var(--c);color:#2b2b33;box-shadow:none;pointer-events:none;font-size:20px;line-height:1.15;animation:pop2 .4s}
+@keyframes pop2{50%{transform:scale(1.08)}}
 .nope{animation:nope .45s;border-color:var(--bad)!important}
 @keyframes nope{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 .status{min-height:1.5em;font-size:17px;text-align:center;margin:4px 0 0}
@@ -54,11 +59,16 @@
 .quiz .q .word b{color:var(--that-ink)}
 .quiz .q .icon.art{height:96px}
 .quiz .n{align-self:flex-start;font-weight:700;color:var(--muted);margin-bottom:-28px}
+.quiz .q .result{margin:0;min-height:1.4em}
+.quiz .score{text-align:center}
+@media (min-width:561px) and (max-width:939px){.quiz{grid-template-columns:repeat(2,1fr)}.quiz .q:last-of-type{grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}}
+@media (min-width:940px){main{max-width:920px}.quiz{grid-template-columns:repeat(3,1fr)}.quiz .choice{padding:8px 10px;font-size:18px}}
 
 /* Завдання 4 — memory */
 .memtop{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 16px;margin:8px 0}
-.peekall{border:2px solid var(--accent);background:var(--card);color:var(--accent);border-radius:999px;min-height:48px;padding:4px 18px;font-size:18px;font-weight:600}
+.peekall{min-width:220px;border:2px solid var(--accent);background:var(--card);color:var(--accent);border-radius:999px;min-height:48px;padding:4px 18px;font-size:18px;font-weight:600}
 .peekall:disabled{opacity:.4}
+.peekall.counting:disabled{opacity:1}
 .moves{font-size:17px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:8px 0}
 .mc{aspect-ratio:3/4;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;padding:2px;transition:transform .25s}
@@ -83,11 +93,15 @@
   .who img{height:42px}
   .who.done{font-size:19px;padding:4px}
   .pos{font-size:22px;min-height:58px}
+  .who,.pos{height:62px}
+  .pos.done{font-size:17px;padding:2px 4px}
   .grid{grid-template-columns:repeat(4,1fr)}
   .mc .w{font-size:20px}
 }
 @media (prefers-color-scheme: dark){
   .prow .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
+  .mc{background:#2f7de1}
+  .say{background:#fffaf0;border-color:#fffaf0;color:#2b2b33}
   .who img,.mc img{background:#fffaf0}
   .quiz .q .icon.art{margin:6px}
 }
@@ -97,7 +111,7 @@
 </style>
 </head>
 <body>
-<div class="stars" aria-label="Зірки за завдання"><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span></div>
+<div class="stars" aria-label="Зірки за завдання"><b class="lbl">Твої зірки:</b><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><b class="cnt">0 з 4</b></div>
 <main>
 <header class="site"><b>English with Oleksandr</b> · 2 клас</header>
 
@@ -185,13 +199,13 @@
 <script src="../site.js"></script>
 <script>
 const PAIRS = [
-  { who: 'I', pos: 'my', img: 'me', c: 'var(--c1)' },
-  { who: 'you', pos: 'your', img: 'you', c: 'var(--c2)' },
-  { who: 'he', pos: 'his', img: 'boy', c: 'var(--c3)' },
-  { who: 'she', pos: 'her', img: 'girl', c: 'var(--c4)' },
-  { who: 'it', pos: 'its', img: 'cat', c: 'var(--c5)' },
-  { who: 'we', pos: 'our', img: 'we', c: 'var(--c6)' },
-  { who: 'they', pos: 'their', img: 'animals', c: 'var(--c7)' },
+  { who: 'I', ua: 'я → мій', pos: 'my', img: 'me', c: 'var(--c1)' },
+  { who: 'you', ua: 'ти → твій', pos: 'your', img: 'you', c: 'var(--c2)' },
+  { who: 'he', ua: 'він → його', pos: 'his', img: 'boy', c: 'var(--c3)' },
+  { who: 'she', ua: 'вона → її', pos: 'her', img: 'girl', c: 'var(--c4)' },
+  { who: 'it', ua: 'воно → його / її', pos: 'its', img: 'cat', c: 'var(--c5)' },
+  { who: 'we', ua: 'ми → наш', pos: 'our', img: 'we', c: 'var(--c6)' },
+  { who: 'they', ua: 'вони → їхній', pos: 'their', img: 'animals', c: 'var(--c7)' },
 ];
 const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const art = n => `../img/art/${n}.jpg`;
@@ -203,6 +217,7 @@ const got = new Set();
 function star(k) {
   if (got.has(k)) return;
   got.add(k); stars[k].classList.add('on');
+  document.querySelector('.stars .cnt').textContent = got.size + ' з ' + stars.length;
   if (got.size === stars.length) { document.getElementById('final').textContent = '🏆 Чотири зірки! Ти знаєш усі пари! 🎉'; document.querySelector('.stars').insertAdjacentHTML('beforeend', '<b class="cup">🏆</b>'); }
 }
 
@@ -221,11 +236,15 @@ function star(k) {
     b.onclick = () => {
       if (!sel) { st.textContent = 'Спершу натисни слово ліворуч 👈'; st.className = 'status'; return; }
       if (sel.p.pos !== p.pos) { missed.add(sel.p.who); shake(b); st.textContent = 'Спробуй ще раз 🙂'; st.className = 'status bad'; return; }
-      sel.classList.remove('sel'); sel.classList.add('done'); sel.querySelector('.got').textContent = '→ ' + p.pos; b.classList.add('done');
+      sel.classList.remove('sel'); sel.classList.add('done'); sel.querySelector('.got').textContent = '→ ' + p.pos;
+      // Плитка переїжджає в рядок своєї пари й стає перекладом того ж кольору.
+      const row = [...left.children].indexOf(sel), there = right.children[row];
+      if (there !== b) { const mark = document.createElement('span'); right.replaceChild(mark, b); right.replaceChild(b, there); right.replaceChild(there, mark); }
+      b.style.setProperty('--c', p.c); b.textContent = p.ua; b.lang = 'uk'; b.classList.add('done');
       speak(p.who + ', ' + p.pos + '.');
       done++; if (!missed.has(p.who)) first++; sel = null;
       if (done === PAIRS.length) { st.textContent = '🎉 Усі пари! З першої спроби: ' + first + ' з ' + PAIRS.length; star(0); }
-      else { st.textContent = '✅ ' + p.who + ' → ' + p.pos + '   Зроблено: ' + done + ' з ' + PAIRS.length; }
+      else { st.textContent = '✅ ' + p.who + ' → ' + p.pos + ' · Зроблено: ' + done + ' з ' + PAIRS.length; }
       st.className = 'status ok';
     };
     right.appendChild(b);
@@ -271,13 +290,13 @@ function star(k) {
   });
   peek.onclick = () => {
     if (busy || found === PAIRS.length) return;
-    peek.disabled = true; busy = true;
+    peek.disabled = true; busy = true; peek.classList.add('counting');
     const hidden = [...grid.children].filter(b => !b.classList.contains('done') && !b.classList.contains('up'));
     hidden.forEach(b => b.classList.add('up'));
-    let t = 4; peek.textContent = '👀 ' + t + '…';
+    let t = 4; peek.textContent = '👀 Запам\'ятай! ' + t;
     const tick = setInterval(() => {
-      if (--t > 0) { peek.textContent = '👀 ' + t + '…'; return; }
-      clearInterval(tick); hidden.forEach(b => b.classList.remove('up')); busy = false; peek.disabled = false; peek.textContent = '👀 Подивитися (4 с)';
+      if (--t > 0) { peek.textContent = '👀 Запам\'ятай! ' + t; return; }
+      clearInterval(tick); peek.classList.remove('counting'); hidden.forEach(b => b.classList.remove('up')); busy = false; peek.disabled = false; peek.textContent = '👀 Подивитися (4 с)';
     }, 1000);
   };
 })();
