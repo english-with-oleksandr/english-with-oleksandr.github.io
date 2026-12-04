@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>I → my, he → his: усі пари · English with Oleksandr</title>
+<meta name="description" content="2 клас: усі пари I – my, you – your, he – his, she – her, it – its, we – our, they – their. Переклад і пари.">
+<link rel="stylesheet" href="../style.css">
+<style>
+:root{--c1:#ff8787;--c2:#74c0fc;--c3:#8ce99a;--c4:#ffd43b;--c5:#b197fc;--c6:#ffa94d;--c7:#63e6be}
+.notebook{background:var(--that);border-color:var(--that-ink)}
+.notebook b{color:var(--that-ink)}
+
+/* Зірки за завдання */
+.stars{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;justify-content:center;gap:6px;padding:8px 0;font-size:30px;border-bottom:1px solid var(--line)}
+.stars span{filter:grayscale(1);opacity:.35;transition:transform .3s}
+.stars span.on{filter:none;opacity:1;animation:pop .5s}
+@keyframes pop{50%{transform:scale(1.6) rotate(15deg)}}
+
+/* Таблиця пар */
+.pairs{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.prow{display:grid;grid-template-columns:84px 1fr 1fr auto;gap:12px;align-items:center;margin:0;padding:10px 14px;border-left:8px solid var(--c)}
+.prow .icon.art{height:76px}
+.prow .en{font-size:28px;font-weight:700;white-space:nowrap}
+.prow .en b{color:var(--that-ink)}
+.prow .ua{font-size:18px;line-height:1.3}
+.prow .ua small{display:block;color:var(--muted);font-size:15px}
+.key{background:var(--this);border-color:var(--this-ink)}
+.key b{color:var(--this-ink)}
+.key ol{margin:6px 0 0;padding-left:22px}
+.key li{margin:6px 0}
+
+/* Завдання 1 — знайди пару */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;max-width:520px;margin:12px auto}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.who{display:flex;align-items:center;gap:10px;min-height:64px;padding:6px 10px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;font-size:26px;font-weight:700;text-align:left}
+.who img{height:52px;width:auto;border-radius:8px}
+.who .got{margin-left:auto;white-space:nowrap}
+.who.done img{display:none}
+.who.done{white-space:nowrap;justify-content:center;gap:6px}
+.who.done .got{margin-left:0}
+.pos{min-height:64px;font-size:26px;font-weight:700;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;box-shadow:0 4px 0 var(--line)}
+.who.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
+.who.done{background:var(--c);border-color:var(--c);color:#2b2b33}
+.pos.done{visibility:hidden}
+.nope{animation:nope .45s;border-color:var(--bad)!important}
+@keyframes nope{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.status{min-height:1.5em;font-size:17px;text-align:center;margin:4px 0 0}
+.status.ok{color:var(--ok);font-weight:600}.status.bad{color:var(--bad)}
+
+/* Завдання 2–3 — переклад */
+.quiz .q .word{font-size:44px;font-weight:700;line-height:1.1;display:flex;align-items:center;gap:10px}
+.quiz .q .word b{color:var(--that-ink)}
+.quiz .q .icon.art{height:96px}
+.quiz .n{align-self:flex-start;font-weight:700;color:var(--muted);margin-bottom:-28px}
+
+/* Завдання 4 — memory */
+.memtop{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 16px;margin:8px 0}
+.peekall{border:2px solid var(--accent);background:var(--card);color:var(--accent);border-radius:999px;min-height:48px;padding:4px 18px;font-size:18px;font-weight:600}
+.peekall:disabled{opacity:.4}
+.moves{font-size:17px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:8px 0}
+.mc{aspect-ratio:3/4;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;padding:2px;transition:transform .25s}
+.mc .face{display:none}
+.mc .back{font-size:26px}
+.mc.up,.mc.done{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);transform:rotateY(0)}
+.mc.up .face,.mc.done .face{display:flex;flex-direction:column;align-items:center;gap:2px}
+.mc.up .back,.mc.done .back{display:none}
+.mc.done{background:var(--c);color:#2b2b33;box-shadow:none}
+.mc img{width:78%;height:auto;border-radius:6px}
+.mc .w{font-size:24px}
+.party{text-align:center;font-size:22px;font-weight:700;min-height:1.5em;margin:10px 0}
+
+@media (max-width:560px){
+  .prow{grid-template-columns:64px 1fr auto;gap:6px 10px}
+  .prow .icon.art{height:58px}
+  .prow .en{font-size:24px}
+  .prow .ua{grid-column:1/-1}
+  .prow .say{grid-row:1;grid-column:3}
+  .match{gap:8px 12px}
+  .who{font-size:22px;min-height:58px;padding:4px 8px;gap:6px}
+  .who img{height:42px}
+  .who.done{font-size:19px;padding:4px}
+  .pos{font-size:22px;min-height:58px}
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .mc .w{font-size:20px}
+}
+@media (prefers-color-scheme: dark){
+  .prow .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
+  .who img,.mc img{background:#fffaf0}
+  .quiz .q .icon.art{margin:6px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="stars" aria-label="Зірки за завдання"><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span></div>
+<main>
+<header class="site"><b>English with Oleksandr</b> · 2 клас</header>
+
+<h1>I → my, he → his: усі пари!</h1>
+<p class="lead">Сім пар слів: <b>хто</b> і <b>чий</b>. Запам'ятаймо їх усі й навчимося перекладати. За кожне завдання — ⭐.</p>
+
+<div class="card notebook">
+  <p><b>Для батьків:</b> 10–15 хвилин, разом із дитиною. Увімкніть звук. Українські слова в завданнях прочитайте дитині, якщо вона читає ще повільно.</p>
+</div>
+
+<h2>Усі пари</h2>
+<p>Ліворуч — <b>хто</b>, праворуч — <b>чий</b>. Натисни 🔊 і повтори вголос обидва слова.</p>
+<div class="pairs">
+  <div class="card prow" style="--c:var(--c1)"><img class="icon art" src="../img/art/me.jpg" alt=""><div class="en" lang="en">I → <b>my</b></div><div class="ua">я → мій<small>моя, моє, мої</small></div><button class="say" aria-label="Послухати" data-say="I, my.">🔊</button></div>
+  <div class="card prow" style="--c:var(--c2)"><img class="icon art" src="../img/art/you.jpg" alt=""><div class="en" lang="en">you → <b>your</b></div><div class="ua">ти → твій<small>ви → ваш</small></div><button class="say" aria-label="Послухати" data-say="you, your.">🔊</button></div>
+  <div class="card prow" style="--c:var(--c3)"><img class="icon art" src="../img/art/boy.jpg" alt=""><div class="en" lang="en">he → <b>his</b></div><div class="ua">він → його<small>хлопчика, тата…</small></div><button class="say" aria-label="Послухати" data-say="he, his.">🔊</button></div>
+  <div class="card prow" style="--c:var(--c4)"><img class="icon art" src="../img/art/girl.jpg" alt=""><div class="en" lang="en">she → <b>her</b></div><div class="ua">вона → її<small>дівчинки, мами…</small></div><button class="say" aria-label="Послухати" data-say="she, her.">🔊</button></div>
+  <div class="card prow" style="--c:var(--c5)"><img class="icon art" src="../img/art/cat.jpg" alt=""><div class="en" lang="en">it → <b>its</b></div><div class="ua">воно → його / її<small>тварини чи речі</small></div><button class="say" aria-label="Послухати" data-say="it, its.">🔊</button></div>
+  <div class="card prow" style="--c:var(--c6)"><img class="icon art" src="../img/art/we.jpg" alt=""><div class="en" lang="en">we → <b>our</b></div><div class="ua">ми → наш<small>наша, наше, наші</small></div><button class="say" aria-label="Послухати" data-say="we, our.">🔊</button></div>
+  <div class="card prow" style="--c:var(--c7)"><img class="icon art" src="../img/art/animals.jpg" alt=""><div class="en" lang="en">they → <b>their</b></div><div class="ua">вони → їхній<small>їхня, їхнє, їхні</small></div><button class="say" aria-label="Послухати" data-say="they, their.">🔊</button></div>
+</div>
+
+<div class="card key">
+  <b>Для батьків — головне:</b>
+  <ol>
+    <li>Ліве слово — <b>хто</b> (я, він, ми). Праве — <b>чий</b> (мій, його, наш). Діти плутають саме їх: <i lang="en">he ball</i> замість <i lang="en">his ball</i>, <i lang="en">we car</i> замість <i lang="en">our car</i>.</li>
+    <li><i lang="en">you, your</i> — і «ти, твій», і «ви, ваш»: англійською це одне слово.</li>
+    <li>Українською «мій / моя / мої» змінюються від речі. Англійською — ні: <i lang="en">my ball, my doll, my toys</i> — завжди <i lang="en">my</i>.</li>
+    <li><i lang="en">its</i> — про тварину чи річ: <i lang="en">The cat is happy. Its ball is red.</i> — «Його м'яч червоний».</li>
+  </ol>
+</div>
+
+<h2>Завдання 1. Знайди пару</h2>
+<p>Натисни <b>хто</b> ліворуч, потім його <b>чий</b> праворуч.</p>
+<div class="card" id="match">
+  <div class="match">
+    <div class="col left"></div>
+    <div class="col right" lang="en"></div>
+  </div>
+  <p class="status"></p>
+</div>
+
+<h2>Завдання 2. Як це українською?</h2>
+<p>Натисни 🔊, послухай і вибери переклад.</p>
+<div class="quiz" id="q-en">
+  <div class="card q" data-answer="his — його"><span class="n">1</span><img class="icon art" src="../img/art/boy.jpg" alt=""><div class="word" lang="en"><b>his</b><button class="say" aria-label="Послухати" data-say="his">🔊</button></div><div class="choices"><button class="choice">він</button><button class="choice" data-ok>його</button><button class="choice">її</button></div><p class="result"></p></div>
+  <div class="card q" data-answer="our — наш"><span class="n">2</span><img class="icon art" src="../img/art/we.jpg" alt=""><div class="word" lang="en"><b>our</b><button class="say" aria-label="Послухати" data-say="our">🔊</button></div><div class="choices"><button class="choice" data-ok>наш</button><button class="choice">ми</button><button class="choice">їхній</button></div><p class="result"></p></div>
+  <div class="card q" data-answer="her — її"><span class="n">3</span><img class="icon art" src="../img/art/girl.jpg" alt=""><div class="word" lang="en"><b>her</b><button class="say" aria-label="Послухати" data-say="her">🔊</button></div><div class="choices"><button class="choice">його</button><button class="choice">вона</button><button class="choice" data-ok>її</button></div><p class="result"></p></div>
+  <div class="card q" data-answer="they — вони"><span class="n">4</span><img class="icon art" src="../img/art/animals.jpg" alt=""><div class="word" lang="en"><b>they</b><button class="say" aria-label="Послухати" data-say="they">🔊</button></div><div class="choices"><button class="choice">їхній</button><button class="choice" data-ok>вони</button><button class="choice">ми</button></div><p class="result"></p></div>
+  <div class="card q" data-answer="my — мій"><span class="n">5</span><img class="icon art" src="../img/art/me.jpg" alt=""><div class="word" lang="en"><b>my</b><button class="say" aria-label="Послухати" data-say="my">🔊</button></div><div class="choices"><button class="choice">я</button><button class="choice">твій</button><button class="choice" data-ok>мій</button></div><p class="result"></p></div>
+  <div class="card q" data-answer="their — їхній"><span class="n">6</span><img class="icon art" src="../img/art/animals.jpg" alt=""><div class="word" lang="en"><b>their</b><button class="say" aria-label="Послухати" data-say="their">🔊</button></div><div class="choices"><button class="choice" data-ok>їхній</button><button class="choice">вони</button><button class="choice">наш</button></div><p class="result"></p></div>
+  <div class="card q" data-answer="your — твій / ваш"><span class="n">7</span><img class="icon art" src="../img/art/you.jpg" alt=""><div class="word" lang="en"><b>your</b><button class="say" aria-label="Послухати" data-say="your">🔊</button></div><div class="choices"><button class="choice">ти</button><button class="choice" data-ok>твій</button><button class="choice">мій</button></div><p class="result"></p></div>
+  <div class="card q" data-answer="he — він"><span class="n">8</span><img class="icon art" src="../img/art/boy.jpg" alt=""><div class="word" lang="en"><b>he</b><button class="say" aria-label="Послухати" data-say="he">🔊</button></div><div class="choices"><button class="choice" data-ok>він</button><button class="choice">його</button><button class="choice">вона</button></div><p class="result"></p></div>
+  <div class="card q" data-answer="its — його / її"><span class="n">9</span><img class="icon art" src="../img/art/cat.jpg" alt=""><div class="word" lang="en"><b>its</b><button class="say" aria-label="Послухати" data-say="its">🔊</button></div><div class="choices"><button class="choice">воно</button><button class="choice">їхній</button><button class="choice" data-ok>його / її</button></div><p class="result"></p></div>
+  <p class="score"></p>
+</div>
+
+<h2>Завдання 3. Як це англійською?</h2>
+<p>Подивись на картинку, прочитай слово і вибери англійське.</p>
+<div class="quiz" id="q-ua">
+  <div class="card q" data-answer="our"><span class="n">1</span><img class="icon art" src="../img/art/we.jpg" alt=""><div class="word"><b>наш</b></div><div class="choices" lang="en"><button class="choice">we</button><button class="choice" data-ok>our</button><button class="choice">their</button></div><p class="result"></p></div>
+  <div class="card q" data-answer="she"><span class="n">2</span><img class="icon art" src="../img/art/girl.jpg" alt=""><div class="word"><b>вона</b></div><div class="choices" lang="en"><button class="choice" data-ok>she</button><button class="choice">her</button><button class="choice">he</button></div><p class="result"></p></div>
+  <div class="card q" data-answer="his"><span class="n">3</span><img class="icon art" src="../img/art/boy.jpg" alt=""><div class="word"><b>його</b></div><div class="choices" lang="en"><button class="choice">he</button><button class="choice">her</button><button class="choice" data-ok>his</button></div><p class="result"></p></div>
+  <div class="card q" data-answer="their"><span class="n">4</span><img class="icon art" src="../img/art/animals.jpg" alt=""><div class="word"><b>їхній</b></div><div class="choices" lang="en"><button class="choice" data-ok>their</button><button class="choice">they</button><button class="choice">our</button></div><p class="result"></p></div>
+  <div class="card q" data-answer="I"><span class="n">5</span><img class="icon art" src="../img/art/me.jpg" alt=""><div class="word"><b>я</b></div><div class="choices" lang="en"><button class="choice">my</button><button class="choice" data-ok>I</button><button class="choice">you</button></div><p class="result"></p></div>
+  <div class="card q" data-answer="your"><span class="n">6</span><img class="icon art" src="../img/art/children.jpg" alt=""><div class="word"><b>ваш</b></div><div class="choices" lang="en"><button class="choice">you</button><button class="choice">our</button><button class="choice" data-ok>your</button></div><p class="result"></p></div>
+  <div class="card q" data-answer="we"><span class="n">7</span><img class="icon art" src="../img/art/we.jpg" alt=""><div class="word"><b>ми</b></div><div class="choices" lang="en"><button class="choice" data-ok>we</button><button class="choice">our</button><button class="choice">they</button></div><p class="result"></p></div>
+  <div class="card q" data-answer="her"><span class="n">8</span><img class="icon art" src="../img/art/girl.jpg" alt=""><div class="word"><b>її</b></div><div class="choices" lang="en"><button class="choice">she</button><button class="choice" data-ok>her</button><button class="choice">his</button></div><p class="result"></p></div>
+  <div class="card q" data-answer="my"><span class="n">9</span><img class="icon art" src="../img/art/me.jpg" alt=""><div class="word"><b>мій</b></div><div class="choices" lang="en"><button class="choice">I</button><button class="choice">your</button><button class="choice" data-ok>my</button></div><p class="result"></p></div>
+  <p class="score"></p>
+</div>
+
+<h2>Завдання 4. Знайди пару з пам'яті</h2>
+<p>Під картками сховалися всі 14 слів. Натисни «👀 Подивитися» — картки відкриються на 4 секунди. Запам'ятай! Потім відкривай по дві картки й шукай пари: <i lang="en">he — his</i>.</p>
+<div class="card" id="memory">
+  <div class="memtop"><button class="peekall">👀 Подивитися (4 с)</button><span class="moves">Спроб: 0</span></div>
+  <div class="grid" lang="en"></div>
+  <p class="party"></p>
+</div>
+
+<p class="party" id="final"></p>
+
+<footer>Для батьків: у завданнях неправильна відповідь червоніє — це підказка, спробуйте ще раз. Якщо дитина плутає «хто» і «чий» (<i lang="en">he</i> і <i lang="en">his</i>), поверніться до таблиці «Усі пари» й повторіть пари вголос. У завданні 4 подивитися картки можна скільки завгодно разів. 🔊 — запис британської вимови.</footer>
+</main>
+<script src="../site.js"></script>
+<script>
+const PAIRS = [
+  { who: 'I', pos: 'my', img: 'me', c: 'var(--c1)' },
+  { who: 'you', pos: 'your', img: 'you', c: 'var(--c2)' },
+  { who: 'he', pos: 'his', img: 'boy', c: 'var(--c3)' },
+  { who: 'she', pos: 'her', img: 'girl', c: 'var(--c4)' },
+  { who: 'it', pos: 'its', img: 'cat', c: 'var(--c5)' },
+  { who: 'we', pos: 'our', img: 'we', c: 'var(--c6)' },
+  { who: 'they', pos: 'their', img: 'animals', c: 'var(--c7)' },
+];
+const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const art = n => `../img/art/${n}.jpg`;
+function shake(el) { el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope'); setTimeout(() => el.classList.remove('nope'), 500); }
+
+// Зірки: по одній за кожне завдання; усі чотири — вітання.
+const stars = [...document.querySelectorAll('.stars span')];
+const got = new Set();
+function star(k) {
+  if (got.has(k)) return;
+  got.add(k); stars[k].classList.add('on');
+  if (got.size === stars.length) { document.getElementById('final').textContent = '🏆 Чотири зірки! Ти знаєш усі пари! 🎉'; document.querySelector('.stars').insertAdjacentHTML('beforeend', '<b class="cup">🏆</b>'); }
+}
+
+// Завдання 1: хто → чий.
+(() => {
+  const box = document.getElementById('match'), left = box.querySelector('.left'), right = box.querySelector('.right'), st = box.querySelector('.status');
+  let sel = null, done = 0, first = 0; const missed = new Set();
+  mix(PAIRS).forEach(p => {
+    const b = document.createElement('button'); b.className = 'who'; b.style.setProperty('--c', p.c);
+    b.innerHTML = `<img src="${art(p.img)}" alt=""><span lang="en">${p.who}</span><span class="got" lang="en"></span>`;
+    b.onclick = () => { if (b.classList.contains('done')) return; left.querySelectorAll('.who').forEach(x => x.classList.remove('sel')); sel = b; b.classList.add('sel'); b.p = p; st.textContent = 'Тепер — його пара праворуч 👉'; st.className = 'status'; };
+    b.p = p; left.appendChild(b);
+  });
+  mix(PAIRS).forEach(p => {
+    const b = document.createElement('button'); b.className = 'pos'; b.textContent = p.pos;
+    b.onclick = () => {
+      if (!sel) { st.textContent = 'Спершу натисни слово ліворуч 👈'; st.className = 'status'; return; }
+      if (sel.p.pos !== p.pos) { missed.add(sel.p.who); shake(b); st.textContent = 'Спробуй ще раз 🙂'; st.className = 'status bad'; return; }
+      sel.classList.remove('sel'); sel.classList.add('done'); sel.querySelector('.got').textContent = '→ ' + p.pos; b.classList.add('done');
+      speak(p.who + ', ' + p.pos + '.');
+      done++; if (!missed.has(p.who)) first++; sel = null;
+      if (done === PAIRS.length) { st.textContent = '🎉 Усі пари! З першої спроби: ' + first + ' з ' + PAIRS.length; star(0); }
+      else { st.textContent = '✅ ' + p.who + ' → ' + p.pos + '   Зроблено: ' + done + ' з ' + PAIRS.length; }
+      st.className = 'status ok';
+    };
+    right.appendChild(b);
+  });
+})();
+
+// Завдання 2–3: зірка, коли всі питання зроблено (саму перевірку робить site.js).
+[['q-en', 1], ['q-ua', 2]].forEach(([id, k]) => {
+  const quiz = document.getElementById(id), qs = quiz.querySelectorAll('.q');
+  quiz.addEventListener('click', () => setTimeout(() => { if ([...qs].every(q => q.dataset.done)) star(k); }));
+});
+// У завданні 2 site.js озвучує data-answer «his — його»: slug лише з латиниці → audio/his.mp3.
+
+// Завдання 4: memory з 14 карток; «Подивитися» відкриває всі на 4 секунди.
+(() => {
+  const box = document.getElementById('memory'), grid = box.querySelector('.grid'), peek = box.querySelector('.peekall'), mv = box.querySelector('.moves'), party = box.querySelector('.party');
+  const cards = mix(PAIRS.flatMap(p => [
+    { key: p.who, word: p.who, img: p.img, c: p.c },
+    { key: p.who, word: p.pos, c: p.c },
+  ]));
+  let open = [], moves = 0, found = 0, busy = false;
+  cards.forEach(c => {
+    const b = document.createElement('button'); b.className = 'mc'; b.style.setProperty('--c', c.c);
+    b.innerHTML = `<span class="back">?</span><span class="face">${c.img ? `<img src="${art(c.img)}" alt="">` : ''}<span class="w">${c.word}</span></span>`;
+    b.c = c; grid.appendChild(b);
+    b.onclick = () => {
+      if (busy || b.classList.contains('up') || b.classList.contains('done')) return;
+      b.classList.add('up'); speak(c.word); open.push(b);
+      if (open.length < 2) return;
+      moves++; mv.textContent = 'Спроб: ' + moves;
+      const [x, y] = open; open = [];
+      if (x.c.key === y.c.key) {
+        x.classList.replace('up', 'done'); y.classList.replace('up', 'done');
+        const p = PAIRS.find(p => p.who === x.c.key);
+        setTimeout(() => speak(p.who + ', ' + p.pos + '.'), 600);
+        if (++found === PAIRS.length) {
+          party.textContent = `🎉 Усі 7 пар за ${moves} спроб${moves <= 10 ? ' — супер-пам\'ять! 🧠' : '! Спробуй ще раз — швидше?'}`;
+          star(3); peek.disabled = true;
+          const again = document.createElement('button'); again.className = 'peekall'; again.textContent = '🔁 Ще раз'; again.onclick = () => location.reload(); party.after(again);
+        }
+      } else { busy = true; setTimeout(() => { x.classList.remove('up'); y.classList.remove('up'); busy = false; }, 1100); }
+    };
+  });
+  peek.onclick = () => {
+    if (busy || found === PAIRS.length) return;
+    peek.disabled = true; busy = true;
+    const hidden = [...grid.children].filter(b => !b.classList.contains('done') && !b.classList.contains('up'));
+    hidden.forEach(b => b.classList.add('up'));
+    let t = 4; peek.textContent = '👀 ' + t + '…';
+    const tick = setInterval(() => {
+      if (--t > 0) { peek.textContent = '👀 ' + t + '…'; return; }
+      clearInterval(tick); hidden.forEach(b => b.classList.remove('up')); busy = false; peek.disabled = false; peek.textContent = '👀 Подивитися (4 с)';
+    }, 1000);
+  };
+})();
+</script>
+</body>
+</html>
