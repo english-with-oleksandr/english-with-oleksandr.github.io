@@ -52,13 +52,15 @@
 .sent .pics{display:flex;align-items:center;gap:10px}
 .sent .pics .icon.art{height:96px}
 .sent .slots{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;min-height:48px}
-.sent.tr .slots{min-height:98px;align-content:center}
+.sent.tr .slots,.sent.bd .slots{min-height:98px;align-content:center}
 .sent .slot{display:inline-flex;min-width:52px;min-height:44px;border:2px dashed var(--muted);border-radius:12px}
 .sent .slot.full{min-width:0;min-height:0;border-width:0}
 .sent .slot.next{border-color:var(--accent)}
 .sent .dot{font-size:26px;font-weight:700;line-height:1;margin-left:-4px}
 .sent .pool{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.sent .tile{min-width:0;min-height:44px;padding:4px 12px;font-size:21px;box-shadow:0 3px 0 var(--line)}
+.sent .tile{min-width:0;min-height:44px;padding:4px 12px;font-size:21px;box-shadow:0 3px 0 var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
+.sent .tile.moving{z-index:5;cursor:grabbing;opacity:.9}
+.sent .slots.over .slot.next{border-color:var(--ok);border-style:solid}
 .sent .result{min-height:1.8em;font-size:16px;margin:0}
 .sent .pool .result{min-height:0;margin:0;align-self:center;font-size:18px;line-height:1.3}
 .sent .slot .tile{box-shadow:none;background:var(--this);color:var(--this-ink);border-color:var(--this-ink)}
@@ -101,8 +103,8 @@
   <p><b>Знадобиться звичайний зошит у лінію і ручка</b> (не робочий зошит Fly High) — у завданні 3 дитина пише в зошит. Увімкніть звук. Разом 15–20 хвилин.</p>
 </div>
 
-<h2>Коли яке слово?</h2>
-<p>Натисни 🔊 і повтори вголос.</p>
+<h2>Слова і приклади</h2>
+<p>Прочитай речення, потім натисни 🔊 і повтори вголос.</p>
 <div class="rows">
   <div class="card row">
     <img class="icon art" src="../img/art/head.jpg" alt="">
@@ -189,9 +191,9 @@
 </div>
 
 <h2>Завдання 2. Склади переклад</h2>
-<p>Прочитай речення англійською (🔊 — послухати). Натискай українські слова по черзі. Обережно: є зайві!</p>
+<p>Прочитай речення англійською (🔊 — послухати). Натискай українські слова по черзі або перетягуй їх у рядок. Обережно: є зайві!</p>
 <div class="build" id="tr">
-  <div class="card sent tr" data-words="У|мене|є|домашня|тваринка" data-extra="неї|немає|комаха" data-dots="" data-full="У мене є домашня тваринка.">
+  <div class="card sent tr" data-words="У|мене|є|домашня|тваринка" data-extra="неї|немає|рука" data-dots="" data-full="У мене є домашня тваринка.">
     <span class="n">1</span>
     <div class="eng"><b lang="en">I've got a pet.</b> <button class="say" aria-label="Послухати" data-say="I've got a pet.">🔊</button></div>
     <div class="slots"></div>
@@ -212,9 +214,9 @@
     <div class="pool"></div>
     <div class="result"></div>
   </div>
-  <div class="card sent tr" data-words="Подивіться|Це|велике" data-extra="маленьке|Ми|гарне" data-dots="0" data-full="Подивіться. Це велике.">
+  <div class="card sent tr" data-words="У|неї|великі|крила" data-extra="мене|маленькі|голови" data-dots="" data-full="У неї великі крила.">
     <span class="n">4</span>
-    <div class="eng"><b lang="en">Look. That's big.</b> <button class="say" aria-label="Послухати" data-say="Look. That's big.">🔊</button></div>
+    <div class="eng"><b lang="en">It's got big wings.</b> <button class="say" aria-label="Послухати" data-say="It's got big wings.">🔊</button></div>
     <div class="slots"></div>
     <div class="pool"></div>
     <div class="result"></div>
@@ -223,7 +225,7 @@
 </div>
 
 <h2>Завдання 3. Склади речення і напиши</h2>
-<p>Склади речення з плиток. Обережно: одне слово зайве! Потім <b>напиши речення в зошит</b>.</p>
+<p>Склади речення з плиток: натискай по черзі або перетягуй. Обережно: одне слово зайве! Потім <b>напиши речення в зошит</b>.</p>
 <div class="build" id="bd">
   <div class="card sent bd" data-words="This is my hand" data-extra="arm" data-answer="This is my hand.">
     <span class="n">1</span>
@@ -264,7 +266,7 @@
 </div>
 <p>Помилився в зошиті? Нічого страшного — виправ і напиши речення ще раз.</p>
 
-<footer>Для батьків: у завданні 1 плитки зникають, коли на них натиснути; можна відкрити все або вгадати раніше. Завдання 2 — з історії на уроці: складіть переклад по черзі, зайві слова не пасують. У завданні 3 зайве слово — інша частина тіла; складене речення дитина переписує в зошит. 🔊 — запис британської вимови.</footer>
+<footer>Для батьків: у завданні 1 плитки зникають, коли на них натиснути; можна відкрити все або вгадати раніше. Завдання 2 — речення з уроку: складіть переклад по черзі, зайві слова не пасують. У завданні 3 зайве слово — інша частина тіла; складене речення дитина переписує в зошит. 🔊 — запис британської вимови.</footer>
 </main>
 <script src="../site.js"></script>
 <script>
@@ -278,7 +280,7 @@ function shake(el) {
   const box = document.getElementById('rounds');
   const cards = [...box.querySelectorAll('.rd')];
   const score = box.querySelector('.rscore');
-  let done = 0;
+  let done = 0, first = 0;
   const opened = card => card.querySelectorAll('.tl.open').length;
   cards.forEach(card => {
     const count = card.querySelector('.cnt b'), result = card.querySelector('.result');
@@ -287,7 +289,7 @@ function shake(el) {
     card.querySelectorAll('.choice').forEach(c => c.addEventListener('click', () => {
       if (card.classList.contains('done')) return;
       if (c.dataset.ok === undefined) {
-        c.classList.add('wrong'); result.textContent = 'Спробуй ще раз 🙂'; result.className = 'result bad';
+        card.dataset.missed = '1'; c.classList.add('wrong'); result.textContent = 'Спробуй ще раз 🙂'; result.className = 'result bad';
         return;
       }
       count.textContent = opened(card);
@@ -295,8 +297,8 @@ function shake(el) {
       c.classList.add('right'); card.classList.add('done');
       result.textContent = '✅ ' + card.dataset.answer; result.className = 'result ok';
       speak(card.dataset.answer);
-      done++;
-      score.textContent = done === cards.length ? '🎉 Готово!' : 'Зроблено: ' + done + ' з ' + cards.length;
+      done++; if (!card.dataset.missed) first++;
+      score.textContent = done === cards.length ? '🎉 Готово! З першої спроби: ' + first + ' з ' + cards.length : 'Зроблено: ' + done + ' з ' + cards.length;
     }));
   });
   score.textContent = 'Зроблено: 0 з ' + cards.length;
@@ -307,7 +309,7 @@ function builder(boxId, onDone) {
   const box = document.getElementById(boxId);
   const cards = [...box.querySelectorAll('.sent')];
   const score = box.querySelector('.score');
-  let done = 0;
+  let done = 0, first = 0;
   const mix = (a, firstWord) => { a = a.slice(); do { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } } while (a[0] === firstWord); return a; };
   cards.forEach(card => {
     const sep = card.classList.contains('tr') ? '|' : ' ';
@@ -328,7 +330,34 @@ function builder(boxId, onDone) {
     requestAnimationFrame(keep); addEventListener('resize', () => { if (!card.classList.contains('done')) keep(); });
     pool.addEventListener('click', e => {
       const t = e.target.closest('.tile');
+      if (!t || t.dataset.dragged) return;
+      take(t);
+    });
+    // Перетягування пальцем чи мишкою: плитку кидають на рядок — те саме, що натиснути її.
+    pool.addEventListener('pointerdown', e => {
+      const t = e.target.closest('.tile');
       if (!t || next >= words.length) return;
+      const sx = e.clientX, sy = e.clientY;
+      let moved = false;
+      t.setPointerCapture(e.pointerId);
+      const overSlots = ev => document.elementsFromPoint(ev.clientX, ev.clientY).some(x => x === slotsBox || slotsBox.contains(x));
+      const move = ev => {
+        const dx = ev.clientX - sx, dy = ev.clientY - sy;
+        if (!moved && Math.hypot(dx, dy) < 10) return;
+        moved = true; t.classList.add('moving'); t.style.transform = `translate(${dx}px,${dy}px)`;
+        slotsBox.classList.toggle('over', overSlots(ev));
+      };
+      const up = ev => {
+        t.removeEventListener('pointermove', move); t.removeEventListener('pointerup', up); t.removeEventListener('pointercancel', up);
+        slotsBox.classList.remove('over'); t.classList.remove('moving'); t.style.transform = '';
+        if (!moved) return;
+        t.dataset.dragged = '1'; setTimeout(() => delete t.dataset.dragged, 400);
+        if (ev.type === 'pointerup' && overSlots(ev)) take(t);
+      };
+      t.addEventListener('pointermove', move); t.addEventListener('pointerup', up); t.addEventListener('pointercancel', up);
+    });
+    function take(t) {
+      if (next >= words.length) return;
       if (t.textContent !== words[next]) {
         missed = true; shake(t);
         result.textContent = 'Спробуй ще раз 🙂'; result.className = 'result bad';
@@ -339,9 +368,9 @@ function builder(boxId, onDone) {
       if (next < words.length) return;
       card.classList.add('done');
       onDone(card, pool);
-      done++;
-      score.textContent = done === cards.length ? '🎉 Готово!' : 'Зроблено: ' + done + ' з ' + cards.length;
-    });
+      done++; if (!missed) first++;
+      score.textContent = done === cards.length ? '🎉 Готово! З першої спроби: ' + first + ' з ' + cards.length : 'Зроблено: ' + done + ' з ' + cards.length;
+    }
   });
   score.textContent = 'Зроблено: 0 з ' + cards.length;
 }
