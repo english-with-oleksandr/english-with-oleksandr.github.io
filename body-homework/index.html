@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Частини тіла: тренуємося · English with Oleksandr</title>
+<meta name="description" content="2 клас, додаткове завдання: head, body, arm, hand, leg, feet, wing — відкрий і вгадай, склади переклад, склади речення.">
+<link rel="stylesheet" href="../style.css">
+<style>
+.notebook{background:var(--that);border-color:var(--that-ink)}
+.notebook b{color:var(--that-ink)}
+
+.rows{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.row{display:grid;grid-template-columns:96px 150px 1fr auto;gap:14px;align-items:center;margin:0}
+.row .icon.art{height:80px}
+.row .pair{font-size:26px;font-weight:700;white-space:nowrap}
+.row .pair b{color:var(--that-ink)}
+.row .pair small{display:block;font-size:15px;font-weight:400;color:var(--muted);white-space:normal}
+.row .en{font-size:20px;font-weight:600;line-height:1.3}
+.row .ua{color:var(--muted);font-size:16px}
+.key{background:var(--this);border-color:var(--this-ink)}
+.key b{color:var(--this-ink)}
+.key ol{margin:6px 0 0;padding-left:22px}
+.key li{margin:6px 0}
+.bad-good{white-space:nowrap}
+.bad-good s{color:var(--bad)}
+
+/* Завдання 1: відкрий і вгадай */
+.rounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:12px 0}
+.rd{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.rv{position:relative;width:240px;height:240px;border-radius:12px;overflow:hidden;margin:6px}
+.rv img{display:block;width:100%;height:100%;object-fit:cover}
+.rv .grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px}
+.tl{border:0;border-radius:8px;background:var(--accent);color:#fff;font-size:28px;font-weight:700;padding:0;transition:opacity .3s,visibility 0s .3s}
+.tl.open{opacity:0;visibility:hidden;pointer-events:none}
+.cnt{margin:0;min-height:1.8em;color:var(--muted);font-size:16px}
+.rd .result{min-height:1.8em;font-size:17px}
+.rd.done{border-color:var(--ok)}
+.rd .choices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.rscore{font-weight:600;min-height:1.8em;margin:4px 0 0;grid-column:1/-1}
+
+/* Завдання 2 і 3 */
+.tile{min-height:52px;min-width:72px;padding:6px 14px;font-size:24px;font-weight:700;background:var(--card);color:var(--ink);
+  border:2px solid var(--line);border-radius:14px;box-shadow:0 4px 0 var(--line)}
+.tile.sel{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);box-shadow:0 7px 0 var(--accent)}
+.build{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:12px 0}
+.sent{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative;padding:12px}
+.sent .n{position:absolute;left:14px;top:10px;font-weight:700;color:var(--muted)}
+.sent .eng{font-size:22px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 24px}
+.sent .eng .say{font-size:20px}
+.sent .pics{display:flex;align-items:center;gap:10px}
+.sent .pics .icon.art{height:96px}
+.sent .slots{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;min-height:48px}
+.sent.tr .slots{min-height:98px;align-content:center}
+.sent .slot{display:inline-flex;min-width:52px;min-height:44px;border:2px dashed var(--muted);border-radius:12px}
+.sent .slot.full{min-width:0;min-height:0;border-width:0}
+.sent .slot.next{border-color:var(--accent)}
+.sent .dot{font-size:26px;font-weight:700;line-height:1;margin-left:-4px}
+.sent .pool{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.sent .tile{min-width:0;min-height:44px;padding:4px 12px;font-size:21px;box-shadow:0 3px 0 var(--line)}
+.sent .result{min-height:1.8em;font-size:16px;margin:0}
+.sent .pool .result{min-height:0;margin:0;align-self:center;font-size:18px;line-height:1.3}
+.sent .slot .tile{box-shadow:none;background:var(--this);color:var(--this-ink);border-color:var(--this-ink)}
+.sent .tile.nope{animation:nope .45s;border-color:var(--bad);color:var(--bad)}
+.sent.done{border-color:var(--ok)}
+.result{text-align:center}
+.score{font-weight:600;min-height:1.8em;grid-column:1/-1}
+@keyframes nope{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@media (max-width:560px){
+  .row{grid-template-columns:72px 1fr auto;gap:8px 12px}
+  .row .icon.art{height:60px}
+  .row .pair{white-space:normal}
+  .row .text{grid-column:1/-1}
+  .row .say{grid-row:1;grid-column:3}
+  .rounds,.build{grid-template-columns:1fr}
+  .sent .pics .icon.art{height:72px}
+  .sent .slot{min-width:46px;min-height:42px}
+  .sent .pool{gap:5px}
+  .sent .tile{font-size:18px;padding:4px 8px;min-height:42px}
+}
+@media (prefers-color-scheme: dark){
+  .row .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
+  .sent .pics .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
+  .rv{box-shadow:0 0 0 4px #fffaf0}
+  .rv img{background:#fffaf0}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="site"><b>English with Oleksandr</b> · 2 клас</header>
+
+<h1>Частини тіла: тренуємося!</h1>
+<p class="lead">Додаткове завдання до уроку <b lang="en">I've got a pet.</b> (Fly High 2, стор. 54).</p>
+
+<div class="card notebook">
+  <p><b>Знадобиться звичайний зошит у лінію і ручка</b> (не робочий зошит Fly High) — у завданні 3 дитина пише в зошит. Увімкніть звук. Разом 15–20 хвилин.</p>
+</div>
+
+<h2>Коли яке слово?</h2>
+<p>Натисни 🔊 і повтори вголос.</p>
+<div class="rows">
+  <div class="card row">
+    <img class="icon art" src="../img/art/head.jpg" alt="">
+    <div class="pair" lang="en"><b>head</b><small lang="uk">→ голова</small></div>
+    <div class="text"><div class="en" lang="en">Touch your head.</div><div class="ua">Торкнися голови.</div></div>
+    <button class="say" aria-label="Послухати" data-say="Touch your head.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/body.jpg" alt="">
+    <div class="pair" lang="en"><b>body</b><small lang="uk">→ тулуб</small></div>
+    <div class="text"><div class="en" lang="en">Touch your body.</div><div class="ua">Торкнися тулуба.</div></div>
+    <button class="say" aria-label="Послухати" data-say="Touch your body.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/arm.jpg" alt="">
+    <div class="pair" lang="en"><b>arm</b><small lang="uk">→ рука</small></div>
+    <div class="text"><div class="en" lang="en">Touch your arm.</div><div class="ua">Торкнися руки.</div></div>
+    <button class="say" aria-label="Послухати" data-say="Touch your arm.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/hand.jpg" alt="">
+    <div class="pair" lang="en"><b>hand</b><small lang="uk">→ кисть руки</small></div>
+    <div class="text"><div class="en" lang="en">Clap your hands.</div><div class="ua">Плесни в долоні.</div></div>
+    <button class="say" aria-label="Послухати" data-say="Clap your hands.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/leg.jpg" alt="">
+    <div class="pair" lang="en"><b>leg</b><small lang="uk">→ нога</small></div>
+    <div class="text"><div class="en" lang="en">Touch your leg.</div><div class="ua">Торкнися ноги.</div></div>
+    <button class="say" aria-label="Послухати" data-say="Touch your leg.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/feet.jpg" alt="">
+    <div class="pair" lang="en"><b>feet</b><small lang="uk">→ ступні</small></div>
+    <div class="text"><div class="en" lang="en">They're on my feet!</div><div class="ua">Вони в мене на ногах!</div></div>
+    <button class="say" aria-label="Послухати" data-say="They're on my feet!">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/wing.jpg" alt="">
+    <div class="pair" lang="en"><b>wing</b><small lang="uk">→ крило</small></div>
+    <div class="text"><div class="en" lang="en">Look at the wing.</div><div class="ua">Подивися на крило.</div></div>
+    <button class="say" aria-label="Послухати" data-say="Look at the wing.">🔊</button>
+  </div>
+</div>
+
+<div class="card key">
+  <b>Для батьків — головне:</b>
+  <ol>
+    <li>Українське «рука» — це і <i lang="en">arm</i> (уся рука), і <i lang="en">hand</i> (кисть). «Нога» — <i lang="en">leg</i>, а ступня — <i lang="en">foot</i>.</li>
+    <li>Одна ступня — <i lang="en">foot</i>, дві — <i lang="en">feet</i>, без -s. Інші слова в множині мають -s: <i lang="en">hands, arms, legs, wings</i>. Типова помилка: <span class="bad-good" lang="en"><s>two foots</s> → two feet</span>.</li>
+    <li><i lang="en">Its</i> — «його / її» про тварину чи комаху: <i lang="en">Its name is Rex.</i> — «Його звати Рекс». <i lang="en">It's</i> = <i lang="en">It is</i>: <i lang="en">It's an insect.</i> — «Це комаха». А <i lang="en">It's got six legs</i> — «У неї шість ніг». Діти плутають: <span class="bad-good" lang="en"><s>It's name is Rex.</s> → Its name is Rex.</span></li>
+    <li>Гра на уроці: «Touch your head!» — дорослий каже, дитина торкається. Пограйте вдома 2–3 хвилини, потім поміняйтеся ролями.</li>
+  </ol>
+</div>
+
+<h2>Завдання 1. Відкрий і вгадай</h2>
+<p>Натискай на плитки — під ними картинка. Вгадай, що це, і вибери слово.</p>
+<div class="rounds" id="rounds">
+  <div class="card rd" data-answer="hand">
+    <div class="rv"><img src="../img/art/hand.jpg" alt=""><div class="grid"><button class="tl" aria-label="Плитка 1">1</button><button class="tl" aria-label="Плитка 2">2</button><button class="tl" aria-label="Плитка 3">3</button><button class="tl" aria-label="Плитка 4">4</button><button class="tl" aria-label="Плитка 5">5</button><button class="tl" aria-label="Плитка 6">6</button><button class="tl" aria-label="Плитка 7">7</button><button class="tl" aria-label="Плитка 8">8</button><button class="tl" aria-label="Плитка 9">9</button></div></div>
+    <p class="cnt">Відкрито плиток: <b>0</b></p>
+    <div class="choices"><button class="choice word" lang="en" data-ok>hand</button><button class="choice word" lang="en">arm</button><button class="choice word" lang="en">feet</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card rd" data-answer="feet">
+    <div class="rv"><img src="../img/art/feet.jpg" alt=""><div class="grid"><button class="tl" aria-label="Плитка 1">1</button><button class="tl" aria-label="Плитка 2">2</button><button class="tl" aria-label="Плитка 3">3</button><button class="tl" aria-label="Плитка 4">4</button><button class="tl" aria-label="Плитка 5">5</button><button class="tl" aria-label="Плитка 6">6</button><button class="tl" aria-label="Плитка 7">7</button><button class="tl" aria-label="Плитка 8">8</button><button class="tl" aria-label="Плитка 9">9</button></div></div>
+    <p class="cnt">Відкрито плиток: <b>0</b></p>
+    <div class="choices"><button class="choice word" lang="en">wing</button><button class="choice word" lang="en" data-ok>feet</button><button class="choice word" lang="en">hand</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card rd" data-answer="wing">
+    <div class="rv"><img src="../img/art/wing.jpg" alt=""><div class="grid"><button class="tl" aria-label="Плитка 1">1</button><button class="tl" aria-label="Плитка 2">2</button><button class="tl" aria-label="Плитка 3">3</button><button class="tl" aria-label="Плитка 4">4</button><button class="tl" aria-label="Плитка 5">5</button><button class="tl" aria-label="Плитка 6">6</button><button class="tl" aria-label="Плитка 7">7</button><button class="tl" aria-label="Плитка 8">8</button><button class="tl" aria-label="Плитка 9">9</button></div></div>
+    <p class="cnt">Відкрито плиток: <b>0</b></p>
+    <div class="choices"><button class="choice word" lang="en" data-ok>wing</button><button class="choice word" lang="en">head</button><button class="choice word" lang="en">body</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card rd" data-answer="head">
+    <div class="rv"><img src="../img/art/head.jpg" alt=""><div class="grid"><button class="tl" aria-label="Плитка 1">1</button><button class="tl" aria-label="Плитка 2">2</button><button class="tl" aria-label="Плитка 3">3</button><button class="tl" aria-label="Плитка 4">4</button><button class="tl" aria-label="Плитка 5">5</button><button class="tl" aria-label="Плитка 6">6</button><button class="tl" aria-label="Плитка 7">7</button><button class="tl" aria-label="Плитка 8">8</button><button class="tl" aria-label="Плитка 9">9</button></div></div>
+    <p class="cnt">Відкрито плиток: <b>0</b></p>
+    <div class="choices"><button class="choice word" lang="en">body</button><button class="choice word" lang="en">arm</button><button class="choice word" lang="en" data-ok>head</button></div>
+    <div class="result"></div>
+  </div>
+  <p class="rscore"></p>
+</div>
+
+<h2>Завдання 2. Склади переклад</h2>
+<p>Прочитай речення англійською (🔊 — послухати). Натискай українські слова по черзі. Обережно: є зайві!</p>
+<div class="build" id="tr">
+  <div class="card sent tr" data-words="У|мене|є|домашня|тваринка" data-extra="неї|немає|комаха" data-dots="" data-full="У мене є домашня тваринка.">
+    <span class="n">1</span>
+    <div class="eng"><b lang="en">I've got a pet.</b> <button class="say" aria-label="Послухати" data-say="I've got a pet.">🔊</button></div>
+    <div class="slots"></div>
+    <div class="pool"></div>
+    <div class="result"></div>
+  </div>
+  <div class="card sent tr" data-words="У|неї|шість|ніг" data-extra="мене|рук|крил" data-dots="" data-full="У неї шість ніг.">
+    <span class="n">2</span>
+    <div class="eng"><b lang="en">It's got six legs.</b> <button class="say" aria-label="Послухати" data-say="It's got six legs.">🔊</button></div>
+    <div class="slots"></div>
+    <div class="pool"></div>
+    <div class="result"></div>
+  </div>
+  <div class="card sent tr" data-words="У|них|багато|ніг" data-extra="неї|рук|голів" data-dots="" data-full="У них багато ніг.">
+    <span class="n">3</span>
+    <div class="eng"><b lang="en">They've got lots of legs.</b> <button class="say" aria-label="Послухати" data-say="They've got lots of legs.">🔊</button></div>
+    <div class="slots"></div>
+    <div class="pool"></div>
+    <div class="result"></div>
+  </div>
+  <div class="card sent tr" data-words="Подивіться|Це|велике" data-extra="маленьке|Ми|гарне" data-dots="0" data-full="Подивіться. Це велике.">
+    <span class="n">4</span>
+    <div class="eng"><b lang="en">Look. That's big.</b> <button class="say" aria-label="Послухати" data-say="Look. That's big.">🔊</button></div>
+    <div class="slots"></div>
+    <div class="pool"></div>
+    <div class="result"></div>
+  </div>
+  <p class="score"></p>
+</div>
+
+<h2>Завдання 3. Склади речення і напиши</h2>
+<p>Склади речення з плиток. Обережно: одне слово зайве! Потім <b>напиши речення в зошит</b>.</p>
+<div class="build" id="bd">
+  <div class="card sent bd" data-words="This is my hand" data-extra="arm" data-answer="This is my hand.">
+    <span class="n">1</span>
+    <div class="pics"><img class="icon art" src="../img/art/hand.jpg" alt=""></div>
+    <div class="slots" lang="en"></div>
+    <div class="pool" lang="en"></div>
+    <div class="result"></div>
+  </div>
+  <div class="card sent bd" data-words="This is my head" data-extra="body" data-answer="This is my head.">
+    <span class="n">2</span>
+    <div class="pics"><img class="icon art" src="../img/art/head.jpg" alt=""></div>
+    <div class="slots" lang="en"></div>
+    <div class="pool" lang="en"></div>
+    <div class="result"></div>
+  </div>
+  <div class="card sent bd" data-words="This is my leg" data-extra="arm" data-answer="This is my leg.">
+    <span class="n">3</span>
+    <div class="pics"><img class="icon art" src="../img/art/leg.jpg" alt=""></div>
+    <div class="slots" lang="en"></div>
+    <div class="pool" lang="en"></div>
+    <div class="result"></div>
+  </div>
+  <div class="card sent bd" data-words="This is a wing" data-extra="leg" data-answer="This is a wing.">
+    <span class="n">4</span>
+    <div class="pics"><img class="icon art" src="../img/art/wing.jpg" alt=""></div>
+    <div class="slots" lang="en"></div>
+    <div class="pool" lang="en"></div>
+    <div class="result"></div>
+  </div>
+  <div class="card sent bd" data-words="They're my feet" data-extra="hand" data-answer="They're my feet.">
+    <span class="n">5</span>
+    <div class="pics"><img class="icon art" src="../img/art/feet.jpg" alt=""></div>
+    <div class="slots" lang="en"></div>
+    <div class="pool" lang="en"></div>
+    <div class="result"></div>
+  </div>
+  <p class="score"></p>
+</div>
+<p>Помилився в зошиті? Нічого страшного — виправ і напиши речення ще раз.</p>
+
+<footer>Для батьків: у завданні 1 плитки зникають, коли на них натиснути; можна відкрити все або вгадати раніше. Завдання 2 — з історії на уроці: складіть переклад по черзі, зайві слова не пасують. У завданні 3 зайве слово — інша частина тіла; складене речення дитина переписує в зошит. 🔊 — запис британської вимови.</footer>
+</main>
+<script src="../site.js"></script>
+<script>
+function shake(el) {
+  el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope');
+  el.addEventListener('animationend', () => el.classList.remove('nope'), { once: true });
+}
+
+// Завдання 1: плитки відкривають картинку, потім вибираємо слово.
+(() => {
+  const box = document.getElementById('rounds');
+  const cards = [...box.querySelectorAll('.rd')];
+  const score = box.querySelector('.rscore');
+  let done = 0;
+  const opened = card => card.querySelectorAll('.tl.open').length;
+  cards.forEach(card => {
+    const count = card.querySelector('.cnt b'), result = card.querySelector('.result');
+    const tiles = [...card.querySelectorAll('.tl')];
+    tiles.forEach(t => t.addEventListener('click', () => { t.classList.add('open'); count.textContent = opened(card); }));
+    card.querySelectorAll('.choice').forEach(c => c.addEventListener('click', () => {
+      if (card.classList.contains('done')) return;
+      if (c.dataset.ok === undefined) {
+        c.classList.add('wrong'); result.textContent = 'Спробуй ще раз 🙂'; result.className = 'result bad';
+        return;
+      }
+      count.textContent = opened(card);
+      tiles.forEach(t => t.classList.add('open'));
+      c.classList.add('right'); card.classList.add('done');
+      result.textContent = '✅ ' + card.dataset.answer; result.className = 'result ok';
+      speak(card.dataset.answer);
+      done++;
+      score.textContent = done === cards.length ? '🎉 Готово!' : 'Зроблено: ' + done + ' з ' + cards.length;
+    }));
+  });
+  score.textContent = 'Зроблено: 0 з ' + cards.length;
+})();
+
+// Завдання 2 і 3: скласти речення з плиток; зайві слова не пасують.
+function builder(boxId, onDone) {
+  const box = document.getElementById(boxId);
+  const cards = [...box.querySelectorAll('.sent')];
+  const score = box.querySelector('.score');
+  let done = 0;
+  const mix = (a, firstWord) => { a = a.slice(); do { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } } while (a[0] === firstWord); return a; };
+  cards.forEach(card => {
+    const sep = card.classList.contains('tr') ? '|' : ' ';
+    const words = card.dataset.words.split(sep);
+    const dots = card.classList.contains('tr') ? (card.dataset.dots ? card.dataset.dots.split(',').map(Number) : []) : [];
+    const slotsBox = card.querySelector('.slots'), pool = card.querySelector('.pool'), result = card.querySelector('.result');
+    const slots = words.map((_, k) => {
+      const s = slotsBox.appendChild(Object.assign(document.createElement('span'), { className: 'slot' }));
+      if (k === words.length - 1 || dots.includes(k)) slotsBox.insertAdjacentHTML('beforeend', '<span class="dot">.</span>');
+      return s;
+    });
+    mix([...words, ...card.dataset.extra.split(sep)], words[0]).forEach(w => pool.appendChild(Object.assign(document.createElement('button'), { className: 'tile', textContent: w })));
+    let next = 0, missed = false;
+    const mark = () => slots.forEach((s, k) => s.classList.toggle('next', k === next));
+    mark();
+    // Висота місця для плиток фіксується: плитки зникають, а картка не змінює висоту.
+    const keep = () => { pool.style.minHeight = ''; pool.style.minHeight = pool.offsetHeight + 'px'; };
+    requestAnimationFrame(keep); addEventListener('resize', () => { if (!card.classList.contains('done')) keep(); });
+    pool.addEventListener('click', e => {
+      const t = e.target.closest('.tile');
+      if (!t || next >= words.length) return;
+      if (t.textContent !== words[next]) {
+        missed = true; shake(t);
+        result.textContent = 'Спробуй ще раз 🙂'; result.className = 'result bad';
+        return;
+      }
+      slots[next].appendChild(t); slots[next++].classList.add('full');
+      result.textContent = ''; mark();
+      if (next < words.length) return;
+      card.classList.add('done');
+      onDone(card, pool);
+      done++;
+      score.textContent = done === cards.length ? '🎉 Готово!' : 'Зроблено: ' + done + ' з ' + cards.length;
+    });
+  });
+  score.textContent = 'Зроблено: 0 з ' + cards.length;
+}
+builder('tr', (card, pool) => {
+  pool.innerHTML = '<p class="result ok">✅ ' + card.dataset.full + '</p>';
+  speak(card.querySelector('[data-say]').dataset.say);
+});
+builder('bd', (card, pool) => {
+  pool.innerHTML = '<p class="result ok">✅ Тепер напиши речення в зошит ✏️</p>';
+  speak(card.dataset.answer);
+});
+</script>
+</body>
+</html>
