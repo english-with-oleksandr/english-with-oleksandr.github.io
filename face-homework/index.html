@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Обличчя: тренуємося · English with Oleksandr</title>
+<meta name="description" content="2 клас, додаткове завдання: ear, mouth, nose, eye, butterfly, hair, hair slide — слова з прикладами, відкрий бульбашку, склади речення.">
+<link rel="stylesheet" href="../style.css">
+<style>
+
+.notebook{background:var(--that);border-color:var(--that-ink)}
+.notebook b{color:var(--that-ink)}
+
+.rows{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.row{display:grid;grid-template-columns:96px 150px 1fr auto;gap:14px;align-items:center;margin:0}
+.row .icon.art{height:80px}
+.row .pair{font-size:26px;font-weight:700;white-space:nowrap}
+.row .pair b{color:var(--that-ink)}
+.row .pair small{display:block;font-size:15px;font-weight:400;color:var(--muted);white-space:normal}
+.row .en{font-size:20px;font-weight:600;line-height:1.3}
+.row .ua{color:var(--muted);font-size:16px}
+.key{background:var(--this);border-color:var(--this-ink)}
+.key b{color:var(--this-ink)}
+.key ol{margin:6px 0 0;padding-left:22px}
+.key li{margin:6px 0}
+.bad-good{display:inline-block}
+.bad-good s{color:var(--bad)}
+
+/* Завдання 2 і 3 */
+.tile{min-height:52px;min-width:72px;padding:6px 14px;font-size:24px;font-weight:700;background:var(--card);color:var(--ink);
+  border:2px solid var(--line);border-radius:14px;box-shadow:0 4px 0 var(--line)}
+.tile.sel{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);box-shadow:0 7px 0 var(--accent)}
+.build{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:12px 0}
+.sent{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative;padding:12px}
+.sent .n{position:absolute;left:14px;top:10px;font-weight:700;color:var(--muted)}
+.sent .eng{font-size:22px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 24px}
+.sent .eng .say{font-size:20px}
+.sent .pics{display:flex;align-items:center;gap:10px}
+.sent .pics .icon.art{height:96px}
+.sent .slots{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;min-height:48px}
+.sent.tr .slots,.sent.bd .slots{min-height:98px;align-content:center}
+.sent .slot{display:inline-flex;min-width:52px;min-height:44px;border:2px dashed var(--muted);border-radius:12px}
+.sent .slot.full{min-width:0;min-height:0;border-width:0}
+.sent .slot.next{border-color:var(--accent)}
+.sent .dot{font-size:26px;font-weight:700;line-height:1;margin-left:-4px}
+.sent .pool{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.sent .tile{min-width:0;min-height:44px;padding:4px 12px;font-size:21px;box-shadow:0 3px 0 var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
+.sent .tile.moving{z-index:5;cursor:grabbing;opacity:.9}
+.sent .slots.over .slot.next{border-color:var(--ok);border-style:solid}
+.sent .result{min-height:1.8em;font-size:16px;margin:0}
+.sent .pool .result{min-height:0;margin:0;align-self:center;font-size:18px;line-height:1.3}
+.sent .slot .tile{box-shadow:none;background:var(--this);color:var(--this-ink);border-color:var(--this-ink)}
+.sent .tile.nope{animation:nope .45s;border-color:var(--bad);color:var(--bad)}
+.sent.done{border-color:var(--ok)}
+.result{text-align:center}
+.score{font-weight:600;min-height:1.8em;grid-column:1/-1}
+@keyframes nope{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@media (max-width:560px){
+  .row{grid-template-columns:72px 1fr auto;gap:8px 12px}
+  .row .icon.art{height:60px}
+  .row .pair{white-space:normal}
+  .row .text{grid-column:1/-1}
+  .row .say{grid-row:1;grid-column:3}
+  .build{grid-template-columns:1fr}
+  .sent .pics .icon.art{height:72px}
+  .sent .slot{min-width:46px;min-height:42px}
+  .sent .pool{gap:5px}
+  .sent .tile{font-size:18px;padding:4px 8px;min-height:42px}
+}
+@media (prefers-color-scheme: dark){
+  .row .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
+  .sent .pics .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+
+/* Завдання 1: бульбашки */
+.bubble{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.bbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%;max-width:440px}
+.bb{aspect-ratio:1;min-height:48px;border:0;border-radius:50%;background:var(--accent);color:#fff;font-size:24px;font-weight:700;padding:0;box-shadow:inset -4px -5px 0 rgba(0,0,0,.14)}
+.bb.on{outline:4px solid var(--ink);outline-offset:2px}
+.bb.done{background:var(--ok);color:var(--card)}
+.bb.done::after{content:"✓";font-size:20px}
+.bb.done{font-size:0}
+.rv{position:relative;width:240px;height:240px;border-radius:12px;overflow:hidden;margin:6px;background:var(--bg)}
+.rv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.rv img.on{visibility:visible}
+.rv .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:20px;color:var(--muted);background:var(--that);border-radius:12px}
+.rv .ph.off{visibility:hidden}
+.stack{display:grid;width:100%}
+.cs{grid-area:1/1;visibility:hidden;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cs.on{visibility:visible}
+.cs .choices{min-height:104px;align-content:flex-start}
+.cs .result{min-height:1.8em;font-size:17px;margin:0}
+.rscore{font-weight:600;min-height:1.8em;margin:0}
+@media (prefers-color-scheme: dark){
+  .rv{box-shadow:0 0 0 4px #fffaf0}
+  .rv img{background:#fffaf0}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="site"><b>English with Oleksandr</b> · 2 клас</header>
+
+<h1>Обличчя: тренуємося!</h1>
+<p class="lead">Додаткове завдання до уроку <b lang="en">Have we got all the insects?</b> (Fly High 2, стор. 56).</p>
+
+<div class="card notebook">
+  <p><b>Знадобиться звичайний зошит у лінію і ручка</b> (не робочий зошит Fly High) — у завданні 2 дитина пише в зошит. Увімкніть звук. Разом 15–20 хвилин.</p>
+</div>
+
+<h2>Слова і приклади</h2>
+<p>Прочитайте слово, переклад і приклад. Натисніть 🔊 і повторіть вголос.</p>
+<div class="rows">
+  <div class="card row">
+    <img class="icon art" src="../img/art/ear.jpg" alt="">
+    <div class="pair" lang="en"><b>ear</b><small lang="uk">→ вухо</small></div>
+    <div class="text"><div class="en" lang="en">I've got two ears.</div><div class="ua">У мене два вуха.</div></div>
+    <button class="say" aria-label="Послухати" data-say="I've got two ears.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/mouth.jpg" alt="">
+    <div class="pair" lang="en"><b>mouth</b><small lang="uk">→ рот</small></div>
+    <div class="text"><div class="en" lang="en">Touch your mouth.</div><div class="ua">Торкнися рота.</div></div>
+    <button class="say" aria-label="Послухати" data-say="Touch your mouth.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/nose.jpg" alt="">
+    <div class="pair" lang="en"><b>nose</b><small lang="uk">→ ніс</small></div>
+    <div class="text"><div class="en" lang="en">Touch your nose.</div><div class="ua">Торкнися носа.</div></div>
+    <button class="say" aria-label="Послухати" data-say="Touch your nose.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/eye.jpg" alt="">
+    <div class="pair" lang="en"><b>eye</b><small lang="uk">→ око</small></div>
+    <div class="text"><div class="en" lang="en">I've got two eyes.</div><div class="ua">У мене два ока.</div></div>
+    <button class="say" aria-label="Послухати" data-say="I've got two eyes.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/butterfly.jpg" alt="">
+    <div class="pair" lang="en"><b>butterfly</b><small lang="uk">→ метелик</small></div>
+    <div class="text"><div class="en" lang="en">Look at the butterfly.</div><div class="ua">Подивися на метелика.</div></div>
+    <button class="say" aria-label="Послухати" data-say="Look at the butterfly.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/hair.jpg" alt="">
+    <div class="pair" lang="en"><b>hair</b><small lang="uk">→ волосся</small></div>
+    <div class="text"><div class="en" lang="en">She's got beautiful hair.</div><div class="ua">У неї гарне волосся.</div></div>
+    <button class="say" aria-label="Послухати" data-say="She's got beautiful hair.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/hair-slide.jpg" alt="">
+    <div class="pair" lang="en"><b>hair slide</b><small lang="uk">→ заколка</small></div>
+    <div class="text"><div class="en" lang="en">She's got a hair slide.</div><div class="ua">У неї є заколка.</div></div>
+    <button class="say" aria-label="Послухати" data-say="She's got a hair slide.">🔊</button>
+  </div>
+</div>
+
+<div class="card key">
+  <b>Для батьків — головне:</b>
+  <ol>
+    <li>Одне вухо — <i lang="en">ear</i>, два — <i lang="en">ears</i>; одне око — <i lang="en">eye</i>, два — <i lang="en">eyes</i>. Після <i lang="en">two</i> додаємо -s. Типова помилка: <span class="bad-good" lang="en"><s>I've got two eye.</s> → I've got two eyes.</span></li>
+    <li><i lang="en">Hair</i> — «волосся» на голові — це одне слово без -s, як українське «волосся». Типова помилка: <span class="bad-good" lang="en"><s>She's got beautiful hairs.</s> → She's got beautiful hair.</span></li>
+    <li><i lang="en">Butterfly</i> — метелик, <i lang="en">hair slide</i> — заколка (два слова). У книжці Саллі подумала, що в неї у волоссі метелик, а це була заколка.</li>
+  </ol>
+</div>
+
+<h2>Завдання 1. Відкрий бульбашку</h2>
+<p>Натисни на бульбашку з цифрою — з'явиться картинка. Вибери слово. Потім натисни на іншу бульбашку.</p>
+<div class="card bubble" id="rounds">
+  <div class="bbs"><button class="bb" data-i="0" aria-label="Бульбашка 1">1</button><button class="bb" data-i="1" aria-label="Бульбашка 2">2</button><button class="bb" data-i="2" aria-label="Бульбашка 3">3</button><button class="bb" data-i="3" aria-label="Бульбашка 4">4</button><button class="bb" data-i="4" aria-label="Бульбашка 5">5</button><button class="bb" data-i="5" aria-label="Бульбашка 6">6</button></div>
+  <div class="rv"><img src="../img/art/mouth.jpg" alt=""><img src="../img/art/butterfly.jpg" alt=""><img src="../img/art/ear.jpg" alt=""><img src="../img/art/hair-slide.jpg" alt=""><img src="../img/art/nose.jpg" alt=""><img src="../img/art/hair.jpg" alt=""><div class="ph">👆 Натисни бульбашку</div></div>
+  <div class="stack">
+    <div class="cs" data-answer="mouth"><div class="choices"><button class="choice word" lang="en" data-ok>mouth</button><button class="choice word" lang="en">eye</button><button class="choice word" lang="en">hair</button></div><div class="result"></div></div>
+    <div class="cs" data-answer="butterfly"><div class="choices"><button class="choice word" lang="en" data-ok>butterfly</button><button class="choice word" lang="en">ear</button><button class="choice word" lang="en">nose</button></div><div class="result"></div></div>
+    <div class="cs" data-answer="ear"><div class="choices"><button class="choice word" lang="en" data-ok>ear</button><button class="choice word" lang="en">mouth</button><button class="choice word" lang="en">hair slide</button></div><div class="result"></div></div>
+    <div class="cs" data-answer="hair slide"><div class="choices"><button class="choice word" lang="en" data-ok>hair slide</button><button class="choice word" lang="en">mouth</button><button class="choice word" lang="en">eye</button></div><div class="result"></div></div>
+    <div class="cs" data-answer="nose"><div class="choices"><button class="choice word" lang="en" data-ok>nose</button><button class="choice word" lang="en">hair</button><button class="choice word" lang="en">butterfly</button></div><div class="result"></div></div>
+    <div class="cs" data-answer="hair"><div class="choices"><button class="choice word" lang="en">butterfly</button><button class="choice word" lang="en" data-ok>hair</button><button class="choice word" lang="en">hair slide</button></div><div class="result"></div></div>
+  </div>
+  <p class="rscore"></p>
+</div>
+
+<h2>Завдання 2. Склади речення і напиши</h2>
+<p>Склади речення з плиток: натискай по черзі або перетягуй у рядок. Обережно: одна плитка зайва! Потім <b>напиши речення в зошит</b>.</p>
+<div class="build" id="bd">
+  <div class="card sent bd" data-words="I|'ve got|two|eyes" data-extra="eye" data-answer="I've got two eyes.">
+    <span class="n">1</span>
+    <div class="pics"><img class="icon art" src="../img/art/eye.jpg" alt=""></div>
+    <div class="slots" lang="en"></div>
+    <div class="pool" lang="en"></div>
+    <div class="result"></div>
+  </div>
+  <div class="card sent bd" data-words="I|'ve got|two|ears" data-extra="'s got" data-answer="I've got two ears.">
+    <span class="n">2</span>
+    <div class="pics"><img class="icon art" src="../img/art/ear.jpg" alt=""></div>
+    <div class="slots" lang="en"></div>
+    <div class="pool" lang="en"></div>
+    <div class="result"></div>
+  </div>
+  <div class="card sent bd" data-words="I|'ve got|one|nose" data-extra="noses" data-answer="I've got one nose.">
+    <span class="n">3</span>
+    <div class="pics"><img class="icon art" src="../img/art/nose.jpg" alt=""></div>
+    <div class="slots" lang="en"></div>
+    <div class="pool" lang="en"></div>
+    <div class="result"></div>
+  </div>
+  <div class="card sent bd" data-words="It|'s got|beautiful|wings" data-extra="'ve got" data-answer="It's got beautiful wings.">
+    <span class="n">4</span>
+    <div class="pics"><img class="icon art" src="../img/art/butterfly.jpg" alt=""></div>
+    <div class="slots" lang="en"></div>
+    <div class="pool" lang="en"></div>
+    <div class="result"></div>
+  </div>
+  <div class="card sent bd" data-words="She|'s got|a|hair slide" data-extra="an" data-answer="She's got a hair slide.">
+    <span class="n">5</span>
+    <div class="pics"><img class="icon art" src="../img/art/hair-slide.jpg" alt=""></div>
+    <div class="slots" lang="en"></div>
+    <div class="pool" lang="en"></div>
+    <div class="result"></div>
+  </div>
+  <p class="score"></p>
+</div>
+<p>Помилився в зошиті? Нічого страшного — виправ і напиши речення ще раз.</p>
+
+<footer>Для батьків: у завданні 1 дитина називає частину обличчя за картинкою; у завданні 2 зайва плитка — слово чи форма, яка не пасує до речення. Складене речення дитина переписує в зошит. 🔊 — запис британської вимови.</footer>
+</main>
+<script src="../site.js"></script>
+<script>
+function shake(el) {
+  el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope');
+  el.addEventListener('animationend', () => el.classList.remove('nope'), { once: true });
+}
+
+// Завдання 1: бульбашка відкриває картинку, потім вибираємо слово. Висота не змінюється.
+(() => {
+  const box = document.getElementById('rounds');
+  const bubs = [...box.querySelectorAll('.bb')], imgs = [...box.querySelectorAll('.rv img')], sets = [...box.querySelectorAll('.cs')];
+  const ph = box.querySelector('.ph'), score = box.querySelector('.rscore');
+  let done = 0, first = 0;
+  const show = i => {
+    bubs.forEach((b, k) => b.classList.toggle('on', k === i));
+    imgs.forEach((m, k) => m.classList.toggle('on', k === i));
+    sets.forEach((s, k) => s.classList.toggle('on', k === i));
+    ph.classList.add('off');
+  };
+  bubs.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  sets.forEach((s, i) => {
+    const result = s.querySelector('.result');
+    s.querySelectorAll('.choice').forEach(c => c.addEventListener('click', () => {
+      if (s.dataset.done) return;
+      if (c.dataset.ok === undefined) {
+        s.dataset.missed = '1'; c.classList.add('wrong'); result.textContent = 'Спробуй ще раз 🙂'; result.className = 'result bad';
+        return;
+      }
+      c.classList.add('right'); s.dataset.done = '1'; bubs[i].classList.add('done');
+      result.textContent = '✅ ' + s.dataset.answer; result.className = 'result ok';
+      speak(s.dataset.answer);
+      done++; if (!s.dataset.missed) first++;
+      score.textContent = done === sets.length ? '🎉 Готово! З першої спроби: ' + first + ' з ' + sets.length : 'Зроблено: ' + done + ' з ' + sets.length;
+    }));
+  });
+  score.textContent = 'Зроблено: 0 з ' + sets.length;
+})();
+
+// Завдання 2 і 3: скласти речення з плиток; зайві слова не пасують.
+function builder(boxId, onDone) {
+  const box = document.getElementById(boxId);
+  const cards = [...box.querySelectorAll('.sent')];
+  const score = box.querySelector('.score');
+  let done = 0, first = 0;
+  const mix = (a, firstWord) => { a = a.slice(); do { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } } while (a[0] === firstWord); return a; };
+  cards.forEach(card => {
+    const sep = '|';
+    const words = card.dataset.words.split(sep);
+    const dots = [];
+    const slotsBox = card.querySelector('.slots'), pool = card.querySelector('.pool'), result = card.querySelector('.result');
+    const slots = words.map((_, k) => {
+      const s = slotsBox.appendChild(Object.assign(document.createElement('span'), { className: 'slot' }));
+      if (k === words.length - 1 || dots.includes(k)) slotsBox.insertAdjacentHTML('beforeend', '<span class="dot">.</span>');
+      return s;
+    });
+    mix([...words, ...card.dataset.extra.split(sep)], words[0]).forEach(w => pool.appendChild(Object.assign(document.createElement('button'), { className: 'tile', textContent: w })));
+    let next = 0, missed = false;
+    const mark = () => slots.forEach((s, k) => s.classList.toggle('next', k === next));
+    mark();
+    // Висота місця для плиток фіксується: плитки зникають, а картка не змінює висоту.
+    const keep = () => { pool.style.minHeight = ''; pool.style.minHeight = pool.getBoundingClientRect().height + 'px'; };
+    requestAnimationFrame(keep); addEventListener('resize', () => { if (!card.classList.contains('done')) keep(); });
+    pool.addEventListener('click', e => {
+      const t = e.target.closest('.tile');
+      if (!t || t.dataset.dragged) return;
+      take(t);
+    });
+    // Перетягування пальцем чи мишкою: плитку кидають на рядок — те саме, що натиснути її.
+    pool.addEventListener('pointerdown', e => {
+      const t = e.target.closest('.tile');
+      if (!t || next >= words.length) return;
+      const sx = e.clientX, sy = e.clientY;
+      let moved = false;
+      t.setPointerCapture(e.pointerId);
+      const overSlots = ev => document.elementsFromPoint(ev.clientX, ev.clientY).some(x => x === slotsBox || slotsBox.contains(x));
+      const move = ev => {
+        const dx = ev.clientX - sx, dy = ev.clientY - sy;
+        if (!moved && Math.hypot(dx, dy) < 10) return;
+        moved = true; t.classList.add('moving'); t.style.transform = `translate(${dx}px,${dy}px)`;
+        slotsBox.classList.toggle('over', overSlots(ev));
+      };
+      const up = ev => {
+        t.removeEventListener('pointermove', move); t.removeEventListener('pointerup', up); t.removeEventListener('pointercancel', up);
+        slotsBox.classList.remove('over'); t.classList.remove('moving'); t.style.transform = '';
+        if (!moved) return;
+        t.dataset.dragged = '1'; setTimeout(() => delete t.dataset.dragged, 400);
+        if (ev.type === 'pointerup' && overSlots(ev)) take(t);
+      };
+      t.addEventListener('pointermove', move); t.addEventListener('pointerup', up); t.addEventListener('pointercancel', up);
+    });
+    function take(t) {
+      if (next >= words.length) return;
+      if (t.textContent !== words[next]) {
+        missed = true; shake(t);
+        result.textContent = 'Спробуй ще раз 🙂'; result.className = 'result bad';
+        return;
+      }
+      slots[next].appendChild(t); slots[next++].classList.add('full');
+      result.textContent = ''; mark();
+      if (next < words.length) return;
+      card.classList.add('done');
+      onDone(card, pool);
+      done++; if (!missed) first++;
+      score.textContent = done === cards.length ? '🎉 Готово! З першої спроби: ' + first + ' з ' + cards.length : 'Зроблено: ' + done + ' з ' + cards.length;
+    }
+  });
+  score.textContent = 'Зроблено: 0 з ' + cards.length;
+}
+builder('bd', (card, pool) => {
+  pool.innerHTML = '<p class="result ok">✅ Тепер напиши речення в зошит ✏️</p>';
+  speak(card.dataset.answer);
+});
+</script>
+</body>
+</html>
