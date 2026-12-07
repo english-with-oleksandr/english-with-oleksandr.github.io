@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Частини тіла і пари слів · English with Oleksandr</title>
+<meta name="description" content="2 клас, додаткове завдання 2 до уроку I've got a pet: розплутай слово, знайди пару he – his, чия це частина тіла.">
+<link rel="stylesheet" href="../style.css">
+<style>
+:root{--c1:#ff8787;--c2:#74c0fc;--c3:#8ce99a;--c4:#ffd43b;--c5:#ffa94d;--c6:#63e6be;
+  --tile:#ffffff;--tile-edge:#d9cfbd;--slot:#c9bfae;--glow:#ffd54a}
+@media (prefers-color-scheme: dark){:root{--tile:#33313b;--tile-edge:#4a4753;--slot:#5a5764;--glow:#c99a00}}
+.notebook{background:var(--that);border-color:var(--that-ink)}
+.notebook b{color:var(--that-ink)}
+.key{background:var(--this);border-color:var(--this-ink)}
+.key b{color:var(--this-ink)}
+.key ol{margin:6px 0 0;padding-left:22px}
+.key li{margin:6px 0}
+.bad-good{white-space:nowrap}
+.bad-good s{color:var(--bad)}
+
+/* Зірки за завдання */
+.stars{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;justify-content:center;align-items:center;gap:6px;padding:8px 0;font-size:30px;border-bottom:1px solid var(--line)}
+.stars .lbl,.stars .cnt{font-size:17px;color:var(--muted);font-weight:600}
+.stars .lbl{margin-right:4px}.stars .cnt{margin-left:6px}
+.stars span{filter:grayscale(1);opacity:.35}
+.stars span.on{filter:none;opacity:1;animation:pop .5s}
+@keyframes pop{50%{transform:scale(1.6) rotate(15deg)}}
+.party{text-align:center;font-size:22px;font-weight:700;min-height:1.5em;margin:10px 0}
+
+/* Слова */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.words .card{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px}
+.words .icon.art{height:110px}
+.words b{font-size:28px}
+
+/* Пари */
+.pairs{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.prow{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:12px;align-items:center;margin:0;padding:8px 14px;border-left:8px solid var(--c)}
+.prow .icon.art{height:64px}
+.prow .en{font-size:26px;font-weight:700;white-space:nowrap}
+.prow .en b{color:var(--that-ink)}
+.prow .ua{font-size:18px}
+
+/* Завдання 1 — розплутай */
+.tile{display:inline-flex;align-items:center;justify-content:center;min-height:52px;min-width:52px;padding:6px 12px;
+  font:700 28px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--tile);color:var(--ink);border:2px solid var(--tile-edge);border-radius:14px;
+  box-shadow:0 4px 0 var(--tile-edge);cursor:pointer;user-select:none;-webkit-user-select:none}
+.tile.nope{animation:nope .45s;border-color:var(--bad);color:var(--bad);box-shadow:0 4px 0 var(--bad)}
+.slots .tile{cursor:default;background:var(--this);color:var(--this-ink);border-color:currentColor;box-shadow:0 4px 0 currentColor}
+.ghost{visibility:hidden}
+.slots{display:flex;flex-wrap:wrap;gap:6px;min-height:58px}
+.slot{display:inline-flex;min-width:52px;min-height:52px;border:2px dashed var(--slot);border-radius:14px}
+.slot.next{border-color:var(--accent);animation:breathe 1.4s ease-in-out infinite}
+.slot.full{border-color:transparent}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px}
+.task{display:grid;grid-template-columns:130px 1fr;gap:14px 18px;align-items:center}
+.task .icon.art{justify-self:center}
+.task .work{display:flex;flex-direction:column;gap:12px}
+.task.done{animation:glow 1.2s ease-out}
+@keyframes glow{0%{box-shadow:0 0 0 0 var(--glow)}30%{box-shadow:0 0 0 8px var(--glow)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes breathe{50%{transform:scale(1.06)}}
+@keyframes nope{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+
+/* Завдання 2 — знайди пару */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;max-width:520px;margin:12px auto}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.who,.pos{height:68px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:26px;font-weight:700}
+.who{display:flex;align-items:center;gap:10px;padding:6px 10px;text-align:left;touch-action:none;user-select:none;-webkit-user-select:none;position:relative}
+.who img{height:52px;width:auto;border-radius:8px}
+.who .got{margin-left:auto;white-space:nowrap}
+.who.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
+.who.moving{z-index:10;box-shadow:0 12px 20px #0003}
+.who.done{background:var(--c);border-color:var(--c);color:#2b2b33;justify-content:center;gap:6px;white-space:nowrap}
+.who.done img{display:none}
+.who.done .got{margin-left:0}
+.pos{box-shadow:0 4px 0 var(--line)}
+.pos.over{border-color:var(--accent);background:var(--this)}
+.pos.done{background:var(--c);border-color:var(--c);color:#2b2b33;box-shadow:none;pointer-events:none;font-size:20px}
+.nope{animation:nope .45s;border-color:var(--bad)!important}
+.status{min-height:1.5em;font-size:17px;text-align:center;margin:4px 0 0}
+.status.ok{color:var(--ok);font-weight:600}.status.bad{color:var(--bad)}
+
+/* Завдання 3 — чия це? */
+.whose{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:12px 0}
+.wq{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative;padding:12px}
+.wq .n{position:absolute;left:14px;top:10px;font-weight:700;color:var(--muted)}
+.wq .pics{display:flex;align-items:flex-end;gap:8px}
+.wq .pics .icon.art{height:120px}
+.wq .pics .icon.art.part{height:96px}
+.wq .s1{font-size:20px;color:var(--muted)}
+.wq .s2{font-size:24px;font-weight:700}
+.wq .gap{display:inline-block;min-width:70px;border-bottom:3px dashed var(--accent);color:var(--ok)}
+.wq .gap.full{border-bottom-color:transparent}
+.wq .choice{min-width:86px;font-size:21px}
+.wq .result,.task .result{margin:0;min-height:1.8em}
+.wq.done{border-color:var(--ok)}
+.whose .score,.spell .score{text-align:center;grid-column:1/-1;min-height:1.8em}
+
+@media (max-width:560px){
+  .words{grid-template-columns:repeat(2,1fr)}
+  .words .icon.art{height:90px}
+  .prow{grid-template-columns:auto 1fr auto;gap:4px 12px}
+  .prow .icon.art{height:52px}
+  .prow .ua{grid-column:1/-1}
+  .prow .say{grid-row:1;grid-column:3}
+  .task{grid-template-columns:1fr;gap:10px}
+  .task .icon.art{height:100px}
+  .task .slots,.task .pool{justify-content:center}
+  .task .result{text-align:center}
+  .tile{font-size:24px;min-width:46px;min-height:46px;padding:6px 10px}
+  .slot{min-width:46px;min-height:46px}
+  .match{gap:8px 12px}
+  .who,.pos{height:62px;font-size:22px}
+  .who{padding:4px 8px;gap:6px}
+  .who img{height:42px}
+  .who.done{font-size:19px;padding:4px}
+  .pos.done{font-size:17px}
+  .whose{grid-template-columns:1fr}
+  .wq .pics .icon.art{height:110px}
+  .wq .pics .icon.art.part{height:88px}
+  .wq .s2{font-size:22px}
+}
+@media (prefers-color-scheme: dark){
+  .wq .pics .icon.art,.words .icon.art{margin:4px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="site"><b>English with Oleksandr</b> · 2 клас</header>
+
+<h1>Частини тіла і пари слів: граємо!</h1>
+<p class="lead">Ще одне додаткове завдання до уроку <b lang="en">I've got a pet</b> (Fly High 2, стор. 54): нові слова — частини тіла — і пари <i lang="en">he → his, you → your, they → their</i>.</p>
+
+<div class="card notebook">
+  <p><b>Знадобиться звичайний зошит у лінію і ручка</b> (не робочий зошит Fly High). У завданні 1 дитина пише слова, у завданні 3 — речення. Увімкніть звук. Разом 15–20 хвилин.</p>
+</div>
+
+<div class="stars" aria-label="Зірки за завдання"><span class="lbl">Зірки:</span><span>⭐</span><span>⭐</span><span>⭐</span><span class="cnt">0 з 3</span></div>
+
+<h2>Слова</h2>
+<p>Натисни 🔊, повтори вголос і <b>покажи цю частину тіла на собі</b>.</p>
+<div class="words">
+  <div class="card"><img class="icon art" src="../img/art/head.jpg" alt=""><b lang="en">head</b><button class="say" aria-label="Послухати" data-say="head">🔊</button></div>
+  <div class="card"><img class="icon art" src="../img/art/body.jpg" alt=""><b lang="en">body</b><button class="say" aria-label="Послухати" data-say="body">🔊</button></div>
+  <div class="card"><img class="icon art" src="../img/art/arm.jpg" alt=""><b lang="en">arm</b><button class="say" aria-label="Послухати" data-say="arm">🔊</button></div>
+  <div class="card"><img class="icon art" src="../img/art/hand.jpg" alt=""><b lang="en">hand</b><button class="say" aria-label="Послухати" data-say="hand">🔊</button></div>
+  <div class="card"><img class="icon art" src="../img/art/leg.jpg" alt=""><b lang="en">leg</b><button class="say" aria-label="Послухати" data-say="leg">🔊</button></div>
+  <div class="card"><img class="icon art" src="../img/art/feet.jpg" alt=""><b lang="en">feet</b><button class="say" aria-label="Послухати" data-say="feet">🔊</button></div>
+  <div class="card"><img class="icon art" src="../img/art/wing.jpg" alt=""><b lang="en">wing</b><button class="say" aria-label="Послухати" data-say="wing">🔊</button></div>
+</div>
+
+<h2>Завдання 1. Розплутай слово</h2>
+<p>Літери переплуталися! Подивись на картинку і натискай літери по черзі. Потім <b>напиши слово в зошит</b>.</p>
+<div class="spell">
+  <div class="card task" data-word="hand"><img class="icon art" src="../img/art/hand.jpg" alt=""><div class="work"><div class="slots" lang="en"></div><div class="pool" lang="en"></div><div class="result"></div></div></div>
+  <div class="card task" data-word="head"><img class="icon art" src="../img/art/head.jpg" alt=""><div class="work"><div class="slots" lang="en"></div><div class="pool" lang="en"></div><div class="result"></div></div></div>
+  <div class="card task" data-word="wing"><img class="icon art" src="../img/art/wing.jpg" alt=""><div class="work"><div class="slots" lang="en"></div><div class="pool" lang="en"></div><div class="result"></div></div></div>
+  <div class="card task" data-word="leg"><img class="icon art" src="../img/art/leg.jpg" alt=""><div class="work"><div class="slots" lang="en"></div><div class="pool" lang="en"></div><div class="result"></div></div></div>
+  <div class="card task" data-word="body"><img class="icon art" src="../img/art/body.jpg" alt=""><div class="work"><div class="slots" lang="en"></div><div class="pool" lang="en"></div><div class="result"></div></div></div>
+  <div class="card task" data-word="feet"><img class="icon art" src="../img/art/feet.jpg" alt=""><div class="work"><div class="slots" lang="en"></div><div class="pool" lang="en"></div><div class="result"></div></div></div>
+  <div class="card task" data-word="arm"><img class="icon art" src="../img/art/arm.jpg" alt=""><div class="work"><div class="slots" lang="en"></div><div class="pool" lang="en"></div><div class="result"></div></div></div>
+  <p class="score"></p>
+</div>
+
+<h2>Пари слів</h2>
+<p>Хто → чий. Натисни 🔊 і повтори пару вголос.</p>
+<div class="pairs">
+  <div class="card prow" style="--c:var(--c1)"><img class="icon art" src="../img/art/me.jpg" alt=""><div class="en" lang="en">I → <b>my</b></div><div class="ua">я → мій</div><button class="say" aria-label="Послухати" data-say="I, my.">🔊</button></div>
+  <div class="card prow" style="--c:var(--c2)"><img class="icon art" src="../img/art/you.jpg" alt=""><div class="en" lang="en">you → <b>your</b></div><div class="ua">ти → твій</div><button class="say" aria-label="Послухати" data-say="you, your.">🔊</button></div>
+  <div class="card prow" style="--c:var(--c3)"><img class="icon art" src="../img/art/boy.jpg" alt=""><div class="en" lang="en">he → <b>his</b></div><div class="ua">він → його</div><button class="say" aria-label="Послухати" data-say="he, his.">🔊</button></div>
+  <div class="card prow" style="--c:var(--c4)"><img class="icon art" src="../img/art/girl.jpg" alt=""><div class="en" lang="en">she → <b>her</b></div><div class="ua">вона → її</div><button class="say" aria-label="Послухати" data-say="she, her.">🔊</button></div>
+  <div class="card prow" style="--c:var(--c5)"><img class="icon art" src="../img/art/we.jpg" alt=""><div class="en" lang="en">we → <b>our</b></div><div class="ua">ми → наш</div><button class="say" aria-label="Послухати" data-say="we, our.">🔊</button></div>
+  <div class="card prow" style="--c:var(--c6)"><img class="icon art" src="../img/art/children.jpg" alt=""><div class="en" lang="en">they → <b>their</b></div><div class="ua">вони → їхній</div><button class="say" aria-label="Послухати" data-say="they, their.">🔊</button></div>
+</div>
+<div class="card key">
+  <b>Для батьків — головне:</b>
+  <ol>
+    <li>Ліворуч — <b>хто</b> (<i lang="en">he</i> — він), праворуч — <b>чий</b> (<i lang="en">his</i> — його). Діти плутають саме ці два слова: <span class="bad-good" lang="en"><s>he head</s> → his head</span>, <span class="bad-good" lang="en"><s>they feet</s> → their feet</span>.</li>
+    <li>Українською «мій / моя / мої» змінюється від речі, англійською — ні: <i lang="en">my head, my hand, my feet</i> — завжди <i lang="en">my</i>.</li>
+    <li>Одна частина — <i lang="en">This is…</i>, кілька — <i lang="en">These are…</i>: <i lang="en">This is his head. These are their feet.</i></li>
+  </ol>
+</div>
+
+<h2>Завдання 2. Знайди пару</h2>
+<p>Перетягни слово ліворуч до його пари праворуч. Можна й так: натисни слово ліворуч, потім — пару праворуч.</p>
+<div class="card" id="match">
+  <div class="match">
+    <div class="col left"></div>
+    <div class="col right" lang="en"></div>
+  </div>
+  <p class="status"></p>
+</div>
+
+<h2>Завдання 3. Чия це?</h2>
+<p>Прочитай перше речення — воно підказує, <b>хто</b> це. Вибери пропущене слово. Потім <b>напиши друге речення в зошит</b>.</p>
+<div class="whose">
+  <div class="card wq" data-ans="his" data-say="He is a boy. This is his head.">
+    <span class="n">1</span>
+    <div class="pics"><img class="icon art" src="../img/art/boy.jpg" alt=""><img class="icon art part" src="../img/art/head.jpg" alt=""></div>
+    <div class="s1" lang="en">He is a boy.</div>
+    <div class="s2" lang="en">This is <span class="gap">&nbsp;</span> head.</div>
+    <div class="choices" lang="en"><button class="choice">their</button><button class="choice">his</button><button class="choice">your</button></div>
+    <p class="result"></p>
+  </div>
+  <div class="card wq" data-ans="your" data-say="You are my friend. This is your hand.">
+    <span class="n">2</span>
+    <div class="pics"><img class="icon art" src="../img/art/you.jpg" alt=""><img class="icon art part" src="../img/art/hand.jpg" alt=""></div>
+    <div class="s1" lang="en">You are my friend.</div>
+    <div class="s2" lang="en">This is <span class="gap">&nbsp;</span> hand.</div>
+    <div class="choices" lang="en"><button class="choice">your</button><button class="choice">her</button><button class="choice">their</button></div>
+    <p class="result"></p>
+  </div>
+  <div class="card wq" data-ans="their" data-say="They are clowns. These are their feet.">
+    <span class="n">3</span>
+    <div class="pics"><img class="icon art" src="../img/art/clowns.jpg" alt=""><img class="icon art part" src="../img/art/feet.jpg" alt=""></div>
+    <div class="s1" lang="en">They are clowns.</div>
+    <div class="s2" lang="en">These are <span class="gap">&nbsp;</span> feet.</div>
+    <div class="choices" lang="en"><button class="choice">his</button><button class="choice">your</button><button class="choice">their</button></div>
+    <p class="result"></p>
+  </div>
+  <div class="card wq" data-ans="her" data-say="She is my sister. This is her arm.">
+    <span class="n">4</span>
+    <div class="pics"><img class="icon art" src="../img/art/sister.jpg" alt=""><img class="icon art part" src="../img/art/arm.jpg" alt=""></div>
+    <div class="s1" lang="en">She is my sister.</div>
+    <div class="s2" lang="en">This is <span class="gap">&nbsp;</span> arm.</div>
+    <div class="choices" lang="en"><button class="choice">his</button><button class="choice">her</button><button class="choice">their</button></div>
+    <p class="result"></p>
+  </div>
+  <div class="card wq" data-ans="their" data-say="They are friends. These are their legs.">
+    <span class="n">5</span>
+    <div class="pics"><img class="icon art" src="../img/art/friends.jpg" alt=""><img class="icon art part" src="../img/art/leg.jpg" alt=""></div>
+    <div class="s1" lang="en">They are friends.</div>
+    <div class="s2" lang="en">These are <span class="gap">&nbsp;</span> legs.</div>
+    <div class="choices" lang="en"><button class="choice">their</button><button class="choice">his</button><button class="choice">your</button></div>
+    <p class="result"></p>
+  </div>
+  <div class="card wq" data-ans="his" data-say="He is my dad. This is his body.">
+    <span class="n">6</span>
+    <div class="pics"><img class="icon art" src="../img/art/dad.jpg" alt=""><img class="icon art part" src="../img/art/body.jpg" alt=""></div>
+    <div class="s1" lang="en">He is my dad.</div>
+    <div class="s2" lang="en">This is <span class="gap">&nbsp;</span> body.</div>
+    <div class="choices" lang="en"><button class="choice">your</button><button class="choice">their</button><button class="choice">his</button></div>
+    <p class="result"></p>
+  </div>
+  <p class="score"></p>
+</div>
+<p>Помилився в зошиті? Нічого страшного — виправ і напиши ще раз.</p>
+
+<p class="party" id="final"></p>
+
+<footer>Для батьків: неправильний вибір трясеться чи червоніє — це підказка, спробуйте ще раз. За кожне виконане завдання — зірка вгорі. У завданні 3 перше речення підказує, хто це (<i lang="en">He / You / They / She</i>); якщо дитина вибирає не те слово, поверніться до «Пар слів». 🔊 — запис британської вимови.</footer>
+</main>
+<script src="../site.js"></script>
+<script>
+const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function shake(el) {
+  el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope');
+  el.addEventListener('animationend', () => el.classList.remove('nope'), { once: true });
+}
+
+// Зірки: по одній за кожне завдання; усі три — кубок.
+const stars = [...document.querySelectorAll('.stars span:not(.lbl):not(.cnt)')];
+const got = new Set();
+function star(k) {
+  if (got.has(k)) return;
+  got.add(k); stars[k].classList.add('on');
+  document.querySelector('.stars .cnt').textContent = got.size + ' з ' + stars.length;
+  if (got.size === stars.length) document.getElementById('final').textContent = '🏆 Три зірки! Молодець! 🎉';
+}
+
+// Завдання 1: розплутай слово (однакові літери взаємозамінні).
+(() => {
+  const group = document.querySelector('.spell'), cards = [...group.querySelectorAll('.task')], score = group.querySelector('.score');
+  let done = 0, first = 0;
+  cards.forEach(card => {
+    const word = card.dataset.word, slotsBox = card.querySelector('.slots'), pool = card.querySelector('.pool'), result = card.querySelector('.result');
+    const slots = [...word].map(() => slotsBox.appendChild(Object.assign(document.createElement('span'), { className: 'slot' })));
+    let letters; do { letters = mix([...word]); } while (letters.join('') === word);
+    letters.forEach(l => pool.appendChild(Object.assign(document.createElement('button'), { className: 'tile', textContent: l })));
+    let next = 0, missed = false;
+    const mark = () => slots.forEach((s, k) => s.classList.toggle('next', k === next));
+    mark();
+    pool.addEventListener('click', e => {
+      const t = e.target.closest('.tile');
+      if (!t || t.classList.contains('ghost') || next >= word.length) return;
+      if (t.textContent !== word[next]) {
+        missed = true; shake(t);
+        result.textContent = 'Спробуй ще раз 🙂'; result.className = 'result bad';
+        return;
+      }
+      const ghost = t.cloneNode(true); ghost.className = 'tile ghost'; t.replaceWith(ghost);
+      slots[next].appendChild(t); slots[next++].classList.add('full');
+      result.textContent = ''; mark();
+      if (next < word.length) return;
+      speak(word);
+      result.textContent = '✅ ' + word + ' — тепер напиши в зошит ✏️'; result.className = 'result ok';
+      card.classList.add('done');
+      done++; if (!missed) first++;
+      score.textContent = done === cards.length ? '🎉 Готово! З першої спроби: ' + first + ' з ' + cards.length : 'Зроблено: ' + done + ' з ' + cards.length;
+      if (done === cards.length) star(0);
+    });
+  });
+})();
+
+// Завдання 2: хто → чий; перетягнути або натиснути двічі.
+(() => {
+  const PAIRS = [
+    { who: 'I', pos: 'my', ua: 'я → мій', img: 'me', c: 'var(--c1)' },
+    { who: 'you', pos: 'your', ua: 'ти → твій', img: 'you', c: 'var(--c2)' },
+    { who: 'he', pos: 'his', ua: 'він → його', img: 'boy', c: 'var(--c3)' },
+    { who: 'she', pos: 'her', ua: 'вона → її', img: 'girl', c: 'var(--c4)' },
+    { who: 'we', pos: 'our', ua: 'ми → наш', img: 'we', c: 'var(--c5)' },
+    { who: 'they', pos: 'their', ua: 'вони → їхній', img: 'children', c: 'var(--c6)' },
+  ];
+  const box = document.getElementById('match'), left = box.querySelector('.left'), right = box.querySelector('.right'), st = box.querySelector('.status');
+  let sel = null, done = 0, first = 0; const missed = new Set();
+  const say = (t, k) => { st.textContent = t; st.className = 'status ' + (k || ''); };
+  const pick = b => { left.querySelectorAll('.who').forEach(x => x.classList.remove('sel')); sel = b; b.classList.add('sel'); say('Тепер — його пара праворуч 👉'); };
+  function drop(b) {
+    if (!sel) { say('Спершу натисни слово ліворуч 👈'); return; }
+    const p = b.p;
+    if (sel.p.pos !== p.pos) { missed.add(sel.p.who); shake(b); say('Спробуй ще раз 🙂', 'bad'); return; }
+    sel.classList.remove('sel'); sel.classList.add('done'); sel.querySelector('.got').textContent = '→ ' + p.pos;
+    // Пара переїжджає в рядок свого «хто» і стає перекладом того ж кольору.
+    const row = [...left.children].indexOf(sel), there = right.children[row];
+    if (there !== b) { const m = document.createElement('span'); right.replaceChild(m, b); right.replaceChild(b, there); right.replaceChild(there, m); }
+    b.style.setProperty('--c', p.c); b.textContent = p.ua; b.lang = 'uk'; b.classList.add('done');
+    speak(p.who + ', ' + p.pos + '.');
+    done++; if (!missed.has(p.who)) first++; sel = null;
+    if (done === PAIRS.length) { say('🎉 Усі пари! З першої спроби: ' + first + ' з ' + PAIRS.length, 'ok'); star(1); }
+    else say('✅ ' + p.who + ' → ' + p.pos + ' · Зроблено: ' + done + ' з ' + PAIRS.length, 'ok');
+  }
+  const posAt = (x, y) => document.elementsFromPoint(x, y).map(e => e.closest('.pos')).find(b => b && !b.classList.contains('done'));
+  mix(PAIRS).forEach(p => {
+    const b = document.createElement('button'); b.className = 'who'; b.style.setProperty('--c', p.c); b.p = p;
+    b.innerHTML = `<img src="../img/art/${p.img}.jpg" alt=""><span lang="en">${p.who}</span><span class="got" lang="en"></span>`;
+    b.addEventListener('click', () => { if (b.dataset.dragged) { delete b.dataset.dragged; return; } if (!b.classList.contains('done')) pick(b); });
+    b.addEventListener('pointerdown', e => {
+      if (b.classList.contains('done')) return;
+      const sx = e.clientX, sy = e.clientY; let moved = false, over = null;
+      b.setPointerCapture(e.pointerId);
+      const move = ev => {
+        const dx = ev.clientX - sx, dy = ev.clientY - sy;
+        if (!moved && Math.hypot(dx, dy) < 10) return;
+        moved = true; b.classList.add('moving'); b.style.transform = `translate(${dx}px,${dy}px)`;
+        const o = posAt(ev.clientX, ev.clientY);
+        if (o !== over) { over?.classList.remove('over'); over = o; over?.classList.add('over'); }
+      };
+      const up = ev => {
+        b.removeEventListener('pointermove', move); b.removeEventListener('pointerup', up); b.removeEventListener('pointercancel', up);
+        over?.classList.remove('over'); b.classList.remove('moving'); b.style.transform = '';
+        if (!moved) return;
+        b.dataset.dragged = '1'; setTimeout(() => delete b.dataset.dragged, 400);
+        const o = ev.type === 'pointerup' && posAt(ev.clientX, ev.clientY);
+        if (!o) return;
+        pick(b); drop(o);
+        if (sel) { sel.classList.remove('sel'); sel = null; }
+      };
+      b.addEventListener('pointermove', move); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+    });
+    left.appendChild(b);
+  });
+  mix(PAIRS).forEach(p => {
+    const b = document.createElement('button'); b.className = 'pos'; b.textContent = p.pos; b.p = p;
+    b.addEventListener('click', () => drop(b));
+    right.appendChild(b);
+  });
+})();
+
+// Завдання 3: перше речення підказує, хто це; вибрати чий.
+(() => {
+  const cards = [...document.querySelectorAll('.wq')], score = document.querySelector('.whose .score');
+  let done = 0, first = 0;
+  cards.forEach(card => {
+    let missed = false;
+    const result = card.querySelector('.result'), gap = card.querySelector('.gap');
+    card.querySelectorAll('.choice').forEach(c => c.addEventListener('click', () => {
+      if (card.classList.contains('done')) return;
+      if (c.textContent !== card.dataset.ans) {
+        missed = true; c.classList.add('wrong'); shake(c);
+        result.textContent = 'Спробуй ще раз 🙂'; result.className = 'result bad';
+        return;
+      }
+      c.classList.add('right'); gap.textContent = c.textContent; gap.classList.add('full');
+      card.classList.add('done');
+      speak(card.dataset.say);
+      result.textContent = '✅ Напиши в зошит ✏️'; result.className = 'result ok';
+      done++; if (!missed) first++;
+      score.textContent = done === cards.length ? '🎉 Готово! З першої спроби: ' + first + ' з ' + cards.length : 'Зроблено: ' + done + ' з ' + cards.length;
+      if (done === cards.length) star(2);
+    }));
+  });
+})();
+</script>
+</body>
+</html>
