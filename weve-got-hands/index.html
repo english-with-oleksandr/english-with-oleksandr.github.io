@@ -17,20 +17,30 @@
 .rule .exline{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .rule .exline .en{font-size:20px;font-weight:600}
 .rule .exline .ua{color:var(--muted);font-size:16px}
-.quiz .q .pics{display:flex;align-items:center;justify-content:center;gap:10px;min-height:110px}
-.quiz .q .icon.art{height:96px}
-.quiz .q .ask{font-size:24px}
-.quiz .q .result{min-height:1.8em}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:12px 0}
+.steps .q{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.quiz .q .pics,.steps .q .pics{display:flex;align-items:center;justify-content:center;gap:10px;min-height:110px}
+.quiz .q .icon.art,.steps .q .icon.art{height:96px}
+.quiz .q .ask,.steps .q .ask{font-size:24px}
+.q .long{font-size:20px;color:var(--muted)}
+.q .long b{color:var(--ink)}
+.steps .slot + .slot:not(.filled){margin-left:.3em}
+.steps .slot.filled{color:var(--ok);font-weight:700}
+.steps .later{visibility:hidden}
+.quiz .q .result,.steps .q .result{min-height:1.8em}
 .quiz .choice.pick img[src*="/art/"]{height:96px}
 .score{min-height:1.8em}
+.card.parents{background:var(--that);border-color:var(--that-ink);font-size:16px}
+.card.parents ul{margin:6px 0 0;padding-left:20px}
 @media (max-width:560px){
-  .quiz .q .icon.art{height:84px}
+  .quiz .q .icon.art,.steps .q .icon.art{height:84px}
   .quiz .choice.pick img[src*="/art/"]{height:72px}
   .rule .icon.art{height:72px}
-  .quiz .q .pics{min-height:96px}
+  .quiz .q .pics,.steps .q .pics{min-height:96px}
+  .steps{grid-template-columns:1fr}
 }
 @media (prefers-color-scheme: dark){
-  .rule .icon.art,.quiz .q .pics .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
+  .rule .icon.art,.quiz .q .pics .icon.art,.steps .q .pics .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
   .quiz .q > .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
 }
 </style>
@@ -42,7 +52,7 @@
 <h1>We've got hands and feet.</h1>
 <p class="lead">Урок 37 · Fly High 2, стор. 55</p>
 
-<div class="card note" style="background:var(--this);border-color:var(--this-ink)">Увімкніть звук. Разом із дитиною — 10–15 хвилин. Дитині досить дивитися на картинки, слухати 🔊 і натискати кнопки; текст — для вас.</div>
+<div class="card note" style="background:var(--this);border-color:var(--this-ink)">Увімкніть звук. Разом із дитиною — 15–20 хвилин. Дитині досить дивитися на картинки, слухати 🔊 і натискати кнопки; текст — для вас.</div>
 
 <h2>Правило</h2>
 <p>Українською кажемо «у мене є…». Англійською — <i lang="en">have got</i> або <i lang="en">has got</i>.</p>
@@ -175,8 +185,171 @@
   <p class="score"></p>
 </div>
 
+<h2>Завдання 4. Довго і коротко</h2>
+<p>Те саме можна сказати довго й коротко: <b lang="en">have got = 've got</b>, <b lang="en">has got = 's got</b>. Прочитай довге речення і вибери, як сказати коротко.</p>
+<div class="quiz">
+  <div class="card q" data-answer="He's got a train.">
+    <div class="pics"><img class="icon art" src="../img/art/boy.jpg" alt=""><img class="icon art" src="../img/art/train.jpg" alt=""></div>
+    <div class="long" lang="en">He <b>has got</b> a train.</div>
+    <div class="ask" lang="en">He ___ a train.</div>
+    <div class="choices"><button class="choice word" lang="en">'ve got</button><button class="choice word" lang="en" data-ok>'s got</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="We've got rollerblades.">
+    <div class="pics"><img class="icon art" src="../img/art/we.jpg" alt=""><img class="icon art" src="../img/art/rollerblades.jpg" alt=""></div>
+    <div class="long" lang="en">We <b>have got</b> rollerblades.</div>
+    <div class="ask" lang="en">We ___ rollerblades.</div>
+    <div class="choices"><button class="choice word" lang="en" data-ok>'ve got</button><button class="choice word" lang="en">'s got</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="She's got a book.">
+    <div class="pics"><img class="icon art" src="../img/art/girl.jpg" alt=""><img class="icon art" src="../img/art/book.jpg" alt=""></div>
+    <div class="long" lang="en">She <b>has got</b> a book.</div>
+    <div class="ask" lang="en">She ___ a book.</div>
+    <div class="choices"><button class="choice word" lang="en">'ve got</button><button class="choice word" lang="en" data-ok>'s got</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="They've got a car.">
+    <div class="pics"><img class="icon art" src="../img/art/children.jpg" alt=""><img class="icon art" src="../img/art/car.jpg" alt=""></div>
+    <div class="long" lang="en">They <b>have got</b> a car.</div>
+    <div class="ask" lang="en">They ___ a car.</div>
+    <div class="choices"><button class="choice word" lang="en" data-ok>'ve got</button><button class="choice word" lang="en">'s got</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="I've got a bike.">
+    <div class="pics"><img class="icon art" src="../img/art/me.jpg" alt=""><img class="icon art" src="../img/art/bike.jpg" alt=""></div>
+    <div class="long" lang="en">I <b>have got</b> a bike.</div>
+    <div class="ask" lang="en">I ___ a bike.</div>
+    <div class="choices"><button class="choice word" lang="en" data-ok>'ve got</button><button class="choice word" lang="en">'s got</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="You've got a ball.">
+    <div class="pics"><img class="icon art" src="../img/art/you.jpg" alt=""><img class="icon art" src="../img/art/ball.jpg" alt=""></div>
+    <div class="long" lang="en">You <b>have got</b> a ball.</div>
+    <div class="ask" lang="en">You ___ a ball.</div>
+    <div class="choices"><button class="choice word" lang="en" data-ok>'ve got</button><button class="choice word" lang="en">'s got</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="It's got four legs.">
+    <div class="pics"><img class="icon art" src="../img/art/cat.jpg" alt=""></div>
+    <div class="long" lang="en">It <b>has got</b> four legs.</div>
+    <div class="ask" lang="en">It ___ four legs.</div>
+    <div class="choices"><button class="choice word" lang="en">'ve got</button><button class="choice word" lang="en" data-ok>'s got</button></div>
+    <div class="result"></div>
+  </div>
+  <p class="score"></p>
+</div>
+
+<h2>Завдання 5. Хто це? Скажи коротко</h2>
+<p>Прочитай речення. Спершу вибери, хто це: <b lang="en">he, she, it, we, you</b> чи <b lang="en">they</b>. Потім вибери <b lang="en">'s got</b> або <b lang="en">'ve got</b>.</p>
+<div class="card parents">
+  <b>Для батьків:</b> це підготовка до вправи 5 у робочому зошиті (стор. 41): там ім'я треба замінити коротким словом. Підказка для дитини:
+  <ul>
+    <li>мама, дівчинка — <i lang="en">she</i>; тато, хлопчик — <i lang="en">he</i>; тварина чи річ (<i lang="en">the cat, the elephant</i>) — <i lang="en">it</i>;</li>
+    <li>«хтось і я» — <i lang="en">we</i>; «ти і хтось» — <i lang="en">you</i>; інші кілька людей чи тварин — <i lang="en">they</i>;</li>
+    <li><i lang="en">he, she, it</i> → <i lang="en">'s got</i>; <i lang="en">I, we, you, they</i> → <i lang="en">'ve got</i>.</li>
+  </ul>
+</div>
+<div class="steps">
+  <div class="card q" data-answer="She's got a bike.">
+    <div class="pics"><img class="icon art" src="../img/art/mum.jpg" alt=""><img class="icon art" src="../img/art/bike.jpg" alt=""></div>
+    <div class="long" lang="en"><b>Mum</b> has got a bike.</div>
+    <div class="ask" lang="en"><span class="slot">___</span><span class="slot">___</span> a bike.</div>
+    <div class="choices"><button class="choice word" lang="en" data-ok>She</button><button class="choice word" lang="en">He</button><button class="choice word" lang="en">We</button></div>
+    <div class="choices later"><button class="choice word" lang="en">'ve got</button><button class="choice word" lang="en" data-ok>'s got</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="He's got a car.">
+    <div class="pics"><img class="icon art" src="../img/art/dad.jpg" alt=""><img class="icon art" src="../img/art/car.jpg" alt=""></div>
+    <div class="long" lang="en"><b>Dad</b> has got a car.</div>
+    <div class="ask" lang="en"><span class="slot">___</span><span class="slot">___</span> a car.</div>
+    <div class="choices"><button class="choice word" lang="en">She</button><button class="choice word" lang="en">They</button><button class="choice word" lang="en" data-ok>He</button></div>
+    <div class="choices later"><button class="choice word" lang="en">'ve got</button><button class="choice word" lang="en" data-ok>'s got</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="It's got a big body.">
+    <div class="pics"><img class="icon art" src="../img/art/elephant.jpg" alt=""></div>
+    <div class="long" lang="en"><b>The elephant</b> has got a big body.</div>
+    <div class="ask" lang="en"><span class="slot">___</span><span class="slot">___</span> a big body.</div>
+    <div class="choices"><button class="choice word" lang="en">We</button><button class="choice word" lang="en" data-ok>It</button><button class="choice word" lang="en">They</button></div>
+    <div class="choices later"><button class="choice word" lang="en">'ve got</button><button class="choice word" lang="en" data-ok>'s got</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="They've got a kite.">
+    <div class="pics"><img class="icon art" src="../img/art/friends.jpg" alt=""><img class="icon art" src="../img/art/kite.jpg" alt=""></div>
+    <div class="long" lang="en"><b>My friends</b> have got a kite.</div>
+    <div class="ask" lang="en"><span class="slot">___</span><span class="slot">___</span> a kite.</div>
+    <div class="choices"><button class="choice word" lang="en" data-ok>They</button><button class="choice word" lang="en">She</button><button class="choice word" lang="en">We</button></div>
+    <div class="choices later"><button class="choice word" lang="en" data-ok>'ve got</button><button class="choice word" lang="en">'s got</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="We've got a robot.">
+    <div class="pics"><img class="icon art" src="../img/art/sister.jpg" alt=""><img class="icon art" src="../img/art/me.jpg" alt=""><img class="icon art" src="../img/art/robot.jpg" alt=""></div>
+    <div class="long" lang="en"><b>My sister and I</b> have got a robot.</div>
+    <div class="ask" lang="en"><span class="slot">___</span><span class="slot">___</span> a robot.</div>
+    <div class="choices"><button class="choice word" lang="en">She</button><button class="choice word" lang="en">They</button><button class="choice word" lang="en" data-ok>We</button></div>
+    <div class="choices later"><button class="choice word" lang="en" data-ok>'ve got</button><button class="choice word" lang="en">'s got</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="You've got a train.">
+    <div class="pics"><img class="icon art" src="../img/art/you.jpg" alt=""><img class="icon art" src="../img/art/brother.jpg" alt=""><img class="icon art" src="../img/art/train.jpg" alt=""></div>
+    <div class="long" lang="en"><b>You and your brother</b> have got a train.</div>
+    <div class="ask" lang="en"><span class="slot">___</span><span class="slot">___</span> a train.</div>
+    <div class="choices"><button class="choice word" lang="en" data-ok>You</button><button class="choice word" lang="en">He</button><button class="choice word" lang="en">We</button></div>
+    <div class="choices later"><button class="choice word" lang="en" data-ok>'ve got</button><button class="choice word" lang="en">'s got</button></div>
+    <div class="result"></div>
+  </div>
+  <p class="score"></p>
+</div>
+
+<div class="card note" style="background:var(--this);border-color:var(--this-ink)">Молодець! Тепер можна робити домашнє: робочий зошит, стор. 41, вправи 3, 4 і 5. Вправа 3 — як завдання 4, вправа 4 — як завдання 1, вправа 5 — як завдання 5.</div>
+
 <footer>Для батьків: <i lang="en">I, you, we, they</i> → <i lang="en">have got</i>, скорочено <i lang="en">'ve got</i>; <i lang="en">he, she, it</i> → <i lang="en">has got</i>, скорочено <i lang="en">'s got</i>. Неправильний вибір підсвічується червоним — спробуйте ще раз; після правильної відповіді звучить запис. 🔊 — запис британської вимови.</footer>
 </main>
 <script src="../site.js"></script>
+<script>
+// Завдання 5: спершу займенник, потім 's got / 've got — по одному кроку.
+document.querySelectorAll('.steps').forEach(task => {
+  const items = task.querySelectorAll('.q');
+  const score = task.querySelector('.score');
+  let done = 0, first = 0;
+  items.forEach(q => {
+    const slots = q.querySelectorAll('.slot');
+    const rows = q.querySelectorAll('.choices');
+    const result = q.querySelector('.result');
+    let step = 0, missed = false;
+    rows.forEach((row, i) => row.querySelectorAll('.choice').forEach(c => {
+      c.addEventListener('click', () => {
+        if(i !== step) return;
+        if(c.dataset.ok === undefined){
+          missed = true;
+          c.classList.add('wrong');
+          result.textContent = 'Спробуй ще раз 🙂';
+          result.className = 'result bad';
+          return;
+        }
+        c.classList.add('right');
+        slots[i].textContent = c.textContent;
+        slots[i].classList.add('filled');
+        result.textContent = '';
+        result.className = 'result';
+        step++;
+        if(step < rows.length){
+          rows[step].classList.remove('later');
+          return;
+        }
+        done++;
+        if(!missed) first++;
+        result.textContent = '✅ ' + q.dataset.answer;
+        result.className = 'result ok';
+        speak(q.dataset.answer);
+        score.textContent = done === items.length
+          ? '🎉 Готово! З першої спроби: ' + first + ' з ' + items.length
+          : 'Зроблено: ' + done + ' з ' + items.length;
+      });
+    }));
+  });
+});
+</script>
 </body>
 </html>
