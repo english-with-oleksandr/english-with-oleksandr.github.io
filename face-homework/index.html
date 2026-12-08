@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Обличчя: тренуємося · English with Oleksandr</title>
 <meta name="description" content="2 клас, додаткове завдання: ear, mouth, nose, eye, butterfly, hair, hair slide — слова з прикладами, відкрий бульбашку, склади речення.">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=2">
 <style>
 
 .notebook{background:var(--that);border-color:var(--that-ink)}
@@ -78,6 +78,7 @@
 
 
 /* Завдання 1: бульбашки */
+.sample .bbs{display:flex;justify-content:center}
 .bubble{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .bbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%;max-width:440px}
 .bb{aspect-ratio:1;min-height:48px;border:0;border-radius:50%;background:var(--accent);color:#fff;font-size:24px;font-weight:700;padding:0;box-shadow:inset -4px -5px 0 rgba(0,0,0,.14)}
@@ -110,11 +111,11 @@
 <p class="lead">Додаткове завдання до уроку <b lang="en">Have we got all the insects?</b> (Fly High 2, стор. 56).</p>
 
 <div class="card notebook">
-  <p><b>Знадобиться звичайний зошит у лінію і ручка</b> (не робочий зошит Fly High) — у завданні 2 дитина пише в зошит. Увімкніть звук. Разом 15–20 хвилин.</p>
+  <p><b>Тобі знадобиться звичайний зошит у лінію і ручка</b> (не робочий зошит Fly High) — у завданні 2 ти пишеш у зошит. Увімкни звук 🔊. Перша картка в кожному завданні — <b>зразок</b>: подивись, як треба.</p>
 </div>
 
 <h2>Слова і приклади</h2>
-<p>Прочитайте слово, переклад і приклад. Натисніть 🔊 і повторіть вголос.</p>
+<p>Прочитай слово, переклад і приклад. Натисни 🔊 і повтори вголос.</p>
 <div class="rows">
   <div class="card row">
     <img class="icon art" src="../img/art/ear.jpg" alt="">
@@ -160,17 +161,15 @@
   </div>
 </div>
 
-<div class="card key">
-  <b>Для батьків — головне:</b>
-  <ol>
-    <li>Одне вухо — <i lang="en">ear</i>, два — <i lang="en">ears</i>; одне око — <i lang="en">eye</i>, два — <i lang="en">eyes</i>. Після <i lang="en">two</i> додаємо -s. Типова помилка: <span class="bad-good" lang="en"><s>I've got two eye.</s> → I've got two eyes.</span></li>
-    <li><i lang="en">Hair</i> — «волосся» на голові — це одне слово без -s, як українське «волосся». Типова помилка: <span class="bad-good" lang="en"><s>She's got beautiful hairs.</s> → She's got beautiful hair.</span></li>
-    <li><i lang="en">Butterfly</i> — метелик, <i lang="en">hair slide</i> — заколка (два слова). У книжці тигр Tag сказав, що в Саллі у волоссі метелик, а це була заколка.</li>
-  </ol>
-</div>
-
 <h2>Завдання 1. Відкрий бульбашку</h2>
 <p>Натисни на бульбашку з цифрою — з'явиться картинка. Вибери слово. Потім натисни на іншу бульбашку.</p>
+<div class="card bubble sample">
+  <span class="tag">Зразок</span>
+  <div class="bbs"><button class="bb done" disabled aria-label="Бульбашка">0</button></div>
+  <img class="icon art" src="../img/art/eye.jpg" alt="">
+  <div class="choices"><button class="choice word" lang="en" disabled>nose</button><button class="choice word right" lang="en" disabled>eye</button><button class="choice word" lang="en" disabled>ear</button></div>
+  <div class="result ok">✅ eye</div>
+</div>
 <div class="card bubble" id="rounds">
   <div class="bbs"><button class="bb" data-i="0" aria-label="Бульбашка 1">1</button><button class="bb" data-i="1" aria-label="Бульбашка 2">2</button><button class="bb" data-i="2" aria-label="Бульбашка 3">3</button><button class="bb" data-i="3" aria-label="Бульбашка 4">4</button><button class="bb" data-i="4" aria-label="Бульбашка 5">5</button><button class="bb" data-i="5" aria-label="Бульбашка 6">6</button></div>
   <div class="rv"><img src="../img/art/mouth.jpg" alt=""><img src="../img/art/butterfly.jpg" alt=""><img src="../img/art/ear.jpg" alt=""><img src="../img/art/hair-slide.jpg" alt=""><img src="../img/art/nose.jpg" alt=""><img src="../img/art/hair.jpg" alt=""><div class="ph">👆 Натисни бульбашку</div></div>
@@ -186,8 +185,16 @@
 </div>
 
 <h2>Завдання 2. Склади речення і напиши</h2>
-<p>Склади речення з плиток: натискай по черзі або перетягуй у рядок. Обережно: одна плитка зайва! Потім <b>напиши речення в зошит</b>.</p>
+<p>Подивись на малюнок і склади про нього речення. Натискай слова по порядку: перше, друге, третє… Можна перетягувати у рядок. Одна плитка зайва!</p>
+<p>Потім <b>напиши речення в зошит</b>.</p>
 <div class="build" id="bd">
+  <div class="card sent sample">
+    <span class="tag">Зразок</span>
+    <div class="pics"><img class="icon art" src="../img/art/cat.jpg" alt=""></div>
+    <div class="slots" lang="en"><span class="slot full"><button class="tile" disabled>It</button></span><span class="slot full"><button class="tile" disabled>'s got</button></span><span class="slot full"><button class="tile" disabled>four</button></span><span class="slot full"><button class="tile" disabled>legs</button></span><span class="dot">.</span></div>
+    <div class="pool" lang="en"><button class="tile" disabled><s>'ve got</s></button><span class="result">← зайва</span></div>
+    <div class="result ok">✅ Тепер напиши речення в зошит ✏️</div>
+  </div>
   <div class="card sent bd" data-words="I|'ve got|two|eyes" data-extra="eye" data-answer="I've got two eyes.">
     <span class="n">1</span>
     <div class="pics"><img class="icon art" src="../img/art/eye.jpg" alt=""></div>
@@ -227,9 +234,18 @@
 </div>
 <p>Помилився в зошиті? Нічого страшного — виправ і напиши речення ще раз.</p>
 
-<footer>Для батьків: у завданні 1 дитина називає частину обличчя за картинкою; у завданні 2 зайва плитка — слово чи форма, яка не пасує до речення. Складене речення дитина переписує в зошит. 🔊 — запис британської вимови.</footer>
+<div class="card key parents">
+  <b>Для батьків — головне:</b>
+  <ol>
+    <li>Одне вухо — <i lang="en">ear</i>, два — <i lang="en">ears</i>; одне око — <i lang="en">eye</i>, два — <i lang="en">eyes</i>. Після <i lang="en">two</i> додаємо -s. Типова помилка: <span class="bad-good" lang="en"><s>I've got two eye.</s> → I've got two eyes.</span></li>
+    <li><i lang="en">Hair</i> — «волосся» на голові — це одне слово без -s, як українське «волосся». Типова помилка: <span class="bad-good" lang="en"><s>She's got beautiful hairs.</s> → She's got beautiful hair.</span></li>
+    <li><i lang="en">Butterfly</i> — метелик, <i lang="en">hair slide</i> — заколка (два слова). У книжці тигр Tag сказав, що в Саллі у волоссі метелик, а це була заколка.</li>
+  </ol>
+</div>
+
+<footer>Для батьків: у завданні 1 дитина називає частину обличчя за картинкою; у завданні 2 зайва плитка — слово чи форма, яка не пасує до речення. Складене речення дитина переписує в зошит. Сторінку дитина може пройти сама, 15–20 хвилин. 🔊 — запис британської вимови.</footer>
 </main>
-<script src="../site.js"></script>
+<script src="../site.js?v=2"></script>
 <script>
 function shake(el) {
   el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope');
@@ -270,7 +286,8 @@ function shake(el) {
 // Завдання 2 і 3: скласти речення з плиток; зайві слова не пасують.
 function builder(boxId, onDone) {
   const box = document.getElementById(boxId);
-  const cards = [...box.querySelectorAll('.sent')];
+  // Зразок уже складено, він не рахується.
+  const cards = [...box.querySelectorAll('.sent:not(.sample)')];
   const score = box.querySelector('.score');
   let done = 0, first = 0;
   const mix = (a, firstWord) => { a = a.slice(); do { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } } while (a[0] === firstWord); return a; };
