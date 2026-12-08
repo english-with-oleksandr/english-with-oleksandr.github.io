@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>We've got hands and feet · English with Oleksandr</title>
 <meta name="description" content="2 клас: have got / has got, 've got / 's got — у мене є, у нього є.">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=2">
 <style>
 .rule .card{display:flex;flex-direction:column;gap:8px}
 .rule .pics{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
@@ -30,6 +30,10 @@
 .quiz .q .result,.steps .q .result{min-height:1.8em}
 .quiz .choice.pick img[src*="/art/"]{height:96px}
 .score{min-height:1.8em}
+.card.who{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:17px}
+.card.who div{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.card.who .icon.art{height:72px}
+.card.who b{display:block;font-size:24px}
 .card.parents{background:var(--that);border-color:var(--that-ink);font-size:16px}
 .card.parents ul{margin:6px 0 0;padding-left:20px}
 @media (max-width:560px){
@@ -38,9 +42,10 @@
   .rule .icon.art{height:72px}
   .quiz .q .pics,.steps .q .pics{min-height:96px}
   .steps{grid-template-columns:1fr}
+  .card.who{grid-template-columns:repeat(2,1fr)}
 }
 @media (prefers-color-scheme: dark){
-  .rule .icon.art,.quiz .q .pics .icon.art,.steps .q .pics .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
+  .rule .icon.art,.quiz .q .pics .icon.art,.steps .q .pics .icon.art,.card.who .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
   .quiz .q > .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
 }
 </style>
@@ -52,7 +57,7 @@
 <h1>We've got hands and feet.</h1>
 <p class="lead">Урок 37 · Fly High 2, стор. 55</p>
 
-<div class="card note" style="background:var(--this);border-color:var(--this-ink)">Увімкніть звук. Разом із дитиною — 15–20 хвилин. Дитині досить дивитися на картинки, слухати 🔊 і натискати кнопки; текст — для вас.</div>
+<div class="card note" style="background:var(--this);border-color:var(--this-ink)">Увімкни звук 🔊. Читай, дивись на картинки й натискай кнопки. Перша картка в кожному завданні — <b>зразок</b>: подивись, як треба. Помилився — спробуй ще раз.</div>
 
 <h2>Правило</h2>
 <p>Українською кажемо «у мене є…». Англійською — <i lang="en">have got</i> або <i lang="en">has got</i>.</p>
@@ -84,6 +89,13 @@
 <h2>Завдання 1. Яке слово пропущено?</h2>
 <p>Подивись на картинку. Вибери <b lang="en">'ve got</b> або <b lang="en">'s got</b>.</p>
 <div class="quiz">
+  <div class="card q sample">
+    <span class="tag">Зразок</span>
+    <div class="pics"><img class="icon art" src="../img/art/boy.jpg" alt=""><img class="icon art" src="../img/art/bike.jpg" alt=""></div>
+    <div class="ask" lang="en"><b>He</b><span class="fill">'s got</span> a bike.</div>
+    <div class="choices"><button class="choice word" lang="en" disabled>'ve got</button><button class="choice word right" lang="en" disabled>'s got</button></div>
+    <div class="result ok">✅ He's got a bike.</div>
+  </div>
   <div class="card q" data-answer="He's got a ball.">
     <div class="pics"><img class="icon art" src="../img/art/boy.jpg" alt=""><img class="icon art" src="../img/art/ball.jpg" alt=""></div>
     <div class="ask" lang="en"><b>He</b> ___ a ball.</div>
@@ -126,6 +138,12 @@
 <h2>Завдання 2. Знайди картинку</h2>
 <p>Прочитай речення і натисни на потрібну картинку.</p>
 <div class="quiz">
+  <div class="card q sample">
+    <span class="tag">Зразок</span>
+    <div class="ask" lang="en"><b>He</b>'s got a robot.</div>
+    <div class="choices"><button class="choice pick" aria-label="дівчинка з лялькою" disabled><img src="../img/art/girl-doll.jpg" alt=""></button><button class="choice pick right" aria-label="хлопчик з роботом" disabled><img src="../img/art/boy-robot.jpg" alt=""></button><button class="choice pick" aria-label="хлопчик з м’ячем" disabled><img src="../img/art/boy-ball.jpg" alt=""></button></div>
+    <div class="result ok">✅ He's got a robot.</div>
+  </div>
   <div class="card q" data-answer="It's got wings.">
     <div class="ask" lang="en">It's got <b>wings</b>.</div>
     <div class="choices"><button class="choice pick" aria-label="собака"><img src="../img/art/dog.jpg" alt=""></button><button class="choice pick" aria-label="комаха" data-ok><img src="../img/art/insect.jpg" alt=""></button><button class="choice pick" aria-label="м’яч"><img src="../img/art/ball.jpg" alt=""></button></div>
@@ -152,6 +170,13 @@
 <h2>Завдання 3. Так чи ні?</h2>
 <p>Подивись на картинку й прочитай речення. Правда — ✅, ні — ❌.</p>
 <div class="quiz">
+  <div class="card q sample">
+    <span class="tag">Зразок</span>
+    <img class="icon art" src="../img/art/boy-kite.jpg" alt="">
+    <div class="ask" lang="en">The boy has got a kite.</div>
+    <div class="choices"><button class="choice word right" lang="en" disabled>✅ Yes</button><button class="choice word" lang="en" disabled>❌ No</button></div>
+    <div class="result ok">✅ Yes. The boy has got a kite.</div>
+  </div>
   <div class="card q" data-answer="Yes. The boy has got a ball.">
     <img class="icon art" src="../img/art/boy-ball.jpg" alt="">
     <div class="ask" lang="en">The boy has got a ball.</div>
@@ -186,8 +211,16 @@
 </div>
 
 <h2>Завдання 4. Довго і коротко</h2>
-<p>Те саме можна сказати довго й коротко: <b lang="en">have got = 've got</b>, <b lang="en">has got = 's got</b>. Прочитай довге речення і вибери, як сказати коротко.</p>
+<p>Прочитай довге речення. Вибери, як сказати коротко.</p>
 <div class="quiz">
+  <div class="card q sample">
+    <span class="tag">Зразок</span>
+    <div class="pics"><img class="icon art" src="../img/art/girl.jpg" alt=""><img class="icon art" src="../img/art/duck.jpg" alt=""></div>
+    <div class="long" lang="en">She <b>has got</b> a duck.</div>
+    <div class="ask" lang="en">She<span class="fill">'s got</span> a duck.</div>
+    <div class="choices"><button class="choice word" lang="en" disabled>'ve got</button><button class="choice word right" lang="en" disabled>'s got</button></div>
+    <div class="result ok">✅ She's got a duck.</div>
+  </div>
   <div class="card q" data-answer="He's got a train.">
     <div class="pics"><img class="icon art" src="../img/art/boy.jpg" alt=""><img class="icon art" src="../img/art/train.jpg" alt=""></div>
     <div class="long" lang="en">He <b>has got</b> a train.</div>
@@ -241,16 +274,25 @@
 </div>
 
 <h2>Завдання 5. Хто це? Скажи коротко</h2>
-<p>Прочитай речення. Спершу вибери, хто це: <b lang="en">he, she, it, we, you</b> чи <b lang="en">they</b>. Потім вибери <b lang="en">'s got</b> або <b lang="en">'ve got</b>.</p>
-<div class="card parents">
-  <b>Для батьків:</b> це підготовка до вправи 5 у робочому зошиті (стор. 41): там ім'я треба замінити коротким словом. Підказка для дитини:
-  <ul>
-    <li>мама, дівчинка — <i lang="en">she</i>; тато, хлопчик — <i lang="en">he</i>; тварина чи річ (<i lang="en">the cat, the elephant</i>) — <i lang="en">it</i>;</li>
-    <li>«хтось і я» — <i lang="en">we</i>; «ти і хтось» — <i lang="en">you</i>; інші кілька людей чи тварин — <i lang="en">they</i>;</li>
-    <li><i lang="en">he, she, it</i> → <i lang="en">'s got</i>; <i lang="en">I, we, you, they</i> → <i lang="en">'ve got</i>.</li>
-  </ul>
+<p>Хто це? Вибери слово. Потім вибери <b lang="en">'s got</b> або <b lang="en">'ve got</b>. Підказка — нижче.</p>
+<div class="card who">
+  <div><img class="icon art" src="../img/art/girl.jpg" alt=""><span>мама, дівчинка, жінка →<b lang="en">she</b></span></div>
+  <div><img class="icon art" src="../img/art/boy.jpg" alt=""><span>тато, хлопчик, чоловік →<b lang="en">he</b></span></div>
+  <div><img class="icon art" src="../img/art/dog.jpg" alt=""><span>тварина, річ →<b lang="en">it</b></span></div>
+  <div><img class="icon art" src="../img/art/children.jpg" alt=""><span>кілька людей чи тварин →<b lang="en">they</b></span></div>
+  <div><img class="icon art" src="../img/art/we.jpg" alt=""><span>я і ще хтось →<b lang="en">we</b></span></div>
+  <div><img class="icon art" src="../img/art/you.jpg" alt=""><span>ти і ще хтось →<b lang="en">you</b></span></div>
 </div>
 <div class="steps">
+  <div class="card q sample">
+    <span class="tag">Зразок</span>
+    <div class="pics"><img class="icon art" src="../img/art/grandpa.jpg" alt=""><img class="icon art" src="../img/art/radio.jpg" alt=""></div>
+    <div class="long" lang="en"><b>Grandpa</b> has got a radio.</div>
+    <div class="ask" lang="en"><span class="slot filled">He</span><span class="slot filled">'s got</span> a radio.</div>
+    <div class="choices"><button class="choice word" lang="en" disabled>She</button><button class="choice word right" lang="en" disabled>He</button><button class="choice word" lang="en" disabled>They</button></div>
+    <div class="choices"><button class="choice word" lang="en" disabled>'ve got</button><button class="choice word right" lang="en" disabled>'s got</button></div>
+    <div class="result ok">✅ He's got a radio.</div>
+  </div>
   <div class="card q" data-answer="She's got a bike.">
     <div class="pics"><img class="icon art" src="../img/art/mum.jpg" alt=""><img class="icon art" src="../img/art/bike.jpg" alt=""></div>
     <div class="long" lang="en"><b>Mum</b> has got a bike.</div>
@@ -304,13 +346,22 @@
 
 <div class="card note" style="background:var(--this);border-color:var(--this-ink)">Молодець! Тепер можна робити домашнє: робочий зошит, стор. 41, вправи 3, 4 і 5. Вправа 3 — як завдання 4, вправа 4 — як завдання 1, вправа 5 — як завдання 5.</div>
 
-<footer>Для батьків: <i lang="en">I, you, we, they</i> → <i lang="en">have got</i>, скорочено <i lang="en">'ve got</i>; <i lang="en">he, she, it</i> → <i lang="en">has got</i>, скорочено <i lang="en">'s got</i>. Неправильний вибір підсвічується червоним — спробуйте ще раз; після правильної відповіді звучить запис. 🔊 — запис британської вимови.</footer>
+<div class="card parents">
+  <b>Для батьків.</b> Дитина може пройти сторінку сама, 15–20 хвилин. Завдання 4 і 5 готують до вправ 3 і 5 у робочому зошиті (стор. 41): у вправі 5 ім'я треба замінити коротким словом. Правило:
+  <ul>
+    <li>мама, дівчинка — <i lang="en">she</i>; тато, хлопчик — <i lang="en">he</i>; тварина чи річ (<i lang="en">the cat, the elephant</i>) — <i lang="en">it</i>;</li>
+    <li>«хтось і я» — <i lang="en">we</i>; «ти і хтось» — <i lang="en">you</i>; інші кілька людей чи тварин — <i lang="en">they</i>;</li>
+    <li><i lang="en">he, she, it</i> → <i lang="en">'s got</i>; <i lang="en">I, we, you, they</i> → <i lang="en">'ve got</i>.</li>
+  </ul>
+</div>
+
+<footer>Для батьків: <i lang="en">I, you, we, they</i> → <i lang="en">have got</i>, скорочено <i lang="en">'ve got</i>; <i lang="en">he, she, it</i> → <i lang="en">has got</i>, скорочено <i lang="en">'s got</i>. Неправильний вибір підсвічується червоним — дитина пробує ще раз; після правильної відповіді звучить запис. 🔊 — запис британської вимови.</footer>
 </main>
-<script src="../site.js"></script>
+<script src="../site.js?v=2"></script>
 <script>
 // Завдання 5: спершу займенник, потім 's got / 've got — по одному кроку.
 document.querySelectorAll('.steps').forEach(task => {
-  const items = task.querySelectorAll('.q');
+  const items = task.querySelectorAll('.q:not(.sample)');
   const score = task.querySelector('.score');
   let done = 0, first = 0;
   items.forEach(q => {

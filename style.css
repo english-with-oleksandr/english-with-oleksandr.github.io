@@ -145,3 +145,9 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
 .icon.art{height:120px;border-radius:12px}
 .choice.pick img[src*="/art/"]{height:72px;border-radius:8px}
 .frogs img[src*="/art/"]{width:56px;height:56px}
+
+/* Розв'язаний зразок на початку кожного завдання: дитина бачить, що робити. */
+.card.sample{border:2px dashed var(--ok)}
+.sample .tag{font-size:14px;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:999px;padding:0 10px;line-height:1.6}
+.sample button[disabled]{cursor:default;opacity:1}
+.sample .fill{color:var(--ok);font-weight:700}

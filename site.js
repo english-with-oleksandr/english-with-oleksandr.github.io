@@ -26,7 +26,8 @@ document.querySelectorAll('.peek').forEach(b => {
 });
 
 document.querySelectorAll('.quiz').forEach(quiz => {
-  const qs = quiz.querySelectorAll('.q');
+  // Картка-зразок уже розв'язана, вона не рахується.
+  const qs = quiz.querySelectorAll('.q:not(.sample)');
   const score = quiz.querySelector('.score');
   let done = 0, first = 0;
   qs.forEach(q => {
