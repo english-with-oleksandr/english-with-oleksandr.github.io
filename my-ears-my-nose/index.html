@@ -18,11 +18,57 @@
 .quiz .q .ask{font-size:22px}
 .quiz .q .result{min-height:1.8em}
 .score{min-height:1.8em}
+.rule{background:var(--this);border-color:var(--this-ink)}
+.rule .en b{color:var(--this-ink)}
+.rule .icon.art,.who-ex .icon.art{height:150px}
+.ex .icon.art.kid{height:150px}
+.who .ask{font-size:21px;line-height:1.45;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;text-align:center}
+.who .ask .say{font-size:24px;min-height:52px;min-width:64px}
+.quiz.who{grid-template-columns:1fr}
+.who .choices{display:grid;grid-template-columns:repeat(4,auto);justify-content:center}
+.who .choice.pick img[src*="/art/"]{width:auto;aspect-ratio:1;object-fit:cover}
+.who .choice.pick img[src*="/art/"]{height:130px}
+:root{--tile:#ffffff;--tile-edge:#d9cfbd;--slot:#c9bfae;--glow:#ffd54a}
+.tile{display:inline-flex;align-items:center;justify-content:center;min-height:52px;min-width:52px;padding:6px 12px;
+  font:700 28px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--tile);color:var(--ink);border:2px solid var(--tile-edge);border-radius:14px;
+  box-shadow:0 4px 0 var(--tile-edge);cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform .15s,box-shadow .15s}
+.pool .tile:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--tile-edge)}
+.tile.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) backwards}
+.tile.nope{animation:nope .45s;border-color:var(--bad);color:var(--bad);box-shadow:0 4px 0 var(--bad)}
+.slots .tile{cursor:default;background:var(--this);color:var(--this-ink);border-color:currentColor;box-shadow:0 4px 0 currentColor}
+.ghost{visibility:hidden}
+@keyframes pop{from{transform:scale(0) rotate(-12deg);opacity:0}}
+@keyframes nope{20%{transform:translateX(-9px) rotate(-4deg)}40%{transform:translateX(8px) rotate(3deg)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.slots{display:flex;flex-wrap:wrap;gap:6px;min-height:58px}
+.slot{display:inline-flex;min-width:52px;min-height:52px;border:2px dashed var(--slot);border-radius:14px}
+.slot.next{border-color:var(--accent);animation:breathe 1.4s ease-in-out infinite}
+.slot.full{border-color:transparent}
+@keyframes breathe{50%{transform:scale(1.06)}}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px}
+.task{display:grid;grid-template-columns:150px 1fr;gap:14px 18px;align-items:center}
+.task .icon.art{justify-self:center;height:130px}
+.task .work{display:flex;flex-direction:column;gap:12px}
+.task.sample{position:relative}
+.task.sample .tag{position:absolute;top:10px;left:12px}
+.task.done{animation:glow 1.2s ease-out}
+@keyframes glow{0%{box-shadow:0 0 0 0 var(--glow)}30%{box-shadow:0 0 0 8px var(--glow)}100%{box-shadow:0 0 0 0 transparent}}
+@media (max-width:560px){
+  .task{grid-template-columns:1fr;gap:10px}
+  .task .icon.art{height:110px}
+  .task .slots,.task .pool{justify-content:center}
+  .task .result{text-align:center}
+  .tile{font-size:24px;min-width:46px;min-height:46px;padding:6px 10px}
+  .slot{min-width:46px;min-height:46px}
+  .who .choices{grid-template-columns:repeat(2,auto)}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:560px){
   .words{grid-template-columns:1fr}
   .words .icon.art{height:240px}
 }
 @media (prefers-color-scheme: dark){
+  :root{--tile:#33313b;--tile-edge:#4a4753;--slot:#5a5764;--glow:#c99a00}
   .words .icon.art{margin:2px;box-shadow:0 0 0 3px #fffaf0}
   .ex .icon.art,.quiz .q .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
   .quiz .choice.pick img{background:#fffaf0;border-radius:6px}
@@ -34,7 +80,7 @@
 <header class="site"><b>English with Oleksandr</b> · 2 клас</header>
 
 <h1>Have we got all the insects?</h1>
-<p class="lead">Урок 38 · Fly High 2, стор. 56. Вухо, рот, ніс, око, метелик, волосся, заколка.</p>
+<p class="lead">Урок 38 · Fly High 2, стор. 56. Вухо, рот, ніс, око, метелик, волосся, заколка. У кого що є і чого немає: <i lang="en">has got / hasn't got</i>.</p>
 
 <div class="card note" style="background:var(--this);border-color:var(--this-ink)">Увімкни звук 🔊. Читай, дивись на картинки й натискай кнопки. Перша картка в кожному завданні — <b>зразок</b>: подивись, як треба. Помилився — спробуй ще раз.</div>
 
@@ -48,6 +94,39 @@
   <div class="card"><img class="icon art" src="../img/art/butterfly.jpg" alt=""><span class="en" lang="en">butterfly</span><span class="ua">метелик</span><button class="say" aria-label="Послухати" data-say="butterfly">🔊</button></div>
   <div class="card"><img class="icon art" src="../img/art/hair.jpg" alt=""><span class="en" lang="en">hair</span><span class="ua">волосся</span><button class="say" aria-label="Послухати" data-say="hair">🔊</button></div>
   <div class="card"><img class="icon art" src="../img/art/hair-slide.jpg" alt=""><span class="en" lang="en">hair slide</span><span class="ua">заколка</span><button class="say" aria-label="Послухати" data-say="hair slide">🔊</button></div>
+</div>
+
+<h2>Згадай: два ока, дві руки</h2>
+<p>Коли їх два чи більше — додаємо <b>-s</b>: <i lang="en">an eye — two eyes</i>. Натисни 🔊 і повтори.</p>
+<div class="words">
+  <div class="card"><img class="icon art" src="../img/art/eyes.jpg" alt=""><span class="en" lang="en">eyes</span><span class="ua">очі</span><button class="say" aria-label="Послухати" data-say="eyes">🔊</button></div>
+  <div class="card"><img class="icon art" src="../img/art/ears.jpg" alt=""><span class="en" lang="en">ears</span><span class="ua">вуха</span><button class="say" aria-label="Послухати" data-say="ears">🔊</button></div>
+  <div class="card"><img class="icon art" src="../img/art/hands.jpg" alt=""><span class="en" lang="en">hands</span><span class="ua">руки (кисті)</span><button class="say" aria-label="Послухати" data-say="hands">🔊</button></div>
+  <div class="card"><img class="icon art" src="../img/art/feet.jpg" alt=""><span class="en" lang="en">feet</span><span class="ua">ступні</span><button class="say" aria-label="Послухати" data-say="feet">🔊</button></div>
+  <div class="card"><img class="icon art" src="../img/art/head.jpg" alt=""><span class="en" lang="en">head</span><span class="ua">голова</span><button class="say" aria-label="Послухати" data-say="head">🔊</button></div>
+</div>
+
+<h2>У кого що є, а чого немає</h2>
+<p>Натисни 🔊 і повтори. <b lang="en">has got</b> — у нього / у неї <b>є</b>. <b lang="en">hasn't got</b> — <b>немає</b>.</p>
+<div class="card ex rule">
+  <img class="icon art kid" src="../img/art/big-eyes.jpg" alt="">
+  <div class="text"><div class="en" lang="en">She<b>'s got</b> big eyes.</div><div class="ua">У неї великі очі.</div></div>
+  <button class="say" aria-label="Послухати" data-say="She's got big eyes.">🔊</button>
+</div>
+<div class="card ex rule">
+  <img class="icon art kid" src="../img/art/big-eyes.jpg" alt="">
+  <div class="text"><div class="en" lang="en">She <b>hasn't got</b> big ears.</div><div class="ua">У неї невеликі вуха.</div></div>
+  <button class="say" aria-label="Послухати" data-say="She hasn't got big ears.">🔊</button>
+</div>
+<div class="card ex rule">
+  <img class="icon art kid" src="../img/art/big-feet.jpg" alt="">
+  <div class="text"><div class="en" lang="en">He<b>'s got</b> big feet.</div><div class="ua">У нього великі ступні.</div></div>
+  <button class="say" aria-label="Послухати" data-say="He's got big feet.">🔊</button>
+</div>
+<div class="card ex rule">
+  <img class="icon art kid" src="../img/art/big-feet.jpg" alt="">
+  <div class="text"><div class="en" lang="en">He <b>hasn't got</b> big hands.</div><div class="ua">У нього невеликі руки.</div></div>
+  <button class="say" aria-label="Послухати" data-say="He hasn't got big hands.">🔊</button>
 </div>
 
 <h2>Послухай і повтори</h2>
@@ -200,8 +279,107 @@
   <p class="score"></p>
 </div>
 
-<footer>Для батьків: дитина може пройти сторінку сама, 15–20 хвилин. <i lang="en">ear, mouth, nose, eye, butterfly, hair, hair slide</i> — вухо, рот, ніс, око, метелик, волосся, заколка. Два ока, два вуха — <i lang="en">two eyes, two ears</i> (додаємо -s); <i lang="en">hair</i> про волосся на голові -s не має. Неправильний вибір підсвічується червоним — дитина пробує ще раз; після правильної відповіді звучить запис. 🔊 — запис британської вимови.</footer>
+<h2>Завдання 4. Склади слово</h2>
+<p>Подивись на картинку й натискай літери по черзі. Так буде легше розв'язати кросворд у робочому зошиті.</p>
+<div class="spell">
+  <div class="card task sample"><span class="tag">Зразок</span><img class="icon art" src="../img/art/nose.jpg" alt=""><div class="work"><div class="slots"><span class="slot full"><span class="tile">n</span></span><span class="slot full"><span class="tile">o</span></span><span class="slot full"><span class="tile">s</span></span><span class="slot full"><span class="tile">e</span></span></div><div class="result ok">✅ nose</div></div></div>
+  <div class="card task" data-word="eyes"><img class="icon art" src="../img/art/eyes.jpg" alt=""><div class="work"><div class="slots"></div><div class="pool"></div><div class="result"></div></div></div>
+  <div class="card task" data-word="mouth"><img class="icon art" src="../img/art/mouth.jpg" alt=""><div class="work"><div class="slots"></div><div class="pool"></div><div class="result"></div></div></div>
+  <div class="card task" data-word="ears"><img class="icon art" src="../img/art/ears.jpg" alt=""><div class="work"><div class="slots"></div><div class="pool"></div><div class="result"></div></div></div>
+  <div class="card task" data-word="head"><img class="icon art" src="../img/art/head.jpg" alt=""><div class="work"><div class="slots"></div><div class="pool"></div><div class="result"></div></div></div>
+  <div class="card task" data-word="hair"><img class="icon art" src="../img/art/hair.jpg" alt=""><div class="work"><div class="slots"></div><div class="pool"></div><div class="result"></div></div></div>
+  <p class="score"></p>
+</div>
+
+<h2>Завдання 5. Хто це?</h2>
+<p>Прочитай (або натисни 🔊) і знайди картинку.</p>
+<div class="quiz who">
+  <div class="card q sample">
+    <span class="tag">Зразок</span>
+    <div class="ask" lang="en"><span>He's got big feet.<br>He hasn't got big ears.</span></div>
+    <div class="choices"><button class="choice pick" aria-label="хлопчик із великими вухами" disabled><img src="../img/art/big-ears.jpg" alt=""></button><button class="choice pick" aria-label="дівчинка з великими очима" disabled><img src="../img/art/big-eyes.jpg" alt=""></button><button class="choice pick right" aria-label="хлопчик із великими ступнями" disabled><img src="../img/art/big-feet.jpg" alt=""></button><button class="choice pick" aria-label="дівчинка з великим ротом" disabled><img src="../img/art/big-mouth.jpg" alt=""></button></div>
+    <div class="result ok">✅ He's got big feet. He hasn't got big ears.</div>
+  </div>
+  <div class="card q" data-answer="She's got big eyes. She hasn't got a big mouth.">
+    <div class="ask" lang="en"><span>She's got big eyes.<br>She hasn't got a big mouth.</span><button class="say" aria-label="Послухати" data-say="She's got big eyes. She hasn't got a big mouth.">🔊</button></div>
+    <div class="choices"><button class="choice pick" aria-label="хлопчик із великими вухами"><img src="../img/art/big-ears.jpg" alt=""></button><button class="choice pick" aria-label="дівчинка з великими очима" data-ok><img src="../img/art/big-eyes.jpg" alt=""></button><button class="choice pick" aria-label="хлопчик із великими ступнями"><img src="../img/art/big-feet.jpg" alt=""></button><button class="choice pick" aria-label="дівчинка з великим ротом"><img src="../img/art/big-mouth.jpg" alt=""></button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="He's got big ears. He hasn't got big feet.">
+    <div class="ask" lang="en"><span>He's got big ears.<br>He hasn't got big feet.</span><button class="say" aria-label="Послухати" data-say="He's got big ears. He hasn't got big feet.">🔊</button></div>
+    <div class="choices"><button class="choice pick" aria-label="хлопчик із великими вухами" data-ok><img src="../img/art/big-ears.jpg" alt=""></button><button class="choice pick" aria-label="дівчинка з великими очима"><img src="../img/art/big-eyes.jpg" alt=""></button><button class="choice pick" aria-label="хлопчик із великими ступнями"><img src="../img/art/big-feet.jpg" alt=""></button><button class="choice pick" aria-label="дівчинка з великим ротом"><img src="../img/art/big-mouth.jpg" alt=""></button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="She's got a big mouth. She hasn't got big eyes.">
+    <div class="ask" lang="en"><span>She's got a big mouth.<br>She hasn't got big eyes.</span><button class="say" aria-label="Послухати" data-say="She's got a big mouth. She hasn't got big eyes.">🔊</button></div>
+    <div class="choices"><button class="choice pick" aria-label="хлопчик із великими вухами"><img src="../img/art/big-ears.jpg" alt=""></button><button class="choice pick" aria-label="дівчинка з великими очима"><img src="../img/art/big-eyes.jpg" alt=""></button><button class="choice pick" aria-label="хлопчик із великими ступнями"><img src="../img/art/big-feet.jpg" alt=""></button><button class="choice pick" aria-label="дівчинка з великим ротом" data-ok><img src="../img/art/big-mouth.jpg" alt=""></button></div>
+    <div class="result"></div>
+  </div>
+  <p class="score"></p>
+</div>
+
+<footer>Для батьків: дитина може пройти сторінку сама, 15–20 хвилин. Домашнє — робочий зошит, стор. 42: до кросворду (впр. 1) готує завдання 4, до «Прочитай і з'єднай» (впр. 2) — завдання 5. <i lang="en">He's got = he has got</i> — у нього є; <i lang="en">he hasn't got = he has not got</i> — у нього немає. <i lang="en">ear, mouth, nose, eye, butterfly, hair, hair slide</i> — вухо, рот, ніс, око, метелик, волосся, заколка. Два ока, два вуха — <i lang="en">two eyes, two ears</i> (додаємо -s); <i lang="en">hair</i> про волосся на голові -s не має. Неправильний вибір підсвічується червоним — дитина пробує ще раз; після правильної відповіді звучить запис. 🔊 — запис британської вимови.</footer>
 </main>
 <script src="../site.js?v=2"></script>
+<script>
+// «Склади слово» — як у kite-homework: літери по черзі, неправильна труситься.
+function scramble(word) {
+  const letters = [...word];
+  do {
+    for (let i = letters.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [letters[i], letters[j]] = [letters[j], letters[i]];
+    }
+  } while (letters.join('') === word);
+  return letters;
+}
+function tile(letter) { const t = document.createElement('button'); t.className = 'tile pop'; t.textContent = letter; return t; }
+function markNext(slots) {
+  slots.forEach(s => s.classList.remove('next'));
+  const free = slots.find(s => !s.classList.contains('full'));
+  if (free) free.classList.add('next');
+}
+function shake(t) {
+  t.classList.remove('nope'); void t.offsetWidth; t.classList.add('nope');
+  t.addEventListener('animationend', () => t.classList.remove('nope'), { once: true });
+}
+function startSpell(card, onDone) {
+  const word = card.dataset.word;
+  const slotsBox = card.querySelector('.slots'), pool = card.querySelector('.pool'), result = card.querySelector('.result');
+  const slots = [...word].map(() => slotsBox.appendChild(Object.assign(document.createElement('span'), { className: 'slot' })));
+  scramble(word).forEach((l, i) => { const t = pool.appendChild(tile(l)); t.style.animationDelay = i * 70 + 'ms'; });
+  markNext(slots);
+  let next = 0, missed = false;
+  pool.addEventListener('click', e => {
+    const t = e.target.closest('.tile');
+    if (!t || t.classList.contains('ghost') || next >= word.length) return;
+    if (t.textContent !== word[next]) {
+      missed = true; shake(t);
+      result.textContent = 'Спробуй ще раз 🙂'; result.className = 'result bad';
+      return;
+    }
+    const ghost = t.cloneNode(true); ghost.className = 'tile ghost'; t.replaceWith(ghost);
+    t.classList.remove('pop'); slots[next].appendChild(t); slots[next++].classList.add('full');
+    result.textContent = ''; markNext(slots);
+    if (next < word.length) return;
+    speak(word);
+    result.textContent = '✅ ' + word; result.className = 'result ok';
+    card.classList.add('done'); onDone(!missed);
+  });
+}
+document.querySelectorAll('.spell').forEach(group => {
+  const cards = [...group.querySelectorAll('.task:not(.sample)')];
+  const score = group.querySelector('.score');
+  let done = 0, first = 0;
+  cards.forEach(card => startSpell(card, clean => {
+    done++; if (clean) first++;
+    score.textContent = done === cards.length
+      ? '🎉 Готово! З першої спроби: ' + first + ' з ' + cards.length
+      : 'Зроблено: ' + done + ' з ' + cards.length;
+  }));
+});
+// 🔊 у питанні «Хто це?» не повинен рахуватися як відповідь.
+document.querySelectorAll('.who .ask .say').forEach(b => b.addEventListener('click', e => e.stopPropagation()));
+</script>
 </body>
 </html>
