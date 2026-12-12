@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Have you got…? Цирк · English with Oleksandr</title>
+<meta name="description" content="2 клас, додаткове завдання: Have you got…? Has it got…? Yes, it has. / No, it hasn't. Слова circus, funny, strong, long, short.">
+<link rel="stylesheet" href="../style.css?v=2">
+<style>
+.notebook{background:var(--that);border-color:var(--that-ink)}
+.notebook b{color:var(--that-ink)}
+
+/* Слова */
+.rows{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.row{display:grid;grid-template-columns:96px 150px 1fr auto;gap:14px;align-items:center;margin:0}
+.row .icon.art{height:80px}
+.row .pair{font-size:26px;font-weight:700;white-space:nowrap}
+.row .pair b{color:var(--that-ink)}
+.row .pair small{display:block;font-size:15px;font-weight:400;color:var(--muted);white-space:normal}
+.row .en{font-size:20px;font-weight:600;line-height:1.3}
+.row .ua{color:var(--muted);font-size:16px}
+
+/* Правило поруч із завданням */
+.rule-q{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.rule-q .card{margin:0;text-align:center}
+.rule-q .card.this{background:var(--this);border-color:var(--this-ink)}
+.rule-q .card.that{background:var(--that);border-color:var(--that-ink)}
+.rule-q .q-en{font-size:21px;font-weight:700;line-height:1.35}
+.rule-q .a-en{font-size:19px;line-height:1.5;margin-top:6px}
+.rule-q .ua{font-size:15px;color:var(--muted);margin-top:4px}
+
+/* Завдання 1: сортування long / short */
+.sort .pool{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:130px;align-content:flex-start;margin:6px 0 12px}
+.sort .pic{border:3px solid var(--line);border-radius:14px;background:var(--card);padding:4px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
+.sort .pic img{display:block;width:132px;height:132px;object-fit:contain;pointer-events:none;border-radius:8px;background:#fff}
+.sort .pic.sel{border-color:var(--accent);transform:translateY(-3px)}
+.sort .pic.moving{z-index:5;cursor:grabbing;opacity:.9}
+.sort .pic.nope{animation:nope .45s;border-color:var(--bad)}
+.sort .bins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sort .bin{border:3px dashed var(--muted);border-radius:16px;min-height:150px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;color:var(--ink);font:inherit}
+.sort .bin .lab{font-size:26px;font-weight:700}
+.sort .bin .in{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.sort .bin .in img{width:64px;height:64px;object-fit:contain;border-radius:8px;background:#fff}
+.sort .bin.over,.sort.armed .bin{border-color:var(--accent)}
+.sort .result{min-height:1.8em}
+
+/* Завдання 2: загадки */
+.riddles{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:12px 0}
+.riddles .q{margin:0;display:flex;flex-direction:column;gap:8px;position:relative}
+.riddles .n{position:absolute;left:14px;top:10px;font-weight:700;color:var(--muted)}
+.riddle{display:flex;gap:10px;align-items:flex-start;padding:0 0 0 22px}
+.riddle .en{font-size:19px;line-height:1.45;flex:1}
+.riddles .choices{justify-content:center}
+.riddles .choice.pick img{width:88px;height:88px;object-fit:contain}
+
+/* Завдання 3: валіза клоуна */
+.clown{display:flex;flex-direction:column;align-items:center;gap:10px}
+.clown .who{display:flex;align-items:center;gap:14px}
+.clown .who .icon.art{height:120px}
+.bag{min-height:56px;font-size:22px;font-weight:700;padding:8px 20px;border-radius:14px;border:3px solid var(--accent);background:var(--card);color:var(--accent)}
+.things{display:flex;gap:10px;justify-content:center;min-height:100px}
+.things img{width:96px;height:96px;object-fit:contain;border-radius:10px;background:#fff;border:2px solid var(--line)}
+.things[hidden]{display:flex;visibility:hidden}
+.clownq{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:12px 0}
+.clownq .q{margin:0;text-align:center}
+.clownq .ask{font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.clownq .ask img{width:56px;height:56px;object-fit:contain;border-radius:8px;background:#fff}
+.clownq.locked .q:not(.sample){opacity:.45;pointer-events:none}
+
+/* Завдання 4: зошит */
+.write{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:12px 0}
+.write .card{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.write .icon.art{height:96px}
+.write .start{font-size:20px}
+.write .check{min-height:44px;padding:4px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.write .ans{font-size:20px;font-weight:700;min-height:1.6em;visibility:hidden}
+.write .ans.on{visibility:visible}
+
+.key{background:var(--this);border-color:var(--this-ink)}
+.key b{color:var(--this-ink)}
+.key ol{margin:6px 0 0;padding-left:22px}
+.key li{margin:6px 0}
+.bad-good s{color:var(--bad)}
+@keyframes nope{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@media (max-width:560px){
+  .row{grid-template-columns:72px 1fr auto;gap:8px 12px}
+  .row .icon.art{height:60px}
+  .row .text{grid-column:1/-1}
+  .row .say{grid-row:1;grid-column:3}
+  .rule-q{grid-template-columns:1fr}
+  .sort .pic img{width:100px;height:100px}
+  .sort .bin .in img{width:48px;height:48px}
+  .riddles,.clownq{grid-template-columns:1fr}
+  .riddles .choice.pick img{width:72px;height:72px}
+  .things img{width:76px;height:76px}
+}
+@media (prefers-color-scheme: dark){
+  .row .icon.art,.clown .icon.art,.write .icon.art{margin:4px;box-shadow:0 0 0 4px #fffaf0}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="site"><b>English with Oleksandr</b> · 2 клас</header>
+
+<h1>Цирк: Have you got…?</h1>
+<p class="lead">Додаткове завдання до уроку <b lang="en">Have you got…?</b> (Fly High 2, стор. 57).</p>
+
+<div class="card notebook">
+  <p><b>Тобі знадобиться звичайний зошит у лінію і ручка</b> (не робочий зошит Fly High) — у завданні 4 ти пишеш у зошит. Увімкни звук 🔊. Перша картка в кожному завданні — <b>зразок</b>: подивись, як треба.</p>
+</div>
+
+<h2>Слова і приклади</h2>
+<p>Прочитай слово, переклад і приклад. Натисни 🔊 і повтори вголос.</p>
+<div class="rows">
+  <div class="card row">
+    <img class="icon art" src="../img/art/circus.jpg" alt="">
+    <div class="pair" lang="en"><b>circus</b><small lang="uk">→ цирк</small></div>
+    <div class="text"><div class="en" lang="en">I like the circus.</div><div class="ua">Я люблю цирк.</div></div>
+    <button class="say" aria-label="Послухати" data-say="I like the circus.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/funny.jpg" alt="">
+    <div class="pair" lang="en"><b>funny</b><small lang="uk">→ смішний</small></div>
+    <div class="text"><div class="en" lang="en">The clown is funny.</div><div class="ua">Клоун смішний.</div></div>
+    <button class="say" aria-label="Послухати" data-say="The clown is funny.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/strong.jpg" alt="">
+    <div class="pair" lang="en"><b>strong</b><small lang="uk">→ сильний</small></div>
+    <div class="text"><div class="en" lang="en">He's strong.</div><div class="ua">Він сильний.</div></div>
+    <button class="say" aria-label="Послухати" data-say="He's strong.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/long-hair.jpg" alt="">
+    <div class="pair" lang="en"><b>long</b><small lang="uk">→ довгий</small></div>
+    <div class="text"><div class="en" lang="en">She's got long hair.</div><div class="ua">У неї довге волосся.</div></div>
+    <button class="say" aria-label="Послухати" data-say="She's got long hair.">🔊</button>
+  </div>
+  <div class="card row">
+    <img class="icon art" src="../img/art/short-hair.jpg" alt="">
+    <div class="pair" lang="en"><b>short</b><small lang="uk">→ короткий</small></div>
+    <div class="text"><div class="en" lang="en">He's got short hair.</div><div class="ua">У нього коротке волосся.</div></div>
+    <button class="say" aria-label="Послухати" data-say="He's got short hair.">🔊</button>
+  </div>
+</div>
+
+<h2>Завдання 1. Long чи short?</h2>
+<p>Перетягни картинку в кошик <b lang="en">long</b> (довгий) або <b lang="en">short</b> (короткий). Можна інакше: натисни картинку, потім кошик. На картинці з двома олівцями дивись лише на <b>яскравий</b> олівець — блідий не рахується.</p>
+<div class="card sort sample">
+  <span class="tag">Зразок</span>
+  <div class="bins">
+    <div class="bin"><span class="lab" lang="en">long ↔</span><div class="in"><img src="../img/art/train.jpg" alt=""></div></div>
+    <div class="bin"><span class="lab" lang="en">short ↕</span><div class="in"></div></div>
+  </div>
+  <div class="result ok" lang="en">✅ The train is long.</div>
+</div>
+<div class="card sort" id="sort">
+  <div class="pool">
+    <button class="pic" data-bin="short" data-answer="The pencil is short."><img src="../img/art/pencils-short.jpg" alt="Короткий олівець"></button>
+    <button class="pic" data-bin="long" data-answer="She's got long hair."><img src="../img/art/long-hair.jpg" alt="Довге волосся"></button>
+    <button class="pic" data-bin="short" data-answer="He's got short hair."><img src="../img/art/short-hair.jpg" alt="Коротке волосся"></button>
+    <button class="pic" data-bin="long" data-answer="The pencil is long."><img src="../img/art/pencils-long.jpg" alt="Довгий олівець"></button>
+  </div>
+  <div class="bins">
+    <button class="bin" data-bin="long"><span class="lab" lang="en">long ↔</span><span class="in"></span></button>
+    <button class="bin" data-bin="short"><span class="lab" lang="en">short ↕</span><span class="in"></span></button>
+  </div>
+  <div class="result" lang="en"></div>
+  <p class="score"></p>
+</div>
+
+<h2>Завдання 2. Загадки з цирку</h2>
+<p>Натисни 🔊, слухай і читай загадку. Хто це? Вибери картинку.</p>
+<div class="rule-q">
+  <div class="card that"><div class="q-en" lang="en">It's <b>got</b> four legs.</div><div class="ua">У нього є чотири ноги.</div></div>
+  <div class="card this"><div class="q-en" lang="en">It <b>hasn't got</b> legs.</div><div class="ua">У нього немає ніг.</div></div>
+</div>
+<div class="riddles quiz">
+  <div class="card q sample">
+    <span class="tag">Зразок</span>
+    <div class="riddle"><div class="en" lang="en">It's got big wings. It hasn't got hands. It's beautiful.</div><button class="say" disabled aria-label="Послухати">🔊</button></div>
+    <div class="choices"><button class="choice pick" disabled><img src="../img/art/frog.jpg" alt="frog"></button><button class="choice pick right" disabled><img src="../img/art/butterfly.jpg" alt="butterfly"></button><button class="choice pick" disabled><img src="../img/art/cat.jpg" alt="cat"></button></div>
+    <div class="result ok" lang="en">✅ It's a butterfly.</div>
+  </div>
+  <div class="card q" data-answer="It's an elephant.">
+    <span class="n">1</span>
+    <div class="riddle"><div class="en" lang="en">It's got four legs. It's got big ears and a long nose.</div><button class="say" aria-label="Послухати" data-say="It's got four legs. It's got big ears and a long nose.">🔊</button></div>
+    <div class="choices"><button class="choice pick"><img src="../img/art/rabbit.jpg" alt="rabbit"></button><button class="choice pick" data-ok><img src="../img/art/elephant.jpg" alt="elephant"></button><button class="choice pick"><img src="../img/art/duck.jpg" alt="duck"></button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="It's a duck.">
+    <span class="n">2</span>
+    <div class="riddle"><div class="en" lang="en">It's got two legs and two wings. It hasn't got hands. It says: Quack!</div><button class="say" aria-label="Послухати" data-say="It's got two legs and two wings. It hasn't got hands. It says: Quack!">🔊</button></div>
+    <div class="choices"><button class="choice pick" data-ok><img src="../img/art/duck.jpg" alt="duck"></button><button class="choice pick"><img src="../img/art/butterfly.jpg" alt="butterfly"></button><button class="choice pick"><img src="../img/art/dog.jpg" alt="dog"></button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="It's a rabbit.">
+    <span class="n">3</span>
+    <div class="riddle"><div class="en" lang="en">It's white. It's got long ears. It hasn't got wings.</div><button class="say" aria-label="Послухати" data-say="It's white. It's got long ears. It hasn't got wings.">🔊</button></div>
+    <div class="choices"><button class="choice pick"><img src="../img/art/duck.jpg" alt="duck"></button><button class="choice pick"><img src="../img/art/frog.jpg" alt="frog"></button><button class="choice pick" data-ok><img src="../img/art/rabbit.jpg" alt="rabbit"></button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="It&#39;s a clown.">
+    <span class="n">4</span>
+    <div class="riddle"><div class="en" lang="en">He's got funny hair and a big red nose. He's in the circus. He's funny!</div><button class="say" aria-label="Послухати" data-say="He's got funny hair and a big red nose. He's in the circus. He's funny!">🔊</button></div>
+    <div class="choices"><button class="choice pick"><img src="../img/art/king.jpg" alt="king"></button><button class="choice pick" data-ok><img src="../img/art/clown.jpg" alt="clown"></button><button class="choice pick"><img src="../img/art/teacher.jpg" alt="teacher"></button></div>
+    <div class="result"></div>
+  </div>
+  <p class="score"></p>
+</div>
+
+<h2>Завдання 3. Валіза клоуна</h2>
+<p>Відкрий валізу клоуна. Що в нього є? Прочитай питання і вибери відповідь.</p>
+<div class="rule-q">
+  <div class="card that"><div class="q-en" lang="en"><b>Has</b> he got a ball?</div><div class="a-en" lang="en">👍 Yes, he <b>has</b>.<br>👎 No, he <b>hasn't</b>.</div><div class="ua">У нього є м'яч? — Так. / Ні.</div></div>
+  <div class="card this"><div class="q-en" lang="en"><b>Have</b> you got a ball?</div><div class="a-en" lang="en">👍 Yes, I <b>have</b>.<br>👎 No, I <b>haven't</b>.</div><div class="ua">У тебе є м'яч? — Так. / Ні.</div></div>
+</div>
+<div class="card clown" id="clown">
+  <div class="who"><img class="icon art" src="../img/art/clown.jpg" alt="Клоун"><button class="bag" id="bag" data-say="He&#39;s got a ball, a kite and a book.">🧳 Відкрий валізу</button></div>
+  <div class="things" id="things" hidden><img src="../img/art/ball.jpg" alt="ball"><img src="../img/art/kite.jpg" alt="kite"><img src="../img/art/book.jpg" alt="book"></div>
+</div>
+<div class="clownq quiz locked" id="clownq">
+  <div class="card q sample">
+    <span class="tag">Зразок</span>
+    <div class="ask" lang="en"><img src="../img/art/ball.jpg" alt="">Has he got a ball?</div>
+    <div class="choices"><button class="choice right" lang="en" disabled>Yes, he has.</button><button class="choice" lang="en" disabled>No, he hasn't.</button></div>
+    <div class="result ok" lang="en">✅ Yes, he has.</div>
+  </div>
+  <div class="card q" data-answer="No, he hasn't.">
+    <div class="ask" lang="en"><img src="../img/art/bike.jpg" alt="">Has he got a bike?</div>
+    <div class="choices"><button class="choice" lang="en">Yes, he has.</button><button class="choice" lang="en" data-ok>No, he hasn't.</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="Yes, he has.">
+    <div class="ask" lang="en"><img src="../img/art/kite.jpg" alt="">Has he got a kite?</div>
+    <div class="choices"><button class="choice" lang="en" data-ok>Yes, he has.</button><button class="choice" lang="en">No, he hasn't.</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="No, he hasn't.">
+    <div class="ask" lang="en"><img src="../img/art/doll.jpg" alt="">Has he got a doll?</div>
+    <div class="choices"><button class="choice" lang="en">Yes, he has.</button><button class="choice" lang="en" data-ok>No, he hasn't.</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="Yes, he has.">
+    <div class="ask" lang="en"><img src="../img/art/book.jpg" alt="">Has he got a book?</div>
+    <div class="choices"><button class="choice" lang="en" data-ok>Yes, he has.</button><button class="choice" lang="en">No, he hasn't.</button></div>
+    <div class="result"></div>
+  </div>
+  <div class="card q" data-answer="Yes, I have.">
+    <div class="ask" lang="en">🤡 Clown: Have you got a ball?</div>
+    <div class="ua" style="color:var(--muted);font-size:15px">Клоун питає <b>тебе</b>. Уяви, що в тебе є м'яч.</div>
+    <div class="choices"><button class="choice" lang="en" data-ok>Yes, I have.</button><button class="choice" lang="en">Yes, he has.</button></div>
+    <div class="result"></div>
+  </div>
+  <p class="score"></p>
+</div>
+
+<h2>Завдання 4. Питання для друга ✏️</h2>
+<p>Напиши в зошит три питання для друга. Подивись на картинку й допиши: <i lang="en">Have you got a …?</i> Потім натисни «👀 Перевір себе». У школі спитай друга!</p>
+<div class="write" id="write">
+  <div class="card sample">
+    <span class="tag">Зразок</span>
+    <img class="icon art" src="../img/art/cat.jpg" alt="">
+    <div class="start" lang="en">Have you got a …?</div>
+    <button class="check" disabled>👀 Перевір себе</button>
+    <div class="ans on" lang="en">Have you got a cat?</div>
+  </div>
+  <div class="card">
+    <img class="icon art" src="../img/art/dog.jpg" alt="">
+    <div class="start" lang="en">Have you got a …?</div>
+    <button class="check" data-say="Have you got a dog?">👀 Перевір себе</button>
+    <div class="ans" lang="en">Have you got a dog?</div>
+  </div>
+  <div class="card">
+    <img class="icon art" src="../img/art/bike.jpg" alt="">
+    <div class="start" lang="en">Have you got a …?</div>
+    <button class="check" data-say="Have you got a bike?">👀 Перевір себе</button>
+    <div class="ans" lang="en">Have you got a bike?</div>
+  </div>
+  <div class="card">
+    <img class="icon art" src="../img/art/kite.jpg" alt="">
+    <div class="start" lang="en">Have you got a …?</div>
+    <button class="check" data-say="Have you got a kite?">👀 Перевір себе</button>
+    <div class="ans" lang="en">Have you got a kite?</div>
+  </div>
+</div>
+<p>Друг відповість <i lang="en">Yes, I have.</i> або <i lang="en">No, I haven't.</i> Помилився в зошиті? Нічого страшного — виправ і напиши ще раз.</p>
+
+<div class="card key parents">
+  <b>Для батьків — головне:</b>
+  <ol>
+    <li>Питаємо <i lang="en">Have</i> чи <i lang="en">Has</i> — так само й відповідаємо: <i lang="en">Have you got a dog? — Yes, I have. / No, I haven't.</i>; <i lang="en">Has he got a dog? — Yes, he has. / No, he hasn't.</i> Типова помилка: <span class="bad-good" lang="en"><s>Has you got a dog?</s> → Have you got a dog?</span></li>
+    <li>У короткій відповіді слова <i lang="en">got</i> немає: <span class="bad-good" lang="en"><s>Yes, I have got.</s> → Yes, I have.</span></li>
+    <li>Нові слова з цирку: <i lang="en">circus</i> — цирк, <i lang="en">funny</i> — смішний, <i lang="en">strong</i> — сильний, <i lang="en">long</i> — довгий, <i lang="en">short</i> — короткий.</li>
+  </ol>
+</div>
+
+<footer>Для батьків: відповіді — 1: short · long · short · long; 2: слон · качка · кролик · клоун; 3: No, he hasn't · Yes, he has · No, he hasn't · Yes, he has · Yes, I have; 4: Have you got a dog? · a bike? · a kite? Сторінку дитина може пройти сама, 15–20 хвилин. 🔊 — запис британської вимови.</footer>
+</main>
+<script src="../site.js?v=2"></script>
+<script>
+function shake(el) {
+  el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope');
+  el.addEventListener('animationend', () => el.classList.remove('nope'), { once: true });
+}
+
+// Завдання 1: перетягнути картинку в кошик, або натиснути картинку, потім кошик.
+(() => {
+  const box = document.getElementById('sort');
+  const pool = box.querySelector('.pool'), bins = [...box.querySelectorAll('.bin')];
+  const result = box.querySelector('.result'), score = box.querySelector('.score');
+  const pics = [...pool.querySelectorAll('.pic')];
+  let sel = null, done = 0, first = 0;
+  pool.style.minHeight = pool.getBoundingClientRect().height + 'px';
+  const select = p => { pics.forEach(x => x.classList.toggle('sel', x === p)); sel = p; box.classList.toggle('armed', !!p); };
+  const drop = (p, bin) => {
+    if (p.dataset.bin !== bin.dataset.bin) {
+      p.dataset.missed = '1'; shake(p);
+      result.textContent = 'Спробуй ще раз 🙂'; result.className = 'result bad'; select(null); return;
+    }
+    const img = p.querySelector('img').cloneNode();
+    bin.querySelector('.in').appendChild(img);
+    p.remove(); select(null);
+    result.textContent = '✅ ' + p.dataset.answer; result.className = 'result ok';
+    speak(p.dataset.answer);
+    done++; if (!p.dataset.missed) first++;
+    score.textContent = done === pics.length ? '🎉 Готово! З першої спроби: ' + first + ' з ' + pics.length : 'Зроблено: ' + done + ' з ' + pics.length;
+  };
+  pics.forEach(p => {
+    p.addEventListener('click', () => { if (p.dataset.dragged) return; select(sel === p ? null : p); });
+    p.addEventListener('pointerdown', e => {
+      const sx = e.clientX, sy = e.clientY; let moved = false;
+      p.setPointerCapture(e.pointerId);
+      const binAt = ev => bins.find(b => document.elementsFromPoint(ev.clientX, ev.clientY).some(x => x === b || b.contains(x)));
+      const move = ev => {
+        const dx = ev.clientX - sx, dy = ev.clientY - sy;
+        if (!moved && Math.hypot(dx, dy) < 10) return;
+        moved = true; p.classList.add('moving'); p.style.transform = `translate(${dx}px,${dy}px)`;
+        const over = binAt(ev); bins.forEach(b => b.classList.toggle('over', b === over));
+      };
+      const up = ev => {
+        p.removeEventListener('pointermove', move); p.removeEventListener('pointerup', up); p.removeEventListener('pointercancel', up);
+        bins.forEach(b => b.classList.remove('over')); p.classList.remove('moving'); p.style.transform = '';
+        if (!moved) return;
+        p.dataset.dragged = '1'; setTimeout(() => delete p.dataset.dragged, 400);
+        const bin = ev.type === 'pointerup' && binAt(ev);
+        if (bin) drop(p, bin);
+      };
+      p.addEventListener('pointermove', move); p.addEventListener('pointerup', up); p.addEventListener('pointercancel', up);
+    });
+  });
+  bins.forEach(b => b.addEventListener('click', () => { if (sel) drop(sel, b); }));
+  score.textContent = 'Зроблено: 0 з ' + pics.length;
+})();
+
+// Завдання 3: спершу відкриваємо валізу — тоді питання стають активні.
+(() => {
+  const bag = document.getElementById('bag'), things = document.getElementById('things'), qs = document.getElementById('clownq');
+  bag.addEventListener('click', () => {
+    things.hidden = false; qs.classList.remove('locked');
+    bag.textContent = '🧳 Ось що в валізі!';
+  });
+})();
+
+// Завдання 4: перевір себе — показати питання й послухати.
+document.querySelectorAll('#write .check:not([disabled])').forEach(b => b.addEventListener('click', () => {
+  b.nextElementSibling.classList.add('on');
+}));
+</script>
+</body>
+</html>
