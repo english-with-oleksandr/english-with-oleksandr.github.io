@@ -49,7 +49,8 @@ document.querySelectorAll('.quiz').forEach(quiz => {
         if(!missed) first++;
         result.textContent = '✅ ' + q.dataset.answer;
         result.className = 'result ok';
-        speak(q.dataset.answer);
+        // data-quiet на body: підтвердження лише текстом, без звуку (його рішення 2026-12-14).
+        if(!document.body.hasAttribute('data-quiet')) speak(q.dataset.answer);
         if(!score) return;
         score.textContent = done === qs.length
           ? '🎉 Готово! З першої спроби: ' + first + ' з ' + qs.length
