@@ -65,13 +65,11 @@
 }
 .dlg{display:flex;flex-direction:column;gap:8px;width:100%;align-items:stretch}
 .dlg .bub{max-width:88%;padding:8px 14px;border-radius:18px;font-size:20px;font-weight:600;line-height:1.35;border:2px solid}
-.dlg .bub.q{align-self:flex-start;background:var(--this);border-color:var(--this-ink);border-bottom-left-radius:4px;text-align:left}
+.dlg .bub.ask{align-self:flex-start;background:var(--this);border-color:var(--this-ink);border-bottom-left-radius:4px;text-align:left}
 .dlg .bub.a{align-self:flex-end;background:var(--that);border-color:var(--that-ink);border-bottom-right-radius:4px;text-align:right}
 .dlg .say{align-self:center}
 .dlg .bub{display:flex;align-items:center;gap:8px}
 .dlg .bub.a{flex-direction:row}
-.sent .gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--that-ink,#b5651d);margin:0 4px;text-align:center;color:#2f7d32}
-.sent .gap.filled{border-bottom-color:#2f7d32;font-weight:800}
 .card.frame{text-align:left}
 .card.frame .lines{font-size:20px;line-height:2.1}
 .card.frame .blank{display:inline-block;width:4.2em;border-bottom:2px dashed #999;margin:0 3px}
@@ -79,6 +77,8 @@
 .bank{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .bank span{border:2px solid #e8e2d6;border-radius:10px;padding:4px 10px;font-weight:600;background:#fff;color:#2b2b33}
 @media (prefers-color-scheme:dark){.card.frame .blank{border-bottom-color:#888}.card.frame .hintline{color:#aaa}}
+.me{align-items:start}
+.me .card.sample{grid-row:span 3}
 </style>
 </head>
 <body>
@@ -108,8 +108,8 @@
 <p>Прочитай і натисни 🔊. Відповідаємо коротко: без <span lang="en">got</span>.</p>
 <div class="rules">
   <div class="card"><img src="../img/art/you.jpg" alt=""><div class="p" lang="en">Have you got a cat?<br>👍 Yes, I <b>have</b>.<br>👎 No, I <b>haven't</b>.<small lang="uk">У тебе є кіт? — Так. / Ні.</small></div></div>
-  <div class="card"><img src="../img/art/children.jpg" alt=""><div class="p" lang="en">Have they got a ball?<br>👍 Yes, they <b>have</b>.<br>👎 No, they <b>haven't</b>.<small lang="uk">I, you, we, they — have</small></div></div>
-  <div class="card"><img src="../img/art/boy.jpg" alt=""><div class="p" lang="en">Has he got a kite?<br>👍 Yes, he <b>has</b>.<br>👎 No, he <b>hasn't</b>.<small lang="uk">he, she, it — has</small></div></div>
+  <div class="card"><img src="../img/art/children.jpg" alt=""><div class="p" lang="en">Have they got a ball?<br>👍 Yes, they <b>have</b>.<br>👎 No, they <b>haven't</b>.<small lang="uk">У них є м'яч? — Так. / Ні.<br>I, you, we, they — have</small></div></div>
+  <div class="card"><img src="../img/art/boy.jpg" alt=""><div class="p" lang="en">Has he got a kite?<br>👍 Yes, he <b>has</b>.<br>👎 No, he <b>hasn't</b>.<small lang="uk">У нього є повітряний змій? — Так. / Ні.<br>he, she, it — has</small></div></div>
   <div class="card"><img src="../img/art/butterfly.jpg" alt=""><div class="p" lang="en">Has it got wings?<br>👍 Yes, it <b>has</b>.<br>👎 No, it <b>hasn't</b>.<small lang="uk">У нього є крила? — Так. / Ні.</small></div></div>
 </div>
 <p><button class="say" aria-label="Послухати" data-say="Have you got a cat? Yes, I have.">🔊 Have you got a cat?</button> <button class="say" aria-label="Послухати" data-say="Has it got wings? Yes, it has.">🔊 Has it got wings?</button></p>
@@ -119,31 +119,31 @@
 <div class="grid quiz">
   <div class="card q sample">
     <span class="tag">Зразок</span>
-    <div class="dlg"><div class="bub q" lang="en">Has he got big ears?</div><div class="bub a" lang="en">Yes, he has.</div><button class="say" disabled aria-label="Послухати">🔊</button></div>
+    <div class="dlg"><div class="bub ask" lang="en">Has he got big ears?</div><div class="bub a" lang="en">Yes, he has.</div><button class="say" disabled aria-label="Послухати">🔊</button></div>
     <div class="choices"><button class="choice pick right" disabled><img src="../img/art/big-ears.jpg" alt=""></button><button class="choice pick" disabled><img src="../img/art/face-boy-black.jpg" alt=""></button></div>
     <div class="result ok" lang="en">✅ Yes, he has.</div>
   </div>
   <div class="card q" data-answer="Yes, she has.">
     <span class="n">1</span>
-    <div class="dlg"><div class="bub q" lang="en">Has she got long hair?</div><div class="bub a" lang="en">Yes, she has.</div><button class="say" aria-label="Послухати" data-say="Has she got long hair? Yes, she has.">🔊</button></div>
+    <div class="dlg"><div class="bub ask" lang="en">Has she got long hair?</div><div class="bub a" lang="en">Yes, she has.</div><button class="say" aria-label="Послухати" data-say="Has she got long hair? Yes, she has.">🔊</button></div>
     <div class="choices"><button class="choice pick"><img src="../img/art/face-girl-short-black.jpg" alt=""></button><button class="choice pick" data-ok><img src="../img/art/face-girl-long-black.jpg" alt=""></button></div>
     <div class="result"></div>
   </div>
-  <div class="card q" data-answer="No, he hasn't.">
+  <div class="card q" data-answer="Yes, he has.">
     <span class="n">2</span>
-    <div class="dlg"><div class="bub q" lang="en">Has he got grey hair?</div><div class="bub a" lang="en">No, he hasn't.</div><button class="say" aria-label="Послухати" data-say="Has he got grey hair? No, he hasn't.">🔊</button></div>
+    <div class="dlg"><div class="bub ask" lang="en">Has he got brown hair?</div><div class="bub a" lang="en">Yes, he has.</div><button class="say" aria-label="Послухати" data-say="Has he got brown hair? Yes, he has.">🔊</button></div>
     <div class="choices"><button class="choice pick"><img src="../img/art/face-grandpa.jpg" alt=""></button><button class="choice pick" data-ok><img src="../img/art/face-boy-brown.jpg" alt=""></button></div>
     <div class="result"></div>
   </div>
   <div class="card q" data-answer="No, she hasn't.">
     <span class="n">3</span>
-    <div class="dlg"><div class="bub q" lang="en">Has she got short hair?</div><div class="bub a" lang="en">No, she hasn't.</div><button class="say" aria-label="Послухати" data-say="Has she got short hair? No, she hasn't.">🔊</button></div>
+    <div class="dlg"><div class="bub ask" lang="en">Has she got short hair?</div><div class="bub a" lang="en">No, she hasn't.</div><button class="say" aria-label="Послухати" data-say="Has she got short hair? No, she hasn't.">🔊</button></div>
     <div class="choices"><button class="choice pick"><img src="../img/art/face-girl-short-black.jpg" alt=""></button><button class="choice pick" data-ok><img src="../img/art/face-girl-long-black.jpg" alt=""></button></div>
     <div class="result"></div>
   </div>
   <div class="card q" data-answer="Yes, she has.">
     <span class="n">4</span>
-    <div class="dlg"><div class="bub q" lang="en">Has she got a big mouth?</div><div class="bub a" lang="en">Yes, she has.</div><button class="say" aria-label="Послухати" data-say="Has she got a big mouth? Yes, she has.">🔊</button></div>
+    <div class="dlg"><div class="bub ask" lang="en">Has she got a big mouth?</div><div class="bub a" lang="en">Yes, she has.</div><button class="say" aria-label="Послухати" data-say="Has she got a big mouth? Yes, she has.">🔊</button></div>
     <div class="choices"><button class="choice pick"><img src="../img/art/face-girl-short-black.jpg" alt=""></button><button class="choice pick" data-ok><img src="../img/art/big-mouth.jpg" alt=""></button></div>
     <div class="result"></div>
   </div>
@@ -151,7 +151,7 @@
 </div>
 
 <h2>Завдання 2. Так чи ні?</h2>
-<p>Подивись на тварину. Вибери відповідь.</p>
+<p>Питаємо не про одну тварину, а про всіх котів, усіх слонів… Тому відповідаємо <span lang="en">they</span> («вони»). Подивись на картинку й вибери відповідь.</p>
 <div class="grid quiz">
   <div class="card q sample">
     <span class="tag">Зразок</span>
@@ -203,39 +203,39 @@
 <div class="grid quiz">
   <div class="card q sample">
     <span class="tag">Зразок</span>
-    <div class="riddle"><div class="en" lang="en">It has got wings. It hasn't got four legs.</div><button class="say" disabled aria-label="Послухати">🔊</button></div>
-    <div class="choices"><button class="choice pick" disabled><img src="../img/art/cat.jpg" alt=""></button><button class="choice pick right" disabled><img src="../img/art/butterfly.jpg" alt=""></button><button class="choice pick" disabled><img src="../img/art/rabbit.jpg" alt=""></button></div>
-    <div class="result ok" lang="en">✅ Is it a butterfly? Yes, it is.</div>
+    <div class="riddle"><div class="en" lang="en">It has got a long trunk. It hasn't got wings.</div><button class="say" disabled aria-label="Послухати">🔊</button></div>
+    <div class="choices"><button class="choice pick" disabled><img src="../img/art/cat.jpg" alt=""></button><button class="choice pick right" disabled><img src="../img/art/elephant.jpg" alt=""></button><button class="choice pick" disabled><img src="../img/art/butterfly.jpg" alt=""></button></div>
+    <div class="result ok" lang="en">✅ It's an elephant.</div>
   </div>
-  <div class="card q" data-answer="Is it a cat? Yes, it is.">
+  <div class="card q" data-answer="It's a cat.">
     <span class="n">1</span>
     <div class="riddle"><div class="en" lang="en">It hasn't got wings. It has got hair.</div><button class="say" aria-label="Послухати" data-say="It hasn't got wings. It has got hair.">🔊</button></div>
     <div class="choices"><button class="choice pick" data-ok><img src="../img/art/cat.jpg" alt=""></button><button class="choice pick"><img src="../img/art/frog.jpg" alt=""></button><button class="choice pick"><img src="../img/art/duck.jpg" alt=""></button></div>
     <div class="result"></div>
   </div>
-  <div class="card q" data-answer="Is it a rabbit? Yes, it is.">
+  <div class="card q" data-answer="It's a rabbit.">
     <span class="n">2</span>
     <div class="riddle"><div class="en" lang="en">It has got long ears. It hasn't got a trunk.</div><button class="say" aria-label="Послухати" data-say="It has got long ears. It hasn't got a trunk.">🔊</button></div>
     <div class="choices"><button class="choice pick"><img src="../img/art/tiger.jpg" alt=""></button><button class="choice pick"><img src="../img/art/elephant.jpg" alt=""></button><button class="choice pick" data-ok><img src="../img/art/rabbit.jpg" alt=""></button></div>
     <div class="result"></div>
   </div>
-  <div class="card q" data-answer="Is it a tiger? Yes, it is.">
+  <div class="card q" data-answer="It's a tiger.">
     <span class="n">3</span>
     <div class="riddle"><div class="en" lang="en">It has got four legs. It hasn't got a trunk.</div><button class="say" aria-label="Послухати" data-say="It has got four legs. It hasn't got a trunk.">🔊</button></div>
     <div class="choices"><button class="choice pick"><img src="../img/art/elephant.jpg" alt=""></button><button class="choice pick" data-ok><img src="../img/art/tiger.jpg" alt=""></button><button class="choice pick"><img src="../img/art/duck.jpg" alt=""></button></div>
     <div class="result"></div>
   </div>
-  <div class="card q" data-answer="Is it a duck? Yes, it is.">
+  <div class="card q" data-answer="It's a duck.">
     <span class="n">4</span>
-    <div class="riddle"><div class="en" lang="en">It has got two legs. It has got wings.</div><button class="say" aria-label="Послухати" data-say="It has got two legs. It has got wings.">🔊</button></div>
-    <div class="choices"><button class="choice pick"><img src="../img/art/frog.jpg" alt=""></button><button class="choice pick" data-ok><img src="../img/art/duck.jpg" alt=""></button><button class="choice pick"><img src="../img/art/butterfly.jpg" alt=""></button></div>
+    <div class="riddle"><div class="en" lang="en">It has got wings. It hasn't got hair.</div><button class="say" aria-label="Послухати" data-say="It has got wings. It hasn't got hair.">🔊</button></div>
+    <div class="choices"><button class="choice pick"><img src="../img/art/frog.jpg" alt=""></button><button class="choice pick" data-ok><img src="../img/art/duck.jpg" alt=""></button><button class="choice pick"><img src="../img/art/cat.jpg" alt=""></button></div>
     <div class="result"></div>
   </div>
   <p class="score"></p>
 </div>
 
 <h2>Завдання 4. Long чи short?</h2>
-<p>Подивись на картинку. Довгий — <span lang="en">long</span>, короткий — <span lang="en">short</span>.</p>
+<p>Подивись на картинку і вибери слово, яке підходить. Довгий — <span lang="en">long</span>, короткий — <span lang="en">short</span>. Скорочення: <span lang="en">He's got = He has got, She's got = She has got</span>.</p>
 <div class="grid quiz">
   <div class="card q sample">
     <span class="tag">Зразок</span>
@@ -246,29 +246,29 @@
   </div>
   <div class="card q" data-answer="He's got short hair.">
     <span class="n">1</span>
-    <img class="big" src="../img/art/short-hair.jpg" alt="">
-    <div class="sent" lang="en">He's got <span class="gap">___</span> hair.</div>
+    <img class="big" src="../img/art/face-boy-black.jpg" alt="">
+    <div class="sent" lang="en">He's got <span class="gap">&nbsp;</span> hair.</div>
     <div class="choices"><button class="choice" lang="en">long</button><button class="choice" lang="en" data-ok>short</button></div>
     <div class="result"></div>
   </div>
   <div class="card q" data-answer="The elephant has got a long trunk.">
     <span class="n">2</span>
-    <img class="big" src="../img/art/trunk.jpg" alt="">
-    <div class="sent" lang="en">The elephant has got a <span class="gap">___</span> trunk.</div>
+    <img class="big" src="../img/art/elephant.jpg" alt="">
+    <div class="sent" lang="en">The elephant has got a <span class="gap">&nbsp;</span> trunk.</div>
     <div class="choices"><button class="choice" lang="en" data-ok>long</button><button class="choice" lang="en">short</button></div>
     <div class="result"></div>
   </div>
   <div class="card q" data-answer="The rabbit has got long ears.">
     <span class="n">3</span>
     <img class="big" src="../img/art/rabbit.jpg" alt="">
-    <div class="sent" lang="en">The rabbit has got <span class="gap">___</span> ears.</div>
+    <div class="sent" lang="en">The rabbit has got <span class="gap">&nbsp;</span> ears.</div>
     <div class="choices"><button class="choice" lang="en" data-ok>long</button><button class="choice" lang="en">short</button></div>
     <div class="result"></div>
   </div>
-  <div class="card q" data-answer="The yellow pencil is short.">
+  <div class="card q" data-answer="She's got short hair.">
     <span class="n">4</span>
-    <img class="big" src="../img/art/pencils-short.jpg" alt="">
-    <div class="sent" lang="en">The yellow pencil is <span class="gap">___</span>.</div>
+    <img class="big" src="../img/art/face-girl-short-black.jpg" alt="">
+    <div class="sent" lang="en">She's got <span class="gap">&nbsp;</span> hair.</div>
     <div class="choices"><button class="choice" lang="en">long</button><button class="choice" lang="en" data-ok>short</button></div>
     <div class="result"></div>
   </div>
@@ -276,7 +276,7 @@
 </div>
 
 <h2>Завдання 5. Про себе ✏️</h2>
-<p>Прочитай, як відповіла Оля. Перепиши питання в зошит і напиши свою відповідь: <span lang="en">Yes, I have.</span> або <span lang="en">No, I haven't.</span></p>
+<p>Прочитай, як відповіла дівчинка. Перепиши питання в зошит і напиши свою відповідь: <span lang="en">Yes, I have.</span> або <span lang="en">No, I haven't.</span></p>
 <div class="me">
   <div class="card sample">
     <span class="tag">Зразок</span>
@@ -301,5 +301,13 @@
 <footer>Для батьків: відповіді — 1: дівчинка з довгим волоссям · хлопчик з каштановим волоссям · дівчинка з довгим волоссям · дівчинка з великим ротом; 2: Yes · No · Yes · No · Yes; 3: cat · rabbit · tiger · duck; 4: short · long · long · short; 5: відповіді про себе в зошиті. Сторінку дитина може пройти сама, 15–20 хвилин. 🔊 — запис британської вимови, нові слова — диктор книжки.</footer>
 </main>
 <script src="../site.js?v=2"></script>
+<script>
+// Правильна відповідь заповнює пропуск у реченні картки.
+document.addEventListener('click', e => {
+  const c = e.target.closest('.choice[data-ok]'); if (!c) return;
+  const g = c.closest('.q') && c.closest('.q').querySelector('.gap');
+  if (g) { g.textContent = c.textContent; g.classList.add('filled'); }
+});
+</script>
 </body>
 </html>
