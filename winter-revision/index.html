@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Повторюємо на зимових канікулах · English with Oleksandr</title>
+<meta name="description" content="2 клас, зимові канікули: шість днів повторення першого семестру — it's a / an, am / is / are, питання, my / his / their, have got, слова семестру.">
+<link rel="stylesheet" href="../style.css?v=2">
+<style>
+/* Зимова тема. Світла: ранковий сніг. Темна: окрема «нічна» верстка. */
+:root{
+  --bg:#eaf4ff;--card:#fff;--ink:#23304a;--muted:#5b6b88;--line:#d3e2f4;--accent:#2f7de1;
+  --this:#e6f6ee;--this-ink:#1f7a3d;--that:#fff3e0;--that-ink:#a85400;--ok:#1f7a3d;--bad:#c0392b;
+  --snow:#8dbbef;
+}
+[data-day="1"],.d1{--dc:#2f7de1;--dbg:#e6f0fd}
+[data-day="2"],.d2{--dc:#1b9467;--dbg:#e3f6ed}
+[data-day="3"],.d3{--dc:#d03c75;--dbg:#fde8f0}
+[data-day="4"],.d4{--dc:#c47a00;--dbg:#fff2d6}
+[data-day="5"],.d5{--dc:#7a4fd6;--dbg:#efe8fc}
+[data-day="6"],.d6{--dc:#d9502a;--dbg:#fde8e1}
+body{background:linear-gradient(#d6e9ff,var(--bg) 520px) no-repeat,var(--bg)}
+a{color:var(--accent)}
+
+/* Шапка зі снігом */
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 160px;align-items:center;gap:12px;
+  min-height:200px;padding:18px 20px;border-radius:24px;background:linear-gradient(#c9e2ff,#f6fbff);border:2px solid #b9d6f6}
+.herotext{position:relative;z-index:1}
+.hero p.site{font-size:15px;color:var(--muted);margin:0 0 6px}
+.hero h1{margin:0 0 8px;font-size:32px;color:#1d4f9c}
+.hero .lead{margin:0;color:var(--muted)}
+.heroimg{position:relative;z-index:1;width:160px;height:160px;border-radius:18px;justify-self:end;background:#fffdf7 url(../img/art/winter-header.jpg) 24% 75%/150% auto no-repeat}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-30px;font-style:normal;color:#fff;text-shadow:0 0 4px var(--snow);opacity:.85;animation:fall linear infinite}
+.snow i::before{content:"❄"}
+.snow i:nth-child(1){left:4%;font-size:14px;animation-duration:7s;animation-delay:-1s}
+.snow i:nth-child(2){left:12%;font-size:20px;animation-duration:9s;animation-delay:-5s}
+.snow i:nth-child(3){left:21%;font-size:12px;animation-duration:6s;animation-delay:-3s}
+.snow i:nth-child(4){left:30%;font-size:18px;animation-duration:10s;animation-delay:-7s}
+.snow i:nth-child(5){left:38%;font-size:13px;animation-duration:8s;animation-delay:-2s}
+.snow i:nth-child(6){left:47%;font-size:22px;animation-duration:11s;animation-delay:-9s}
+.snow i:nth-child(7){left:55%;font-size:12px;animation-duration:7s;animation-delay:-4s}
+.snow i:nth-child(8){left:63%;font-size:17px;animation-duration:9s;animation-delay:-6s}
+.snow i:nth-child(9){left:71%;font-size:14px;animation-duration:6.5s;animation-delay:-2.5s}
+.snow i:nth-child(10){left:78%;font-size:20px;animation-duration:10s;animation-delay:-8s}
+.snow i:nth-child(11){left:85%;font-size:13px;animation-duration:8s;animation-delay:-1.5s}
+.snow i:nth-child(12){left:91%;font-size:18px;animation-duration:9.5s;animation-delay:-5.5s}
+.snow i:nth-child(13){left:96%;font-size:12px;animation-duration:7.5s;animation-delay:-3.5s}
+.snow i:nth-child(14){left:8%;font-size:16px;animation-duration:12s;animation-delay:-10s}
+@keyframes fall{from{transform:translateY(0) translateX(0)}50%{transform:translateY(130px) translateX(14px)}to{transform:translateY(270px) translateX(-6px)}}
+@media (prefers-reduced-motion: reduce){.snow{display:none}}
+
+/* Смужка прогресу: 6 сніжинок */
+.prog{display:flex;justify-content:space-between;gap:6px;max-width:440px;margin:18px auto 8px}
+.flake{display:flex;flex-direction:column;align-items:center;width:56px;text-decoration:none;color:var(--muted)}
+.flake .fl{font-size:44px;line-height:1;color:var(--line);-webkit-text-stroke:1.5px var(--muted);transition:color .4s}
+.flake b{font-size:15px;line-height:1.3}
+.flake.on .fl{color:var(--dc);-webkit-text-stroke:0;text-shadow:0 0 10px var(--dc)}
+.flake.on b{color:var(--dc)}
+
+.notebook{background:var(--that);border-color:var(--that-ink)}
+.notebook b{color:var(--that-ink)}
+
+/* День — велика картка свого кольору */
+.day{background:var(--dbg);border:3px solid var(--dc);border-radius:26px;padding:18px 14px 12px;margin:30px 0}
+.day .card{background:var(--card)}
+.dayhead{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.badge{position:relative;flex:none;width:62px;height:62px;border-radius:50%;background:var(--dc);color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.badge::before{content:"❄";position:absolute;font-size:66px;line-height:1;opacity:.3}
+.badge b{position:relative;font-size:28px}
+.dayh{margin:0;font-size:27px;color:var(--dc)}
+.sub{margin:0;color:var(--muted);font-size:16px}
+.day h2:not(.dayh){margin:22px 0 6px;font-size:20px}
+.day h3{margin:0 0 6px;font-size:19px}
+.dayDone{min-height:2em;margin:4px 0 8px;text-align:center;font-weight:700;font-size:21px;color:var(--dc)}
+.dayDone span{visibility:hidden}
+.day.finished .dayDone span{visibility:visible}
+.day.finished{box-shadow:0 0 0 4px var(--dbg),0 0 0 6px var(--dc)}
+
+.rulecard{display:flex;flex-direction:column;gap:8px}
+.rtext{margin:0;font-size:17px}
+.exline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.exline .en{font-size:20px;font-weight:600}
+.exline .ua{color:var(--muted);font-size:16px}
+.pics{display:flex;align-items:center;justify-content:center;gap:10px}
+.pics img,.walls img{max-width:none;flex:none}
+.rulecard .icon.art{height:80px}
+
+/* Завдання */
+.quiz{margin:12px 0}
+.quiz .q .pics{min-height:124px}
+.quiz .q .icon.art{height:112px}
+.quiz .q .icon.art.thing{height:80px}
+.quiz .q figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.quiz .q figcaption{font-size:20px;font-weight:700;color:var(--that-ink)}
+.quiz .q .ask{font-size:24px;line-height:1.3}
+.ask.word b{font-size:34px;margin-right:8px}
+.ask.word .say{vertical-align:middle}
+.gap{display:inline-block;min-width:2.3em;border-bottom:3px solid var(--accent);text-align:center;color:var(--accent);font-weight:700}
+.gap.filled,.sample .gap{color:var(--ok);border-bottom-color:var(--ok)}
+.quiz .choice{font-size:19px}
+.quiz .choice.pick img[src*="/art/"]{height:72px}
+.quiz .choices:has(.pick){flex-wrap:nowrap}
+.quiz .choice.pick{padding:4px 6px}
+.quiz .q .result{min-height:1.8em}
+.score{font-weight:600;min-height:1.8em;text-align:center}
+
+/* Письмо в зошит */
+.wr{background:var(--that);border:2px dashed var(--that-ink)}
+.wr h3{color:var(--that-ink)}
+.wr p{margin:6px 0}
+.wmodel{font-size:20px;font-weight:600}
+.wtag{font-size:14px;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:999px;padding:0 10px;line-height:1.6;margin-right:6px;white-space:nowrap}
+.final{background:var(--this);border:3px solid var(--this-ink);border-radius:26px;padding:18px}
+.final .dayh{color:var(--this-ink)}
+
+/* Будиночки */
+.houses{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin:12px auto;max-width:560px}
+.house{display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;color:var(--ink);cursor:pointer}
+.roof{display:block;width:100%;height:38px;background:#ff8787;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.houses .house:nth-child(2) .roof{background:#74c0fc}.houses .house:nth-child(3) .roof{background:#8ce99a}
+.houses .house:nth-child(4) .roof{background:#ffd43b}.houses .house:nth-child(5) .roof{background:#b197fc}.houses .house:nth-child(6) .roof{background:#ffa94d}
+.walls{width:calc(100% - 12px);background:var(--card);border:1px solid var(--line);border-top:0;display:flex;flex-direction:column;align-items:center;padding:6px 4px;gap:4px}
+.walls .icon.art{height:86px;border-radius:8px}
+.walls b{font-size:26px;line-height:1.1}
+.door{width:calc(100% - 12px);min-height:56px;border:2px dashed var(--muted);border-top:0;border-radius:0 0 12px 12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.house.full .door{border-style:solid;border-color:var(--ok);color:var(--ok);background:var(--this)}
+.house.wait .door{border-color:var(--accent);animation:breathe 1.4s ease-in-out infinite}
+.house.nope{animation:nope .45s}
+.house.over .door{border-color:var(--accent);background:var(--this)}
+.demo{display:flex;justify-content:center}
+.house.demo{width:140px;cursor:default}
+.house.demo .roof{background:#ffd43b}
+.tray{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:56px}
+.tile{min-height:52px;min-width:72px;padding:6px 14px;font-size:24px;font-weight:700;background:var(--card);color:var(--ink);
+  border:2px solid var(--line);border-radius:14px;box-shadow:0 4px 0 var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
+.tile.sel{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);box-shadow:0 7px 0 var(--accent)}
+.tile.moving{cursor:grabbing;z-index:10;box-shadow:0 12px 20px #0003;transition:none}
+.tile.gone{display:none}
+.status{min-height:1.6em;font-size:17px;text-align:center;margin:6px 0 0}
+.status.ok{color:var(--ok);font-weight:600}.status.bad{color:var(--bad)}
+@keyframes breathe{50%{transform:scale(1.04)}}
+@keyframes nope{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+
+.key{background:var(--this);border-color:var(--this-ink)}
+.key b{color:var(--this-ink)}
+.key ol{margin:6px 0 10px;padding-left:22px}
+.key li{margin:6px 0}
+.bad-good{white-space:nowrap}
+.bad-good s{color:var(--bad)}
+
+@media (max-width:560px){
+  .hero{grid-template-columns:1fr 104px;padding:14px;min-height:170px}
+  .heroimg{width:104px;height:104px}
+  .hero h1{font-size:25px}
+  .day{padding:14px 10px 10px;border-radius:22px}
+  .badge{width:54px;height:54px}.badge b{font-size:24px}.badge::before{font-size:58px}
+  .dayh{font-size:24px}
+  .quiz .q .icon.art{height:104px}
+  .quiz .q .icon.art.thing{height:68px}
+  .quiz .q .pics{min-height:112px}
+  .quiz .choice.pick img[src*="/art/"]{height:66px}
+  .quiz .q .ask{font-size:22px}
+  .ask.word b{font-size:30px}
+  .rulecard .icon.art{height:64px}
+  .walls .icon.art{height:62px}
+  .walls b{font-size:21px}
+  .roof{height:24px}
+  .walls{width:calc(100% - 6px);padding:4px 2px}
+  .door{width:calc(100% - 6px);min-height:44px;font-size:19px}
+  .houses{gap:10px 6px}
+  .tray{min-height:104px;align-content:flex-start}
+  .tile{min-width:58px;font-size:21px;min-height:46px;padding:4px 10px}
+  .flake{width:48px}.flake .fl{font-size:38px}
+  .exline .en{font-size:18px}
+}
+
+/* Ніч: окрема верстка — темно-синє небо, зорі, місячні картки днів */
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0a1330;--card:#15244a;--ink:#eef3ff;--muted:#a6b6da;--line:#2e4478;--accent:#8cc0ff;
+    --this:#16382f;--this-ink:#8fe0a8;--that:#3a3020;--that-ink:#ffc980;--ok:#8fe0a8;--bad:#ff9d8d;--snow:#bcd8ff}
+  [data-day="1"],.d1{--dc:#86bcff;--dbg:#10234a}
+  [data-day="2"],.d2{--dc:#6fe0b2;--dbg:#0f3030}
+  [data-day="3"],.d3{--dc:#ff93bd;--dbg:#32193a}
+  [data-day="4"],.d4{--dc:#ffc457;--dbg:#322815}
+  [data-day="5"],.d5{--dc:#b99dff;--dbg:#241c4d}
+  [data-day="6"],.d6{--dc:#ff9c7c;--dbg:#33201c}
+  body{background:
+    radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#cfe0ff,transparent),
+    radial-gradient(1.5px 1.5px at 150px 20px,#fff,transparent),radial-gradient(1px 1px at 60px 140px,#fff,transparent),
+    linear-gradient(#060d24,#0a1330 700px);
+    background-size:180px 180px,180px 180px,180px 180px,180px 180px,auto;background-color:#0a1330}
+  .hero{background:
+    radial-gradient(1.5px 1.5px at 30px 40px,#fff,transparent),radial-gradient(1px 1px at 120px 90px,#cfe0ff,transparent),
+    radial-gradient(2px 2px at 200px 30px,#fff,transparent),
+    linear-gradient(#0b1c46,#1d3d78);
+    background-size:240px 200px,240px 200px,240px 200px,auto;border-color:#35569a}
+  .hero h1{color:#e6f0ff}
+  .heroimg{box-shadow:0 0 0 4px #fffaf0;margin:4px}
+  .snow i{color:#e9f3ff;text-shadow:0 0 6px #8cc0ff;opacity:.35}
+  .snow{z-index:0}
+  .flake .fl{color:#1b2d5a;-webkit-text-stroke:1.5px #5873ad}
+  .day{border-color:var(--dc);box-shadow:inset 0 0 40px #0006}
+  .day.finished{box-shadow:inset 0 0 40px #0006,0 0 0 4px #0a1330,0 0 0 6px var(--dc)}
+  .badge{color:#0a1330}
+  .final{box-shadow:inset 0 0 40px #0006}
+  .pics .icon.art,.house .icon.art{margin:6px;box-shadow:0 0 0 4px #fffaf0;background:#fffaf0}
+  .walls .icon.art{margin:4px;box-shadow:0 0 0 3px #fffaf0}
+  .choice.pick{background:#fffaf0;border-width:3px}
+  .choice.pick img[src*="/art/"]{margin:0}
+  .roof{filter:brightness(.92)}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* Правка рецензента */
+.hero p.site{white-space:nowrap}
+.rmap{margin:2px 0;font-size:17px;font-weight:600;color:var(--dc);line-height:1.5}
+@media (max-width:560px){
+  .hero p.site{font-size:13px}
+  .rmap{font-size:15px}
+}
+
+</style>
+</head>
+<body data-quiet>
+<main>
+<header class="hero">
+  <div class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="herotext">
+    <p class="site"><b>English with Oleksandr</b> · 2 клас</p>
+    <h1>Повторюємо на зимових канікулах</h1>
+    <p class="lead">Шість днів, 5–10 хвилин на день: один день — одна частина. Увімкни звук 🔊.</p>
+  </div>
+  <div class="heroimg" role="img" aria-label="Сніговик і дівчинка в шапці"></div>
+</header>
+
+<nav class="prog" aria-label="Скільки днів пройдено">
+  <a class="flake" href="#day1" data-day="1"><span class="fl">❄</span><b>1</b></a>
+  <a class="flake" href="#day2" data-day="2"><span class="fl">❄</span><b>2</b></a>
+  <a class="flake" href="#day3" data-day="3"><span class="fl">❄</span><b>3</b></a>
+  <a class="flake" href="#day4" data-day="4"><span class="fl">❄</span><b>4</b></a>
+  <a class="flake" href="#day5" data-day="5"><span class="fl">❄</span><b>5</b></a>
+  <a class="flake" href="#day6" data-day="6"><span class="fl">❄</span><b>6</b></a>
+</nav>
+
+<div class="card notebook">
+  <p><b>Тобі знадобиться звичайний зошит у лінію і ручка</b> (не робочий зошит Fly High). Наприкінці кожного дня є картка «Напиши в зошит». Перша картка в кожному завданні — <b>зразок</b>: подивись, як треба.</p>
+</div>
+
+<section class="day d1" id="day1">
+<div class="dayhead"><span class="badge"><b>1</b></span><div><h2 class="dayh">День 1</h2><p class="sub" lang="en">It's a / an … · They're …</p></div></div>
+<div class="card rulecard"><p class="rtext">Одна річ — <b lang="en">It's a…</b>; перед голосним звуком — <b lang="en">It's an…</b>. Кілька речей — <b lang="en">They're…</b></p><div class="exline"><div><div class="en" lang="en">It's a pen.</div><div class="ua">Це ручка.</div></div><button class="say" aria-label="Послухати" data-say="It's a pen.">🔊</button></div><div class="exline"><div><div class="en" lang="en">It's an apple.</div><div class="ua">Це яблуко.</div></div><button class="say" aria-label="Послухати" data-say="It's an apple.">🔊</button></div><div class="exline"><div><div class="en" lang="en">They're pens.</div><div class="ua">Це ручки.</div></div><button class="say" aria-label="Послухати" data-say="They're pens.">🔊</button></div></div>
+<h2>Завдання 1. Що на картинці?</h2>
+<p>Подивись на картинку й вибери речення.</p>
+<div class="quiz">
+  <div class="card q sample"><span class="tag">Зразок</span><div class="ask" lang="uk">Що на картинці?</div><div class="pics"><img class="icon art" src="../img/art/elephant-c.jpg" alt=""></div><div class="choices"><button class="choice right" disabled lang="en">It's an elephant.</button><button class="choice" disabled lang="en">It's a pen.</button><button class="choice" disabled lang="en">They're elephants.</button></div><div class="result ok">✅ It's big.</div></div>
+  <div class="card q" data-answer="It's blue."><div class="ask" lang="uk">Що на картинці?</div><div class="pics"><img class="icon art" src="../img/art/pen-b-c.jpg" alt=""></div><div class="choices"><button class="choice" data-ok lang="en">It's a pen.</button><button class="choice" lang="en">It's an apple.</button><button class="choice" lang="en">They're pens.</button></div><div class="result"></div></div>
+  <div class="card q" data-answer="They're blue."><div class="ask" lang="uk">Що на картинці?</div><div class="pics"><img class="icon art" src="../img/art/pens-b-c.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">It's a pen.</button><button class="choice" data-ok lang="en">They're pens.</button><button class="choice" lang="en">It's a pencil.</button></div><div class="result"></div></div>
+  <div class="card q" data-answer="They're red."><div class="ask" lang="uk">Що на картинці?</div><div class="pics"><img class="icon art" src="../img/art/three-red-balls-c.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">It's a red ball.</button><button class="choice" lang="en">They're two red balls.</button><button class="choice" data-ok lang="en">They're three red balls.</button></div><div class="result"></div></div>
+  <div class="card q" data-answer="It's blue."><div class="ask" lang="uk">Що на картинці?</div><div class="pics"><img class="icon art" src="../img/art/insect-c.jpg" alt=""></div><div class="choices"><button class="choice" data-ok lang="en">It's an insect.</button><button class="choice" lang="en">It's a insect.</button><button class="choice" lang="en">They're insects.</button></div><div class="result"></div></div>
+  <div class="card q" data-answer="They're blue."><div class="ask" lang="uk">Що на картинці?</div><div class="pics"><img class="icon art" src="../img/art/blue-bikes-c.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">It's a blue bike.</button><button class="choice" data-ok lang="en">They're two blue bikes.</button><button class="choice" lang="en">They're three blue bikes.</button></div><div class="result"></div></div>
+  <div class="card q" data-answer="It's red."><div class="ask" lang="uk">Що на картинці?</div><div class="pics"><img class="icon art" src="../img/art/bike-c.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">They're red bikes.</button><button class="choice" lang="en">It's a blue bike.</button><button class="choice" data-ok lang="en">It's a red bike.</button></div><div class="result"></div></div>
+  <p class="score"></p>
+</div>
+<p class="dayDone" aria-live="polite"><span>❄️ День 1 — готово!</span></p>
+<div class="card wr"><h3>✏️ Напиши в зошит</h3><p>Напиши два речення про речі в твоїй кімнаті або про твої іграшки вдома. Про одну річ і про кілька.</p><p class="wmodel"><span class="wtag">Зразок</span> <span lang="en">It's a teddy. They're my cars.</span></p></div>
+</section>
+
+<section class="day d2" id="day2">
+<div class="dayhead"><span class="badge"><b>2</b></span><div><h2 class="dayh">День 2</h2><p class="sub" lang="en">am · is · are</p></div></div>
+<div class="card rulecard"><p class="rtext">Слово «є» змінюється: <b lang="en">I am</b> · <b lang="en">he / she / it is</b> · <b lang="en">we / you / they are</b>.</p><div class="exline"><div><div class="en" lang="en">I am happy.</div><div class="ua">Я щасливий.</div></div><button class="say" aria-label="Послухати" data-say="I am happy.">🔊</button></div><div class="exline"><div><div class="en" lang="en">He is a king.</div><div class="ua">Він король.</div></div><button class="say" aria-label="Послухати" data-say="He is a king.">🔊</button></div><div class="exline"><div><div class="en" lang="en">They are clowns.</div><div class="ua">Вони клоуни.</div></div><button class="say" aria-label="Послухати" data-say="They are clowns.">🔊</button></div></div>
+<h2>Завдання 2. am, is чи are?</h2>
+<p>Подивись на картинку й вибери слово в пропуск.</p>
+<div class="quiz">
+  <div class="card q sample gapq"><span class="tag">Зразок</span><div class="ask" lang="en">He <span class="gap">is</span> my dad.</div><div class="pics"><img class="icon art" src="../img/art/dad.jpg" alt=""></div><div class="choices"><button class="choice" disabled lang="en">am</button><button class="choice right" disabled lang="en">is</button><button class="choice" disabled lang="en">are</button></div><div class="result ok">✅ Так!</div></div>
+  <div class="card q gapq" data-answer="Так!"><div class="ask" lang="en">She <span class="gap">___</span> my mum.</div><div class="pics"><img class="icon art" src="../img/art/mum.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">am</button><button class="choice" data-ok lang="en">is</button><button class="choice" lang="en">are</button></div><div class="result"></div></div>
+  <div class="card q gapq" data-answer="Так!"><div class="ask" lang="en">They <span class="gap">___</span> pirates.</div><div class="pics"><img class="icon art" src="../img/art/pirates.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">am</button><button class="choice" lang="en">is</button><button class="choice" data-ok lang="en">are</button></div><div class="result"></div></div>
+  <div class="card q gapq" data-answer="Так!"><div class="ask" lang="en">I <span class="gap">___</span> a boy.</div><div class="pics"><img class="icon art" src="../img/art/me.jpg" alt=""></div><div class="choices"><button class="choice" data-ok lang="en">am</button><button class="choice" lang="en">is</button><button class="choice" lang="en">are</button></div><div class="result"></div></div>
+  <div class="card q gapq" data-answer="Так!"><div class="ask" lang="en">He <span class="gap">___</span> a cowboy.</div><div class="pics"><img class="icon art" src="../img/art/cowboy.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">am</button><button class="choice" data-ok lang="en">is</button><button class="choice" lang="en">are</button></div><div class="result"></div></div>
+  <div class="card q gapq" data-answer="Так!"><div class="ask" lang="en">We <span class="gap">___</span> friends.</div><div class="pics"><img class="icon art" src="../img/art/we.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">am</button><button class="choice" lang="en">is</button><button class="choice" data-ok lang="en">are</button></div><div class="result"></div></div>
+  <div class="card q gapq" data-answer="Так!"><div class="ask" lang="en">You <span class="gap">___</span> my friend.</div><div class="pics"><img class="icon art" src="../img/art/you.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">am</button><button class="choice" lang="en">is</button><button class="choice" data-ok lang="en">are</button></div><div class="result"></div></div>
+  <p class="score"></p>
+</div>
+<p class="dayDone" aria-live="polite"><span>❄️ День 2 — готово!</span></p>
+<div class="card wr"><h3>✏️ Напиши в зошит</h3><p>Напиши два речення: про себе та про свою маму.</p><p class="wmodel"><span class="wtag">Зразок</span> <span lang="en">I am happy. My mum is nice.</span></p></div>
+</section>
+
+<section class="day d3" id="day3">
+<div class="dayhead"><span class="badge"><b>3</b></span><div><h2 class="dayh">День 3</h2><p class="sub" lang="en">Is he …? · Are they …?</p></div></div>
+<div class="card rulecard"><p class="rtext">Щоб спитати, став <b lang="en">is</b> чи <b lang="en">are</b> на перше місце. Відповідь: <b lang="en">Yes, he is.</b> або <b lang="en">No, he isn't.</b></p><div class="exline"><div><div class="en" lang="en">Is he a boy? Yes, he is.</div><div class="ua">Він хлопчик? Так.</div></div><button class="say" aria-label="Послухати" data-say="Is he a boy? Yes, he is.">🔊</button></div><div class="exline"><div><div class="en" lang="en">Are they friends? No, they aren't.</div><div class="ua">Вони друзі? Ні.</div></div><button class="say" aria-label="Послухати" data-say="Are they friends? No, they aren't.">🔊</button></div></div>
+<h2>Завдання 3. Так чи ні?</h2>
+<p>Прочитай питання, подивись на картинку й вибери відповідь.</p>
+<div class="quiz">
+  <div class="card q sample"><span class="tag">Зразок</span><div class="ask" lang="en">Is she a dancer?</div><div class="pics"><img class="icon art" src="../img/art/dancer-c.jpg" alt=""></div><div class="choices"><button class="choice right" disabled lang="en">Yes, she is.</button><button class="choice" disabled lang="en">No, she isn't.</button><button class="choice" disabled lang="en">Yes, he is.</button></div><div class="result ok">✅ She's a dancer.</div></div>
+  <div class="card q" data-answer="He's a king."><div class="ask" lang="en">Is he a king?</div><div class="pics"><img class="icon art" src="../img/art/king.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">No, he isn't.</button><button class="choice" data-ok lang="en">Yes, he is.</button><button class="choice" lang="en">Yes, she is.</button></div><div class="result"></div></div>
+  <div class="card q" data-answer="He's sad."><div class="ask" lang="en">Is he happy?</div><div class="pics"><img class="icon art" src="../img/art/sad-c.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">Yes, he is.</button><button class="choice" lang="en">Yes, she is.</button><button class="choice" data-ok lang="en">No, he isn't.</button></div><div class="result"></div></div>
+  <div class="card q" data-answer="They're pirates."><div class="ask" lang="en">Are they clowns?</div><div class="pics"><img class="icon art" src="../img/art/pirates.jpg" alt=""></div><div class="choices"><button class="choice" data-ok lang="en">No, they aren't.</button><button class="choice" lang="en">Yes, they are.</button><button class="choice" lang="en">Yes, he is.</button></div><div class="result"></div></div>
+  <div class="card q" data-answer="They're queens."><div class="ask" lang="en">Are they queens?</div><div class="pics"><img class="icon art" src="../img/art/queens-c.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">No, they aren't.</button><button class="choice" data-ok lang="en">Yes, they are.</button><button class="choice" lang="en">Yes, he is.</button></div><div class="result"></div></div>
+  <div class="card q" data-answer="He's a grandpa."><div class="ask" lang="en">Is he a grandpa?</div><div class="pics"><img class="icon art" src="../img/art/grandpa.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">No, he isn't.</button><button class="choice" lang="en">Yes, she is.</button><button class="choice" data-ok lang="en">Yes, he is.</button></div><div class="result"></div></div>
+  <div class="card q" data-answer="It's big."><div class="ask" lang="en">Is it small?</div><div class="pics"><img class="icon art" src="../img/art/elephant-c.jpg" alt=""></div><div class="choices"><button class="choice" data-ok lang="en">No, it isn't.</button><button class="choice" lang="en">Yes, it is.</button><button class="choice" lang="en">Yes, he is.</button></div><div class="result"></div></div>
+  <p class="score"></p>
+</div>
+<p class="dayDone" aria-live="polite"><span>❄️ День 3 — готово!</span></p>
+<div class="card wr"><h3>✏️ Напиши в зошит</h3><p>Напиши питання про когось із твоєї родини і відповідь на нього.</p><p class="wmodel"><span class="wtag">Зразок</span> <span lang="en">Is your mum happy? Yes, she is.</span></p></div>
+</section>
+
+<section class="day d4" id="day4">
+<div class="dayhead"><span class="badge"><b>4</b></span><div><h2 class="dayh">День 4</h2><p class="sub" lang="en">my · your · his · her · its · our · their</p></div></div>
+<div class="card rulecard"><p class="rtext"><b lang="en">my</b> мій · <b lang="en">your</b> твій, ваш · <b lang="en">his</b> його · <b lang="en">her</b> її · <b lang="en">its</b> його, її (про тварин і речі) · <b lang="en">our</b> наш · <b lang="en">their</b> їхній.</p><p class="rmap" lang="en">I → my · you → your · he → his · she → her · it → its · we → our · they → their</p><div class="exline"><div><div class="en" lang="en">This is my book.</div><div class="ua">Це моя книжка.</div></div><button class="say" aria-label="Послухати" data-say="This is my book.">🔊</button></div><div class="exline"><div><div class="en" lang="en">It's his bike.</div><div class="ua">Це його велосипед.</div></div><button class="say" aria-label="Послухати" data-say="It's his bike.">🔊</button></div><div class="exline"><div><div class="en" lang="en">It's their toy.</div><div class="ua">Це їхня іграшка.</div></div><button class="say" aria-label="Послухати" data-say="It's their toy.">🔊</button></div></div>
+<h2>Завдання 4а. Чий будиночок?</h2>
+<p>Перетягни слово до будиночка, до якого воно пасує. Можна й так: натисни слово, а потім будиночок.</p>
+<div class="card q sample"><span class="tag">Зразок</span><div class="demo"><div class="house full demo"><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/you.jpg" alt=""><b lang="en">you</b></span><span class="door" lang="en">your</span></div></div><div class="result ok">✅ you → your</div></div>
+<div class="card hbox" id="houses"><div class="houses"><button class="house" data-pos="my" data-answer="I, my."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/me.jpg" alt=""><b lang="en">I</b></span><span class="door" lang="en"></span></button><button class="house" data-pos="his" data-answer="he, his."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/boy.jpg" alt=""><b lang="en">he</b></span><span class="door" lang="en"></span></button><button class="house" data-pos="her" data-answer="she, her."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/girl-c.jpg" alt=""><b lang="en">she</b></span><span class="door" lang="en"></span></button><button class="house" data-pos="its" data-answer="it, its."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/cat-c.jpg" alt=""><b lang="en">it</b></span><span class="door" lang="en"></span></button><button class="house" data-pos="our" data-answer="we, our."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/we.jpg" alt=""><b lang="en">we</b></span><span class="door" lang="en"></span></button><button class="house" data-pos="their" data-answer="they, their."><span class="roof"></span><span class="walls"><img class="icon art" src="../img/art/children.jpg" alt=""><b lang="en">they</b></span><span class="door" lang="en"></span></button></div><div class="tray" lang="en"><button class="tile">their</button><button class="tile">my</button><button class="tile">our</button><button class="tile">her</button><button class="tile">its</button><button class="tile">his</button></div><p class="status"></p></div>
+<h2>Завдання 4б. Чия це річ?</h2>
+<p>Під картинкою написано, хто це: he, she, it, I, we чи they. Вибери слово в пропуск.</p>
+<div class="quiz">
+  <div class="card q sample gapq"><span class="tag">Зразок</span><div class="ask" lang="en">It's <span class="gap">his</span> radio.</div><div class="pics"><figure><img class="icon art" src="../img/art/boy.jpg" alt=""><figcaption lang="en">he</figcaption></figure><img class="icon art thing" src="../img/art/radio-c.jpg" alt=""></div><div class="choices"><button class="choice right" disabled lang="en">his</button><button class="choice" disabled lang="en">her</button><button class="choice" disabled lang="en">its</button></div><div class="result ok">✅ Так!</div></div>
+  <div class="card q gapq" data-answer="Так!"><div class="ask" lang="en">It's <span class="gap">___</span> ball.</div><div class="pics"><figure><img class="icon art" src="../img/art/dog-ball-c2.jpg" alt=""><figcaption lang="en">it</figcaption></figure></div><div class="choices"><button class="choice" lang="en">his</button><button class="choice" data-ok lang="en">its</button><button class="choice" lang="en">my</button></div><div class="result"></div></div>
+  <div class="card q gapq" data-answer="Так!"><div class="ask" lang="en">It's <span class="gap">___</span> doll.</div><div class="pics"><figure><img class="icon art" src="../img/art/girl-doll.jpg" alt=""><figcaption lang="en">she</figcaption></figure></div><div class="choices"><button class="choice" lang="en">his</button><button class="choice" lang="en">its</button><button class="choice" data-ok lang="en">her</button></div><div class="result"></div></div>
+  <div class="card q gapq" data-answer="Так!"><div class="ask" lang="en">It's <span class="gap">___</span> kite.</div><div class="pics"><figure><img class="icon art" src="../img/art/children.jpg" alt=""><figcaption lang="en">they</figcaption></figure><img class="icon art thing" src="../img/art/kite-c.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">our</button><button class="choice" data-ok lang="en">their</button><button class="choice" lang="en">his</button></div><div class="result"></div></div>
+  <p class="score"></p>
+</div>
+<p class="dayDone" aria-live="polite"><span>❄️ День 4 — готово!</span></p>
+<div class="card wr"><h3>✏️ Напиши в зошит</h3><p>Напиши два речення про речі: одну твою і одну чиюсь іще.</p><p class="wmodel"><span class="wtag">Зразок</span> <span lang="en">It's my kite. It's her doll.</span></p></div>
+</section>
+
+<section class="day d5" id="day5">
+<div class="dayhead"><span class="badge"><b>5</b></span><div><h2 class="dayh">День 5</h2><p class="sub" lang="en">have got · has got</p></div></div>
+<div class="card rulecard"><p class="rtext"><b lang="en">I · you · we · they</b> — <b lang="en">have got</b> (<b lang="en">'ve got</b>). <b lang="en">He · she · it</b> — <b lang="en">has got</b> (<b lang="en">'s got</b>).</p><div class="exline"><div><div class="en" lang="en">I've got a bag.</div><div class="ua">У мене є сумка.</div></div><button class="say" aria-label="Послухати" data-say="I've got a bag.">🔊</button></div><div class="exline"><div><div class="en" lang="en">She's got a cat.</div><div class="ua">У неї є кіт.</div></div><button class="say" aria-label="Послухати" data-say="She's got a cat.">🔊</button></div><p class="rtext">Питання: <b lang="en">Has it got…?</b> — <b lang="en">Yes, it has.</b> / <b lang="en">No, it hasn't.</b></p><div class="exline"><div><div class="en" lang="en">Has he got a bike? — Yes, he has.</div><div class="ua">У нього є велосипед? — Так.</div></div><button class="say" aria-label="Послухати" data-say="Has he got a bike? Yes, he has.">🔊</button></div></div>
+<h2>Завдання 5а. has чи have?</h2>
+<p>Подивись на картинку й вибери слово в пропуск.</p>
+<div class="quiz">
+  <div class="card q sample gapq"><span class="tag">Зразок</span><div class="ask" lang="en">She <span class="gap">has</span> got a doll.</div><div class="pics"><img class="icon art" src="../img/art/girl-doll.jpg" alt=""></div><div class="choices"><button class="choice right" disabled lang="en">has</button><button class="choice" disabled lang="en">have</button></div><div class="result ok">✅ Так!</div></div>
+  <div class="card q gapq" data-answer="Так!"><div class="ask" lang="en">It <span class="gap">___</span> got big wings.</div><div class="pics"><img class="icon art" src="../img/art/butterfly-c.jpg" alt=""></div><div class="choices"><button class="choice" data-ok lang="en">has</button><button class="choice" lang="en">have</button></div><div class="result"></div></div>
+  <div class="card q gapq" data-answer="Так!"><div class="ask" lang="en">I <span class="gap">___</span> got two hands.</div><div class="pics"><img class="icon art" src="../img/art/hands.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">has</button><button class="choice" data-ok lang="en">have</button></div><div class="result"></div></div>
+  <div class="card q gapq" data-answer="Так!"><div class="ask" lang="en">They <span class="gap">___</span> got crowns.</div><div class="pics"><img class="icon art" src="../img/art/kings-c.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">has</button><button class="choice" data-ok lang="en">have</button></div><div class="result"></div></div>
+  <p class="score"></p>
+</div>
+<h2>Завдання 5б. Так чи ні?</h2>
+<p>Прочитай питання, подивись на картинку й вибери відповідь.</p>
+<div class="quiz">
+  <div class="card q sample"><span class="tag">Зразок</span><div class="ask" lang="en">Has it got a trunk?</div><div class="pics"><img class="icon art" src="../img/art/elephant-c.jpg" alt=""></div><div class="choices"><button class="choice right" disabled lang="en">Yes, it has.</button><button class="choice" disabled lang="en">No, it hasn't.</button><button class="choice" disabled lang="en">Yes, it is.</button></div><div class="result ok">✅ It's got a trunk.</div></div>
+  <div class="card q" data-answer="It's a butterfly."><div class="ask" lang="en">Has it got wings?</div><div class="pics"><img class="icon art" src="../img/art/butterfly-c.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">No, it hasn't.</button><button class="choice" lang="en">Yes, it is.</button><button class="choice" data-ok lang="en">Yes, it has.</button></div><div class="result"></div></div>
+  <div class="card q" data-answer="He's got black hair."><div class="ask" lang="en">Has he got black hair?</div><div class="pics"><img class="icon art" src="../img/art/face-boy-black.jpg" alt=""></div><div class="choices"><button class="choice" data-ok lang="en">Yes, he has.</button><button class="choice" lang="en">No, he hasn't.</button><button class="choice" lang="en">Yes, he is.</button></div><div class="result"></div></div>
+  <div class="card q" data-answer="She's got short hair."><div class="ask" lang="en">Has she got long hair?</div><div class="pics"><img class="icon art" src="../img/art/face-girl-short-black.jpg" alt=""></div><div class="choices"><button class="choice" lang="en">Yes, she has.</button><button class="choice" data-ok lang="en">No, she hasn't.</button><button class="choice" lang="en">Yes, she is.</button></div><div class="result"></div></div>
+  <p class="score"></p>
+</div>
+<p class="dayDone" aria-live="polite"><span>❄️ День 5 — готово!</span></p>
+<div class="card wr"><h3>✏️ Напиши в зошит</h3><p>Напиши два речення: що є в тебе і що є в когось із твоєї родини чи друзів.</p><p class="wmodel"><span class="wtag">Зразок</span> <span lang="en">I've got brown eyes. My mum has got long hair.</span></p></div>
+</section>
+
+<section class="day d6" id="day6">
+<div class="dayhead"><span class="badge"><b>6</b></span><div><h2 class="dayh">День 6</h2><p class="sub" lang="uk">слова семестру</p></div></div>
+<div class="card rulecard"><p class="rtext">Тут слова всього семестру: родина, іграшки, тіло, а ще пари навпаки: <b lang="en">big — small</b>, <b lang="en">old — new</b>, <b lang="en">slow — fast</b>.</p><div class="exline"><div><div class="en" lang="en">The elephant is big.</div><div class="ua">Слон великий.</div></div><button class="say" aria-label="Послухати" data-say="The elephant is big.">🔊</button></div><div class="exline"><div><div class="en" lang="en">The duck is small.</div><div class="ua">Качка маленька.</div></div><button class="say" aria-label="Послухати" data-say="The duck is small.">🔊</button></div></div>
+<h2>Завдання 6. Слово й картинка</h2>
+<p>Прочитай слово й натисни на потрібну картинку.</p>
+<div class="quiz">
+  <div class="card q sample"><span class="tag">Зразок</span><div class="ask word" lang="en"><b>baby</b></div><div class="choices"><button class="choice pick right" disabled aria-label="малюк"><img src="../img/art/baby-c.jpg" alt=""></button><button class="choice pick" disabled aria-label="кіт"><img src="../img/art/cat-c.jpg" alt=""></button><button class="choice pick" disabled aria-label="м’яч"><img src="../img/art/ball-c.jpg" alt=""></button></div><div class="result ok">✅ It's a baby.</div></div>
+  <div class="card q" data-answer="She's old."><div class="ask word" lang="en"><b>grandma</b><button class="say" aria-label="Послухати" data-say="grandma">🔊</button></div><div class="choices"><button class="choice pick" aria-label="тато"><img src="../img/art/dad.jpg" alt=""></button><button class="choice pick" data-ok aria-label="бабуся"><img src="../img/art/grandma.jpg" alt=""></button><button class="choice pick" aria-label="малюк"><img src="../img/art/baby-c.jpg" alt=""></button></div><div class="result"></div></div>
+  <div class="card q" data-answer="It's a nose."><div class="ask word" lang="en"><b>nose</b><button class="say" aria-label="Послухати" data-say="nose">🔊</button></div><div class="choices"><button class="choice pick" aria-label="вухо"><img src="../img/art/ear-c.jpg" alt=""></button><button class="choice pick" aria-label="рот"><img src="../img/art/mouth-c.jpg" alt=""></button><button class="choice pick" data-ok aria-label="ніс"><img src="../img/art/nose-c.jpg" alt=""></button></div><div class="result"></div></div>
+  <div class="card q" data-answer="It's an old car."><div class="ask word" lang="en"><b>old</b><button class="say" aria-label="Послухати" data-say="old">🔊</button></div><div class="choices"><button class="choice pick" data-ok aria-label="старий автомобіль"><img src="../img/art/old-car.jpg" alt=""></button><button class="choice pick" aria-label="новий м’яч"><img src="../img/art/new-ball.jpg" alt=""></button><button class="choice pick" aria-label="кіт"><img src="../img/art/cat-c.jpg" alt=""></button></div><div class="result"></div></div>
+  <div class="card q" data-answer="He's fast."><div class="ask word" lang="en"><b>fast</b><button class="say" aria-label="Послухати" data-say="fast">🔊</button></div><div class="choices"><button class="choice pick" aria-label="равлик"><img src="../img/art/slow-c.jpg" alt=""></button><button class="choice pick" aria-label="повітряний змій"><img src="../img/art/kite-c.jpg" alt=""></button><button class="choice pick" data-ok aria-label="хлопчик біжить"><img src="../img/art/fast-c.jpg" alt=""></button></div><div class="result"></div></div>
+  <div class="card q" data-answer="She's got long hair."><div class="ask word" lang="en"><b>long hair</b><button class="say" aria-label="Послухати" data-say="long hair">🔊</button></div><div class="choices"><button class="choice pick" data-ok aria-label="довге волосся"><img src="../img/art/long-hair-c.jpg" alt=""></button><button class="choice pick" aria-label="коротке волосся"><img src="../img/art/face-girl-short-black.jpg" alt=""></button><button class="choice pick" aria-label="кіт"><img src="../img/art/cat-c.jpg" alt=""></button></div><div class="result"></div></div>
+  <div class="card q" data-answer="It's a butterfly wing."><div class="ask word" lang="en"><b>wing</b><button class="say" aria-label="Послухати" data-say="wing">🔊</button></div><div class="choices"><button class="choice pick" aria-label="нога"><img src="../img/art/leg-c.jpg" alt=""></button><button class="choice pick" data-ok aria-label="крило"><img src="../img/art/wing-b-c.jpg" alt=""></button><button class="choice pick" aria-label="рука"><img src="../img/art/arm.jpg" alt=""></button></div><div class="result"></div></div>
+  <p class="score"></p>
+</div>
+<p class="dayDone" aria-live="polite"><span>❄️ День 6 — готово!</span></p>
+<div class="card wr"><h3>✏️ Напиши в зошит</h3><p>Напиши два речення про свою родину.</p><p class="wmodel"><span class="wtag">Зразок</span> <span lang="en">This is my mum. This is my dad.</span></p></div>
+</section>
+
+<section class="card final" id="final"><h2 class="dayh">🎁 Остання картка</h2><p>Напиши в зошит <b>три речення про себе</b>: хто ти, що в тебе є і що твоє. Зошит — <b>звичайний у лінію</b>, не робочий зошит Fly High.</p><p class="wmodel"><span class="wtag">Зразок</span> <span lang="en">I'm happy. I've got a bike. My bike is red.</span></p></section>
+
+<div class="card key parents">
+  <b>Для батьків — що повторюємо:</b>
+  <ol>
+    <li><b>День 1.</b> <i lang="en">It's a… / an… / They're…</i> — що це; <i lang="en">an</i> перед голосним звуком; множина.</li>
+    <li><b>День 2.</b> <i lang="en">am / is / are</i> — англійське «є» змінюється за особою.</li>
+    <li><b>День 3.</b> Питання <i lang="en">Is he…? Are they…?</i> і короткі відповіді <i lang="en">Yes, he is. / No, he isn't.</i></li>
+    <li><b>День 4.</b> <i lang="en">my, your, his, her, its, our, their</i> — чий? Одна форма на всі роди й числа.</li>
+    <li><b>День 5.</b> <i lang="en">have got / has got</i>, питання <i lang="en">Has it got…?</i> і відповідь <i lang="en">Yes, it has. / No, it hasn't.</i></li>
+    <li><b>День 6.</b> Слова семестру: родина, іграшки, тіло, пари навпаки.</li>
+  </ol>
+  <b>Типові помилки:</b>
+  <ol>
+    <li><span class="bad-good" lang="en"><s>It's a apple</s> → It's an apple</span>, <span class="bad-good" lang="en"><s>They're a pen</s> → They're pens</span></li>
+    <li><span class="bad-good" lang="en"><s>He are a king</s> → He is a king</span>, <span class="bad-good" lang="en"><s>I are happy</s> → I am happy</span></li>
+    <li><span class="bad-good" lang="en"><s>Yes, he does</s> → Yes, he is</span></li>
+    <li><span class="bad-good" lang="en"><s>It's he kite</s> → It's his kite</span>, <span class="bad-good" lang="en"><s>They toys</s> → Their toys</span></li>
+    <li><span class="bad-good" lang="en"><s>He have got</s> → He has got</span>, <span class="bad-good" lang="en"><s>She've got</s> → She's got</span></li>
+  </ol>
+  <p>Час: 5–10 хвилин на день. Письмо в зошиті: два речення після кожного дня і три речення наприкінці. Помилку в зошиті не закреслюйте жирно — виправте поруч і запишіть речення ще раз.</p>
+</div>
+
+<footer>Для батьків: сторінку дитина може пройти сама, один день — 5–10 хвилин (кілька завдань і письмо в зошиті). Неправильна відповідь не штрафується — підказка «Спробуй ще раз». Без звуку відповіді не озвучуються; 🔊 — запис британської вимови.</footer>
+
+</main>
+<script src="../site.js?v=2"></script>
+<script>
+function shake(el){
+  el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope');
+  el.addEventListener('animationend', () => el.classList.remove('nope'), { once: true });
+}
+
+// Прогрес: сніжинка дня заливається, коли розв'язано всі його завдання; про це пише «День N — готово!».
+const days = [...document.querySelectorAll('.day')];
+function refreshDay(day){
+  if(day.classList.contains('finished')) return;
+  const qs = [...day.querySelectorAll('.q:not(.sample)')];
+  const hb = day.querySelector('.hbox');
+  if(!qs.every(q => q.dataset.done) || (hb && !hb.dataset.done)) return;
+  day.classList.add('finished');
+  document.querySelector('.flake[data-day="' + day.id.slice(3) + '"]').classList.add('on');
+}
+days.forEach(day => day.addEventListener('click', () => refreshDay(day)));
+
+// Пропуск у реченні заповнюється, коли відповідь правильна (site.js уже позначив done).
+document.querySelectorAll('.gapq:not(.sample)').forEach(q => {
+  q.querySelectorAll('.choice').forEach(c => c.addEventListener('click', () => {
+    if(c.dataset.ok === undefined) return;
+    const g = q.querySelector('.gap');
+    g.textContent = c.textContent; g.classList.add('filled');
+  }));
+});
+
+// Будиночки: слово — до будиночка (перетягнути або натиснути слово, потім будиночок).
+(() => {
+  const box = document.getElementById('houses');
+  const tiles = [...box.querySelectorAll('.tile')], houses = [...box.querySelectorAll('.house')];
+  const status = (t, kind) => { const s = box.querySelector('.status'); s.textContent = t; s.className = 'status ' + (kind || ''); };
+  let sel = null, done = 0, first = 0;
+  const missed = new Set();
+  tiles.forEach(t => t.addEventListener('click', () => {
+    if(t.dataset.dragged){ delete t.dataset.dragged; return; }
+    tiles.forEach(x => x.classList.remove('sel'));
+    sel = sel === t ? null : t;
+    if(sel) sel.classList.add('sel');
+    houses.forEach(h => h.classList.toggle('wait', !!sel && !h.classList.contains('full')));
+    status(sel ? 'Тепер натисни будиночок 🏠' : '');
+  }));
+  houses.forEach(h => h.addEventListener('click', () => place(h)));
+  function place(h){
+    if(h.classList.contains('full')) return;
+    if(!sel){ status('Спершу натисни слово внизу 👇'); return; }
+    if(sel.textContent !== h.dataset.pos){
+      missed.add(sel.textContent); shake(h);
+      status('Спробуй ще раз 🙂', 'bad');
+      return;
+    }
+    h.classList.add('full'); h.querySelector('.door').textContent = h.dataset.pos;
+    sel.classList.remove('sel'); sel.classList.add('gone'); sel.disabled = true;
+    if(!missed.has(sel.textContent)) first++;
+    sel = null; done++;
+    houses.forEach(x => x.classList.remove('wait'));
+    if(done === houses.length){
+      box.dataset.done = '1';
+      status('🎉 Готово! З першої спроби: ' + first + ' з ' + houses.length, 'ok');
+      refreshDay(box.closest('.day'));
+    } else {
+      status('✅ ' + h.dataset.answer.replace(', ', ' → ').replace('.', '') + ' · Зроблено: ' + done + ' з ' + houses.length, 'ok');
+    }
+  }
+  const houseAt = (x, y) => document.elementsFromPoint(x, y).map(e => e.closest('.house')).find(h => h && !h.classList.contains('full') && !h.classList.contains('demo'));
+  tiles.forEach(t => t.addEventListener('pointerdown', e => {
+    if(t.disabled) return;
+    const sx = e.clientX, sy = e.clientY;
+    let moved = false, over = null;
+    t.setPointerCapture(e.pointerId);
+    const move = ev => {
+      const dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if(!moved && Math.hypot(dx, dy) < 10) return;
+      moved = true; t.classList.add('moving'); t.style.transform = `translate(${dx}px,${dy}px)`;
+      const h = houseAt(ev.clientX, ev.clientY);
+      if(h !== over){ over?.classList.remove('over'); over = h; over?.classList.add('over'); }
+    };
+    const up = ev => {
+      t.removeEventListener('pointermove', move); t.removeEventListener('pointerup', up); t.removeEventListener('pointercancel', up);
+      over?.classList.remove('over');
+      t.classList.remove('moving'); t.style.transform = '';
+      if(!moved) return;
+      t.dataset.dragged = '1';
+      setTimeout(() => delete t.dataset.dragged, 400);
+      const h = ev.type === 'pointerup' && houseAt(ev.clientX, ev.clientY);
+      if(!h) return;
+      tiles.forEach(x => x.classList.remove('sel'));
+      sel = t;
+      place(h);
+      if(sel){ sel.classList.remove('sel'); sel = null; houses.forEach(x => x.classList.remove('wait')); }
+    };
+    t.addEventListener('pointermove', move); t.addEventListener('pointerup', up); t.addEventListener('pointercancel', up);
+  }));
+})();
+
+</script>
+</body>
+</html>
