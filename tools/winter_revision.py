@@ -12,6 +12,7 @@
 Звук фраз: python3 blog/tools/voice.py (Libby, edge-tts).
 """
 import html
+import json
 import os
 import random
 import re
@@ -689,39 +690,39 @@ def build_block5():
 # ───────────────────────── сторінка ─────────────────────────
 def half_html(b, h):
     n = b['n']
+    d = 2 * n - 1 if h == 'w' else 2 * n
     if h == 'w':
         title, content = 'Слова', ('<h2>Словничок</h2><p>Натискай 🔊, слухай і повторюй вголос.</p>' + dictionary(b['words'])
                                    + ''.join(b['wtasks']) + b['game'])
-        scarf = '#2f7de1'
-        nxt = '<div class="nextrow"><button class="nextbtn" type="button" data-goto="%d:g">Граматика ▶</button></div>' % n
+        scarf = '#1f5c45'
+        sub = '<p class="bwords" lang="en">%s</p>' % esc(', '.join(b['words']))
     else:
         title, content = 'Граматика', ''.join(b['gtasks'])
-        scarf = '#e03131'
-        nxt = ('<div class="nextrow"><button class="nextbtn" type="button" data-goto="%d">Наступний блок ▶</button></div>' % (n + 1)) if n < 5 else \
-              '<div class="nextrow"><button class="nextbtn" type="button" data-goto="1:w">До початку ▶</button></div>'
-    head = ('<div class="hhead"><div><h3 class="hh">%s</h3><p class="hlabel" aria-live="polite"></p></div>'
-            '<div class="snowman" data-item="%s" data-scarf="%s"></div></div>' % (title, b['item'], scarf))
-    return '<div class="half" id="b%d%s" data-half="b%d%s" data-h="%s">%s%s%s</div>' % (n, h, n, h, h, head, content, nxt)
+        scarf = '#a8324a'
+        sub = ''
+    if d < 10:
+        nxt = '<div class="nextrow"><button class="nextbtn" type="button" data-goto="%d">Наступний день ▶</button></div>' % (d + 1)
+    else:
+        nxt = '<div class="nextrow"><button class="nextbtn" type="button" data-goto="1">До першого дня ▶</button></div>'
+    head = ('<div class="hhead"><div><p class="dayno">День %d · <span class="de">%s</span> <span lang="en">%s</span></p>'
+            '<h3 class="hh">%s</h3>%s<p class="hlabel" aria-live="polite"></p></div>'
+            '<div class="snowman" data-item="%s" data-scarf="%s"></div></div>' % (d, b['emoji'], esc(b['short']), title, sub, b['item'], scarf))
+    return '<div class="half" id="b%d%s" data-half="b%d%s" data-h="%s" data-day="%d">%s%s%s</div>' % (n, h, n, h, h, d, head, content, nxt)
 
 
 def block_html(b):
     n = b['n']
-    return ('<section class="block" id="b%d" data-b="%d" hidden>'
-            '<div class="bhead"><span class="badge">%s</span><div><h2 class="bh">Блок %d · <span lang="en">%s</span></h2>'
-            '<p class="bwords" lang="en">%s</p></div></div>'
-            '<div class="halfbar"><button class="htab" data-h="w" type="button">📖 Слова <span class="hf">❄️</span><small>~15 хв</small></button>'
-            '<button class="htab" data-h="g" type="button">✏️ Граматика <span class="hf">❄️</span><small>~15 хв</small></button></div>%s%s</section>'
-            % (n, n, b['emoji'], n, esc(b['title']), esc(', '.join(b['words'])), half_html(b, 'w'), half_html(b, 'g')))
+    return '<section class="block" id="b%d" data-b="%d" hidden>%s%s</section>' % (n, n, half_html(b, 'w'), half_html(b, 'g'))
 
 
 PARENTS = '''<div class="card key parents">
-  <b>Для батьків — що повторюємо:</b>
+  <b>Для батьків — що повторюємо (2 дні на тему):</b>
   <ol>
-    <li><b>Блок 1.</b> <i lang="en">a / an</i> (перед приголосним і голосним звуком), <i lang="en">It's… / They're…</i>, питання <i lang="en">What's this? / What are they?</i>. Слова: тварини, шкільні речі.</li>
-    <li><b>Блок 2.</b> <i lang="en">am / is / are</i> з усіма сімома займенниками, короткі форми й заперечення. Слова: родина, професії та казкові герої.</li>
-    <li><b>Блок 3.</b> Питання <i lang="en">Is he…? Are they…?</i> і короткі відповіді <i lang="en">Yes, he is. / No, he isn't.</i> Слова: прикметники (великий, сумний, швидкий…).</li>
-    <li><b>Блок 4.</b> <i lang="en">my, your, his, her, its, our, their</i>: his / her залежить від власника, а не від речі. Слова: іграшки.</li>
-    <li><b>Блок 5.</b> <i lang="en">have got / has got</i>, питання <i lang="en">Have you got…? Has it got…?</i> і відповіді. Слова: частини тіла.</li>
+    <li><b>Дні 1–2.</b> <i lang="en">a / an</i> (перед приголосним і голосним звуком), <i lang="en">It's… / They're…</i>, питання <i lang="en">What's this? / What are they?</i>. Слова: тварини, шкільні речі.</li>
+    <li><b>Дні 3–4.</b> <i lang="en">am / is / are</i> з усіма сімома займенниками, короткі форми й заперечення. Слова: родина, професії та казкові герої.</li>
+    <li><b>Дні 5–6.</b> Питання <i lang="en">Is he…? Are they…?</i> і короткі відповіді <i lang="en">Yes, he is. / No, he isn't.</i> Слова: прикметники (великий, сумний, швидкий…).</li>
+    <li><b>Дні 7–8.</b> <i lang="en">my, your, his, her, its, our, their</i>: his / her залежить від власника, а не від речі. Слова: іграшки.</li>
+    <li><b>Дні 9–10.</b> <i lang="en">have got / has got</i>, питання <i lang="en">Have you got…? Has it got…?</i> і відповіді. Слова: частини тіла.</li>
   </ol>
   <b>Типові помилки:</b>
   <ol>
@@ -731,8 +732,8 @@ PARENTS = '''<div class="card key parents">
     <li><span class="bad-good" lang="en"><s>It's he kite</s> → It's his kite</span>, <span class="bad-good" lang="en"><s>her doll</s> (про хлопчика) → his doll</span></li>
     <li><span class="bad-good" lang="en"><s>He have got</s> → He has got</span>, <span class="bad-good" lang="en"><s>She've got</s> → She's got</span></li>
   </ol>
-  <p>Сторінку можна проходити самостійно: блоки — в будь-якому порядку, кожна половина («Слова» і «Граматика») — приблизно 15 хвилин. Неправильна відповідь не штрафується: під нею з'являється пояснення. Разом на всі канікули — приблизно 2,5 години. Письмо в зошиті — два речення в кінці «Граматики» кожного блоку і три речення наприкінці. Помилку в зошиті не закреслюйте жирно — виправте поруч і запишіть речення ще раз.</p>
-  <p>Прогрес зберігається в цьому браузері на цьому пристрої: ❄️ біля блоку з'являється, коли зліплено обох сніговиків. Якщо відкрити сторінку на іншому пристрої або очистити дані браузера, відмітки почнуться з початку.</p>
+  <p>Сторінку можна проходити самостійно: 10 днів, по ~15 хвилин на день, у будь-якому порядку, але краще по черзі. У кожної теми два дні: «Слова» і «Граматика». Неправильна відповідь не штрафується: під нею з'являється пояснення. Разом на всі канікули — приблизно 2,5 години. Письмо в зошиті — два речення в кінці кожного дня «Граматика» і три речення наприкінці. Помилку в зошиті не закреслюйте жирно — виправте поруч і запишіть речення ще раз.</p>
+  <p>Прогрес зберігається в цьому браузері на цьому пристрої: біля дня з'являється ✓, коли зліплено його сніговика. Якщо відкрити сторінку на іншому пристрої або очистити дані браузера, відмітки почнуться з початку.</p>
 </div>'''
 
 
@@ -740,9 +741,12 @@ def build():
     blocks = [build_block1(), build_block2(), build_block3(), build_block4(), build_block5()]
     css = open(os.path.join(HERE, 'winter_revision', 'winter.css'), encoding='utf-8').read()
     js = open(os.path.join(HERE, 'winter_revision', 'winter.js'), encoding='utf-8').read()
-    tabs = ''.join('<button class="tab" data-b="%d" type="button" role="tab" aria-selected="false"><span class="fl">❄️</span>'
-                   '<span class="te">%s</span><span class="tn">Блок %d</span><small lang="en">%s</small></button>'
-                   % (b['n'], b['emoji'], b['n'], esc(b['short'])) for b in blocks)
+    js = js.replace('/*FH*/[]', json.dumps(sorted({slug(w) for b in blocks for w in b['words']})))
+    tabs = ''.join(
+        '<button class="tab" data-d="%d" type="button" role="tab" aria-selected="false" aria-label="День %d: %s — %s"><span class="fl">✓</span>'
+        '<span class="tn">День %d</span><span class="te">%s</span><small><span class="tl" lang="en">%s</span> <span class="tk">%s</span></small></button>'
+        % (d, d, esc(b['short']), 'слова' if d % 2 else 'граматика', d, b['emoji'], esc(b['short']), 'слова' if d % 2 else 'граматика')
+        for d, b in [(2 * b['n'] - 1 + k, b) for b in blocks for k in (0, 1)])
     snow = '<i></i>' * 14
     page = '''<!doctype html>
 <html lang="uk">
@@ -751,7 +755,7 @@ def build():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Повторюємо на зимових канікулах · English with Oleksandr</title>
-<meta name="description" content="2 клас, зимові канікули: п'ять блоків повторення першого семестру — слова й граматика, ігри та сніговики.">
+<meta name="description" content="2 клас, зимові канікули: 10 днів повторення першого семестру — слова й граматика, ігри та сніговики.">
 <link rel="stylesheet" href="../style.css?v=2">
 <style>
 %(css)s
@@ -764,7 +768,7 @@ def build():
   <div class="herotext">
     <p class="site"><b>English with Oleksandr</b> · 2 клас</p>
     <h1>Повторюємо на зимових канікулах</h1>
-    <p class="lead">5 блоків — роби по одному, у будь-якому порядку. У кожному — «Слова» і «Граматика», по ~15 хвилин (разом ~2,5 години на всі канікули). Увімкни звук 🔊.</p>
+    <p class="lead">10 днів, по ~15 хв на день, у будь-якому порядку, але краще по черзі. Кожна тема має день «Слова» і день «Граматика» (разом ~2,5 години). Увімкни звук 🔊.</p>
   </div>
   <div class="heroimg" role="img" aria-label="Сніговик і дівчинка в шапці"></div>
 </header>
@@ -773,8 +777,8 @@ def build():
   <p><b>Потрібен звичайний зошит у лінію</b> (не робочий зошит Fly High). Перша картка в кожному завданні — <b>зразок</b>. Кожна правильна відповідь додає частинку сніговикові ⛄</p>
 </div>
 
-<nav class="tabs" role="tablist" aria-label="Блоки повторення">%(tabs)s</nav>
-<p class="trophy" aria-live="polite">🏆 Усі сніговики зліплені!</p>
+<nav class="tabs" role="tablist" aria-label="Дні повторення">%(tabs)s</nav>
+<p class="trophy" aria-live="polite">🏆 Усі 10 днів пройдено!</p>
 
 %(blocks)s
 
@@ -796,10 +800,14 @@ def build():
 def main():
     blocks = build()
     phrases = sorted(set(SAID))
+    fh = {slug(w) for b in blocks for w in b['words']}
+    nofh = [w for w in fh if not os.path.exists(os.path.join(AUDIO, 'fh', w + '.mp3'))]
+    single = sorted({slug(t) for t in phrases if ' ' not in t.strip()} - fh)
+    print('слів диктора (audio/fh): %d, без файлу: %s; одиночні 🔊 поза списком: %s' % (len(fh), nofh, single))
     missing = [t for t in phrases if not os.path.exists(os.path.join(AUDIO, slug(t) + '.mp3'))]
     print('сторінка:', OUT, '(%d KB)' % (os.path.getsize(OUT) // 1024))
     for b in blocks:
-        print('блок %d: %d слів: %s' % (b['n'], len(b['words']), ', '.join(b['words'])))
+        print('день %d–%d: %d слів: %s' % (2*b['n']-1, 2*b['n'], len(b['words']), ', '.join(b['words'])))
     print('нові обрізані картинки (%d): %s' % (len(CROPPED), ', '.join(CROPPED)))
     print('фраз для озвучення: %d, без mp3: %d' % (len(phrases), len(missing)))
     for t in missing:

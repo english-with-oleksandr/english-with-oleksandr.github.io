@@ -1,4 +1,4 @@
-// Зимове повторення, v2. Один скрипт на всю сторінку: вкладки-блоки, завдання, ігри, сніговики, збереження.
+// Зимове повторення, v3. Один скрипт на всю сторінку: 10 днів-вкладок, завдання, ігри, сніговики, збереження.
 (() => {
 'use strict';
 const KEY = 'winter-revision:';
@@ -11,9 +11,12 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const AUDIO_BASE = new URL('../audio/', location.href);
 const player = new Audio();
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Окремі слова озвучує диктор Fly High (audio/fh/), речення — наш голос (audio/).
+const FH = new Set(/*FH*/[]);
 function speak(text) {
   player.pause();
-  player.src = new URL(slug(text) + '.mp3?v=2', AUDIO_BASE).href;
+  const s = slug(text);
+  player.src = new URL((FH.has(s) ? 'fh/' : '') + s + '.mp3?v=3', AUDIO_BASE).href;
   player.currentTime = 0;
   player.play().catch(() => {});
 }
@@ -22,7 +25,7 @@ document.addEventListener('click', e => {
   if (b && !b.disabled) speak(b.dataset.say);
 });
 
-// ── Збереження: ключ на половину блоку (winter-revision:b3w) ──
+// ── Збереження: ключ на половину теми = день (winter-revision:b3w) ──
 const store = {
   get: k => { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } },
   set: (k, v) => { try { localStorage.setItem(KEY + k, v); } catch (e) {} },
@@ -133,47 +136,37 @@ $$('.half').forEach(h => new Half(h));
 const halfOf = node => halves[node.closest('.half').dataset.half];
 const isDone = id => store.get(id) === '1';
 
-// ── Вкладки блоків і половин ──
+// ── Вкладки днів: День 1 = тема 1 «Слова», День 2 = тема 1 «Граматика», … День 10 = тема 5 «Граматика» ──
 const tabs = $$('.tab'), blocks = $$('.block');
+const DAYS = 10;
+const dayKey = d => 'b' + Math.ceil(d / 2) + (d % 2 ? 'w' : 'g');
+const dayDone = d => isDone(dayKey(d));
 function refreshTabs() {
   let all = true;
   tabs.forEach(t => {
-    const n = t.dataset.b, w = isDone('b' + n + 'w'), g = isDone('b' + n + 'g');
-    t.classList.toggle('on', w && g);
-    $('.htab[data-h="w"]', $('#b' + n)).classList.toggle('on', w);
-    $('.htab[data-h="g"]', $('#b' + n)).classList.toggle('on', g);
-    if (!(w && g)) all = false;
+    const ok = dayDone(+t.dataset.d);
+    t.classList.toggle('on', ok);
+    if (!ok) all = false;
   });
   $('.trophy').classList.toggle('show', all);
 }
-function showHalf(n, h) {
-  const b = $('#b' + n);
-  $$('.half', b).forEach(x => { x.hidden = x.dataset.h !== h; });
-  $$('.htab', b).forEach(x => x.classList.toggle('sel', x.dataset.h === h));
-}
-function firstUndoneHalf(n) { return isDone('b' + n + 'w') ? (isDone('b' + n + 'g') ? 'w' : 'g') : 'w'; }
-function showBlock(n, h, scroll) {
+function showDay(d, scroll) {
+  const n = Math.ceil(d / 2), h = d % 2 ? 'w' : 'g';
   blocks.forEach(b => { b.hidden = +b.dataset.b !== n; });
-  tabs.forEach(t => { const on = +t.dataset.b === n; t.classList.toggle('sel', on); t.setAttribute('aria-selected', on); });
-  showHalf(n, h || firstUndoneHalf(n));
-  try { history.replaceState(null, '', '#b' + n); } catch (e) {}
-  if (scroll) $('#b' + n).scrollIntoView({ block: 'start' });
+  $$('.half', $('#b' + n)).forEach(x => { x.hidden = x.dataset.h !== h; });
+  tabs.forEach(t => { const on = +t.dataset.d === d; t.classList.toggle('sel', on); t.setAttribute('aria-selected', on); });
+  try { history.replaceState(null, '', '#d' + d); } catch (e) {}
+  if (scroll) $('#b' + n + h).scrollIntoView({ block: 'start' });
 }
-tabs.forEach(t => t.addEventListener('click', () => showBlock(+t.dataset.b, null, true)));
-$$('.htab').forEach(t => t.addEventListener('click', () => { const n = +t.closest('.block').dataset.b; showHalf(n, t.dataset.h); }));
-$$('[data-goto]').forEach(b => b.addEventListener('click', () => {
-  const [n, h] = b.dataset.goto.split(':');
-  showBlock(+n, h || null, true);
-}));
+tabs.forEach(t => t.addEventListener('click', () => showDay(+t.dataset.d, true)));
+$$('[data-goto]').forEach(b => b.addEventListener('click', () => showDay(+b.dataset.goto, true)));
 {
-  const m = /^#b([1-5])$/.exec(location.hash);
+  const m = /^#d(10|[1-9])$/.exec(location.hash), mb = /^#b([1-5])$/.exec(location.hash);
   let first = 1;
-  for (let n = 1; n <= 5; n++) { if (!isDone('b' + n + 'w') || !isDone('b' + n + 'g')) { first = n; break; } }
-  showBlock(m ? +m[1] : first, null, false);
+  for (let d = 1; d <= DAYS; d++) { if (!dayDone(d)) { first = d; break; } }
+  showDay(m ? +m[1] : mb ? 2 * +mb[1] - 1 : first, false);
   refreshTabs();
 }
-function setTabsHeight() { document.documentElement.style.setProperty('--tabsH', ($('.tabs').offsetHeight + 8) + 'px'); }
-setTabsHeight(); addEventListener('resize', setTabsHeight);
 
 // ── Завдання з вибором: кожен хибний варіант має своє пояснення ──
 $$('.quiz').forEach(quiz => {
@@ -347,6 +340,34 @@ $$('.game[data-game="memory"]').forEach(box => {
   deal();
 });
 
+// ── Звукові ефекти ігор: синтезуємо у браузері (без mp3), AudioContext — лише після дотику ──
+let ac = null;
+function ctx() {
+  if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (A) ac = new A(); }
+  if (ac && ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function tone(freq, dur, type = 'sine', vol = .25, slide = 0) {
+  const c = ctx(); if (!c) return;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.value = freq;
+  if (slide) o.frequency.exponentialRampToValueAtTime(slide, c.currentTime + dur);
+  g.gain.setValueAtTime(vol, c.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001, c.currentTime + dur);
+  o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + dur);
+}
+function noise(dur, vol = .5) {
+  const c = ctx(); if (!c) return;
+  const b = c.createBuffer(1, Math.ceil(c.sampleRate * dur), c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+  const s = c.createBufferSource(), g = c.createGain(); g.gain.value = vol;
+  s.buffer = b; s.connect(g).connect(c.destination); s.start();
+}
+const sfx = {
+  pop: () => { noise(.16, .55); tone(900, .12, 'triangle', .2, 300); },
+  boop: () => tone(220, .22, 'sine', .16, 150),
+};
+
 // ── Гра «Кульки»: послухай слово і лопни кульку з ним ──
 $$('.game[data-game="balloons"]').forEach(box => {
   const words = JSON.parse(box.dataset.words), ROUNDS = +box.dataset.units;
@@ -371,15 +392,32 @@ $$('.game[data-game="balloons"]').forEach(box => {
     msg.textContent = 'Послухай слово 🔊 і лопни кульку з ним.';
     setTimeout(() => { if (running) speak(t.en); }, 250);
   }
+  // Лопання: кулька набрякає й гасне на місці (слот лишається порожнім, висота не стрибає), 9 уламків розлітаються
+  function burst(b) {
+    const body = $('.bbody', b), r = body.getBoundingClientRect(), s = sky.getBoundingClientRect();
+    const cx = r.left - s.left + r.width / 2, cy = r.top - s.top + r.height / 2, col = getComputedStyle(b).getPropertyValue('--c');
+    b.classList.add('popped'); b.disabled = true;
+    const fl = document.createElement('i'); fl.className = 'popflash'; fl.textContent = 'POP!';
+    Object.assign(fl.style, { left: cx + 'px', top: cy + 'px' }); sky.appendChild(fl);
+    for (let i = 0; i < 9; i++) {
+      const p = document.createElement('i'); p.className = 'shard';
+      const a = (i / 9) * Math.PI * 2 + Math.random() * .5, d = 46 + Math.random() * 44;
+      Object.assign(p.style, { left: cx + 'px', top: cy + 'px', background: col });
+      p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d + 'px');
+      p.style.setProperty('--rot', (Math.random() * 360 | 0) + 'deg');
+      sky.appendChild(p);
+    }
+    setTimeout(() => { $$('.shard,.popflash', sky).forEach(n => n.remove()); }, 600);
+  }
   function shoot(b) {
     if (locked || !running) return;
     if (b.w !== target) {
-      miss++; hud(); shake(b); b.classList.add('wrongb');
+      miss++; hud(); shake(b); b.classList.add('wrongb'); sfx.boop();
       msg.textContent = 'На цій кульці — «' + b.w.en + '» (' + b.w.ua + ').' + SUFFIX;
       return;
     }
     locked = true; hits++; hud();
-    b.classList.add('pop'); speak(target.en);
+    sfx.pop(); burst(b); speak(target.en);
     msg.textContent = '✅ ' + target.en + ' — ' + target.ua;
     half.step();
     if (hits >= ROUNDS) { setTimeout(finish, 900); return; }
