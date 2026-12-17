@@ -24,7 +24,9 @@ ART = os.path.join(BLOG, 'img', 'art')
 AUDIO = os.path.join(BLOG, 'audio')
 OUT = os.path.join(BLOG, 'winter-revision', 'index.html')
 SUFFIX = ' Спробуй ще раз 🙂'
-MAX_WHY = 60          # довші пояснення не вміщаються в зарезервовані рядки на телефоні
+SB_SUFFIX = ' Ще раз 🙂'   # у «Склади речення» підказки довші, тож закінчення коротше
+# Підказка разом із закінченням не має бути довшою: виміряно на 360 px, 3 рядки в 2-рядковому .result починаються з ~75 знаків
+MAX_FULL = 72
 rnd = random.Random(2026)
 
 
@@ -133,9 +135,9 @@ def pics(*specs):
 WARN = []
 
 
-def why(text):
-    if len(text) > MAX_WHY:
-        WARN.append('довге пояснення (%d): %s' % (len(text), text))
+def why(text, suffix=SUFFIX):
+    full = len(text + suffix)
+    assert full <= MAX_FULL, 'підказка задовга (%d > %d): %s' % (full, MAX_FULL, text + suffix)
     return text
 
 
@@ -168,7 +170,7 @@ WORDS = {
     'prize': ('приз', 'prize'),
     # блок 5
     'head': ('голова', 'head'), 'body': ('тіло', 'body-whole'), 'arm': ('рука', 'arm'), 'hand': ('кисть руки', 'hand'),
-    'leg': ('нога', 'leg'), 'feet': ('ступні', 'feet'), 'wing': ('крило', 'wing-b'), 'ear': ('вухо', 'ear'),
+    'leg': ('нога', 'leg'), 'feet': ('ступні', 'feet'), 'wing': ('крило', 'wing-b'), 'ear': ('вухо', 'ear'), 'ears': ('вуха', 'ears'),
     'eye': ('око', 'eye'), 'nose': ('ніс', 'nose'), 'mouth': ('рот', 'mouth'), 'hair': ('волосся', 'hair-back'),
     'trunk': ('хобот', 'trunk'),
 }
@@ -232,9 +234,14 @@ def sayb_inline(w):
     return sayb(w)
 
 
+def pic_why(o, target):
+    t = '%s — це %s. А на картинці — %s.' % (o, ua(o), ua(target))
+    return t if len(t + SUFFIX) <= MAX_FULL else '%s — це %s. А тут — %s.' % (o, ua(o), ua(target))
+
+
 def t_p2w(target, others, sample=False):
     chs = [{'t': target, 'ok': True}] + [
-        {'t': o, 'why': '%s — це %s. А на картинці — %s.' % (o, ua(o), ua(target))} for o in others]
+        {'t': o, 'why': pic_why(o, target)} for o in others]
     chs = shuffled(chs, target)
     return qcard('Що на картинці?', chs, pics_html=pics(pic(target)), sample=sample)
 
@@ -312,9 +319,103 @@ def swap_card(pic_specs, left, right, example, ua_ex, note):
     return '<div class="card fcard"><div class="fpics">%s</div>%s</div>' % (''.join(pic_specs), body)
 
 
-def write_card(text, model):
-    return ('<div class="card wr"><h3>✏️ Напиши в зошит</h3><p>%s</p><p class="wmodel"><span class="wtag">Зразок</span> '
-            '<span lang="en">%s</span></p></div>' % (esc(text), esc(model)))
+# ───────────── письмо: склади речення → перепиши в зошит → напиши своє ─────────────
+def sent_text(toks):
+    return re.sub(r' ([.?])', r'\1', ' '.join(toks))
+
+
+def sb_why(s, pos, tile):
+    """Пояснення саме цієї помилки: яку плитку вибрали на якому місці (з урахуванням, що вже складено)."""
+    toks = s['t']
+    last = len(toks) - 1
+    h = s.get('hints', {}).get(pos)
+    if pos == 0 and not tile[0].isupper():
+        return 'Речення починається з великої літери.'
+    if tile == s['dis']:
+        ds = s['dslot']
+        if pos == ds:
+            return s['dwhy']
+        if pos > ds and pos == last:
+            return 'Речення закінчується крапкою.' if toks[-1] == '.' else 'Питання закінчується знаком «?».'
+        if pos > ds:
+            return '«%s» уже є. %s' % (toks[ds], h or 'Тепер — наступне слово.')
+        # слово зайве: його немає в реченні, тож «місце далі» — неправда
+        return '%s «%s» тут не підходить.' % (h or 'Тут потрібне інше слово.', tile)
+    if tile == '.':
+        return 'Крапка стоїть у самому кінці речення.'
+    if tile == '?':
+        return 'Знак питання стоїть у самому кінці речення.'
+    if pos == last:
+        return 'Речення закінчується крапкою.' if toks[-1] == '.' else 'Питання закінчується знаком «?».'
+    if h and tile in toks[pos + 1:]:
+        return '%s Слово «%s» — далі.' % (h, tile)
+    return h if h else 'Після «%s» тут не «%s».' % (toks[pos - 1], tile)
+
+
+def sbuild(s, sample=False):
+    toks = s['t']
+    txt = sent_text(toks)
+    tiles = toks + [s['dis']]
+    assert len(set(tiles)) == len(tiles), tiles
+    mixed = tiles[:]
+    r = random.Random(txt)
+    for _ in range(30):
+        r.shuffle(mixed)
+        if mixed[:len(toks)] != toks and mixed[0] != toks[0]:
+            break
+    slots = ''.join('<span class="bslot%s" lang="en"%s>%s</span>' % (' filled' if sample else '', '' if sample else ' aria-hidden="true"', esc(t)) for t in toks)
+    prompt = '<p class="bprompt" lang="en">%s</p>' % esc(s['prompt']) if s.get('prompt') else ''
+    ask = 'Дай відповідь на питання' if s.get('prompt') else 'Склади речення'
+    tag = '<span class="tag">Зразок</span>' if sample else ''
+    if sample:
+        return ('<div class="card sb sample">%s<div class="ask" lang="uk">%s</div>%s%s<div class="built" lang="en">%s</div>'
+                '<div class="result ok">✅ Так!</div></div>' % (tag, ask, prompt, pics(*s['pics']), slots))
+    SAID.append(txt)
+    why_map = {str(p): {t: why(sb_why(s, p, t), SB_SUFFIX) for t in tiles if t != toks[p]} for p in range(len(toks))}
+    pool = ''.join('<button class="tile btile" type="button" lang="en">%s</button>' % esc(t) for t in mixed)
+    say_b = '<button class="say bsay" type="button" aria-label="Послухати" data-say="%s">🔊</button>' % esc(txt)
+    return ('<div class="card sb" data-units="1" data-res="Так!" data-tokens="%s" data-why="%s">'
+            '<div class="ask" lang="uk">%s%s</div>%s%s<div class="built" lang="en">%s</div>'
+            '<div class="pool" lang="en">%s</div><div class="result"></div></div>'
+            % (esc(json.dumps(toks, ensure_ascii=False)), esc(json.dumps(why_map, ensure_ascii=False)),
+               ask, say_b, prompt, pics(*s['pics']), slots, pool))
+
+
+def blank():
+    return '<span class="blank"></span>'
+
+
+def writing(num, sample, sents, frames, bank, model, note=''):
+    """Три кроки письма на день «Граматика»: 1) склади речення, 2) перепиши в зошит, 3) напиши своє."""
+    step = lambda n, t: '<h3 class="wstep"><span class="wn">%d</span>%s</h3>' % (n, esc(t))
+    h = '<h2>Завдання %d. Письмо: склади, перепиши, напиши своє</h2>' % num
+    h += ('<p>Тут три кроки: складаєш речення на екрані, переписуєш їх у зошит і пишеш свої. '
+          'Потрібен зошит <b>у лінію</b>, не робочий зошит Fly High.</p>')
+    h += step(1, 'Склади речення')
+    h += '<p>Натискай слова по порядку або перетягуй їх на лінію. Одне слово зайве.</p>'
+    h += '<div class="sbs">%s%s</div>' % (sbuild(sample, True), ''.join(sbuild(s) for s in sents))
+    h += step(2, 'Перепиши в зошит')
+    h += ('<div class="card wr copy"><p>Перепиши в зошит усі три речення, коли їх складеш. Пиши з великої літери, '
+          'у кінці став крапку чи знак питання.</p><ol class="copyl" lang="en">%s</ol></div>'
+          % ''.join('<li data-i="%d">%s</li>' % (i, esc(sent_text(s['t']))) for i, s in enumerate(sents)))
+    h += step(3, 'Напиши своє')
+    # «Yes, ___ is. / No, ___ isn't.» — два зразки, кожен у своєму рядку, без «/»
+    frames = [x for f in frames for x in re.split(r'(?<=[.?!]) / ', f)]
+    fr = ''.join('<p class="frame" lang="en">%s</p>' % ' '.join('<span class="fpart">%s</span>' % x for x in f.replace('___', blank()).replace(' / ', ' /\n').split('\n')) for f in frames)
+    figs = ''.join('<figure>%s<figcaption lang="en">%s</figcaption></figure>' % (img(pic(w), 'icon art'), esc(w)) for w in bank)
+    h += ('<div class="card wr wown" data-units="1"><p>Напиши в зошит про себе. Візьми слова з підказки й заповни пропуски.</p>'
+          '%s%s<div class="bank">%s</div><p class="wmodel sample"><span class="tag">Зразок</span> <span lang="en">%s</span></p>'
+          '<button class="wdone" type="button">Я написав(-ла) ✓</button><p class="wres"></p></div>'
+          % (fr, ('<p class="wnote">%s</p>' % note) if note else '', figs, esc(model)))
+    return h
+
+
+def task_no(G):
+    return ''.join(G).count('<h2>Завдання') + 1
+
+
+def S(t, pics_, dis, dwhy, hints=None, prompt=None, dslot=1, drole=''):
+    return dict(t=t, pics=pics_, dis=dis, dwhy=dwhy, hints=hints or {}, prompt=prompt, dslot=dslot, drole=drole)
 
 
 def dictionary(words):
@@ -426,7 +527,16 @@ def build_block1():
         sent_item("What are they?", "They're crayons.", [("It's a crayon.", why('Їх три! Коли їх багато — They\'re …s.')),
                                                          ("They're a crayon.", why('They\'re — для багатьох: потрібно crayons.'))], pics('crayon-wax*3')),
     ]))
-    G.append(write_card('Напиши два речення про речі в кімнаті: про одну річ і про кілька.', "It's a book. They're pencils."))
+    G.append(writing(
+        task_no(G),
+        S(["It's", 'an', 'apple', '.'], ['apple'], 'a', a_an_why('apple', True), {1: 'Тут — a або an.', 2: 'Тепер — слово з картинки.'}, dslot=1, drole='це артикль'),
+        [S(["It's", 'an', 'octopus', '.'], ['octopus'], 'a', a_an_why('octopus', True), {1: 'Тут — a або an.', 2: 'Тепер — слово з картинки.'}, dslot=1, drole='це артикль'),
+         S(["They're", 'ducks', '.'], ['ducks-2'], 'a', why('Качок дві, а «a» — для однієї. Тут: They\'re ducks.'), {1: 'Тут — слово з -s: качок дві.'}, dslot=1, drole='це артикль'),
+         S(["It's", 'a', 'frog', '.'], ['frog'], 'an', a_an_why('frog', False), {1: 'Тут — a або an.', 2: 'Тепер — слово з картинки.'}, dslot=1, drole='це артикль')],
+        ["It's a / an ___.", "They're ___."],
+        ['book', 'pencil', 'bag', 'pen', 'umbrella', 'apple', 'rubber', 'crayon'],
+        "It's a book. They're pencils.",
+        'Одна річ — a чи an. Кілька речей — додай -s: pencils.'))
     return dict(n=1, emoji='🍎', title="a / an · It's / They're", short='a / an', item='apple', words=words, wtasks=wtasks,
                 game=game_memory(['elephant', 'apple', 'umbrella', 'octopus', 'monkey', 'insect']), gtasks=G)
 
@@ -495,7 +605,16 @@ def build_block2():
         gap_item('I ___ a baby.', 'am not', [("isn't", why('З I не буває isn\'t: I am not (I\'m not).')),
                                               ("aren't", why('З I не буває aren\'t: I am not (I\'m not).'))], pics('me')),
     ]))
-    G.append(write_card('Напиши про свою родину: два речення — про тата і про маму.', "He is my dad. She is my mum."))
+    G.append(writing(
+        task_no(G),
+        S(['She', 'is', 'a', 'teacher', '.'], ['teacher'], 'am', why('am — лише з I. Для she потрібне is.'), {1: 'Тут — am, is чи are.', 2: 'Спершу a, потім слово.', 3: 'Тепер — слово з картинки.'}, dslot=1, drole='це слово «є»'),
+        [S(['He', 'is', 'happy', '.'], ['happy'], 'are', why(am_why('he')), {1: 'Тут — am, is чи are.', 2: 'Тепер — який він.'}, dslot=1, drole='це слово «є»'),
+         S(['It', 'is', 'a', 'tiger', '.'], ['tiger'], 'am', why('am — лише з I. Для it потрібне is.'), {1: 'Тут — am, is чи are.', 2: 'Спершу a, потім слово.', 3: 'Тепер — слово з картинки.'}, dslot=1, drole='це слово «є»'),
+         S(['They', 'are', 'pirates', '.'], ['pirates'], 'is', why(am_why('they')), {1: 'Тут — am, is чи are.', 2: 'Тепер — хто вони.'}, dslot=1, drole='це слово «є»')],
+        ['My ___ is ___.', 'I am ___.'],
+        ['mum', 'dad', 'brother', 'sister', 'grandma', 'grandpa', 'happy', 'sad', 'strong', 'funny'],
+        'My dad is funny. I am happy.',
+        'Про одну людину — is. Про себе — am.'))
     return dict(n=2, emoji='👑', title='am · is · are', short='am · is · are', item='crown', words=words, wtasks=wtasks,
                 game=game_balloons(words), gtasks=G)
 
@@ -552,7 +671,16 @@ def build_block3():
         sent_item('Is he happy?', "No, he isn't.", [('Yes, he is.', why('Подивись: хлопчик сумний, а не щасливий → No.')),
                                                      ("No, she isn't.", why('Це хлопчик — he («він»), а не she.'))], pics('sad')),
     ]))
-    G.append(write_card('Напиши питання про когось із родини і відповідь.', "Is your dad strong? Yes, he is."))
+    G.append(writing(
+        task_no(G),
+        S(['Is', 'she', 'a', 'dancer', '?'], ['dancer'], 'Are', why('she — одна людина → Is she…?'), {1: 'Тепер — хто: he, she чи it.', 2: 'Спершу a, потім слово.', 3: 'Тепер — слово з картинки.'}, dslot=0, drole='це початок питання'),
+        [S(['Is', 'he', 'strong', '?'], ['strong'], 'Are', why('he — одна людина → Is he…?'), {1: 'Тепер — хто: he, she чи it.', 2: 'Тепер — який він.'}, dslot=0, drole='це початок питання'),
+         S(['Are', 'they', 'friends', '?'], ['friends'], 'Is', why('they — «вони», їх багато → Are they…?'), {1: 'Тепер — хто: they, we чи you.', 2: 'Тепер — хто вони.'}, dslot=0, drole='це початок питання'),
+         S(['Yes,', 'it', 'is', '.'], ['robot'], 'are', why('З it не буває are: Yes, it is.'), {1: 'Спершу — хто: it.', 2: 'Тепер is — як у питанні Is it…?'}, prompt='Is it a robot?', dslot=2, drole='це слово «є»')],
+        ['Is your ___ ___?', 'Yes, ___ is.', 'No, ___ isn\'t.'],
+        ['mum', 'dad', 'brother', 'sister', 'grandma', 'grandpa', 'strong', 'funny', 'happy'],
+        'Is your dad strong? Yes, he is.',
+        'Відповідь одна: Yes або No. he — тато, брат, дідусь. she — мама, сестра, бабуся.'))
     return dict(n=3, emoji='❓', title='Is he…? · Are they…?', short='Is he…?', item='question', words=words, wtasks=wtasks,
                 game=game_memory(['sad', 'slow', 'strong', 'old', 'new', 'big']), gtasks=G)
 
@@ -612,7 +740,16 @@ def build_block4():
         poss_item('dog-c:it', 'ball', 'its', ['his', 'her']),
         poss_item('we:we', 'car', 'our', ['their', 'my']),
     ]))
-    G.append(write_card('Напиши про іграшки: одну твою і одну чиюсь іще.', "It's my kite. It's her doll."))
+    G.append(writing(
+        task_no(G),
+        S(["It's", 'her', 'doll', '.'], ['girl-doll'], 'its', why('its — для тварини чи речі. Дівчинка — her.'), {1: 'Тут — «чий»: my, his, her…', 2: 'Тепер — що це.'}, dslot=1, drole='це слово «чий»'),
+        [S(["It's", 'his', 'robot', '.'], ['boy-robot'], 'its', why('its — для тварини чи речі. Хлопчик — his.'), {1: 'Тут — «чий»: my, his, her…', 2: 'Тепер — що це.'}, dslot=1, drole='це слово «чий»'),
+         S(["It's", 'our', 'car', '.'], ['we', 'car@thing'], 'is', why('is тут зайве: It\'s — це вже It is.'), {1: 'Тут — «чий»: my, his, our…', 2: 'Тепер — що це.'}, dslot=1, drole='це слово «чий»'),
+         S(["It's", 'their', 'kite', '.'], ['children', 'kite@thing'], 'its', why('its — для тварини чи речі. Діти — their.'), {1: 'Тут — «чий»: my, his, their…', 2: 'Тепер — що це.'}, dslot=1, drole='це слово «чий»')],
+        ["It's my ___.", "It's his / her ___."],
+        ['ball', 'doll', 'car', 'kite', 'bike', 'train', 'robot', 'radio'],
+        "It's my kite. It's her doll.",
+        'his — хлопчик чи чоловік. her — дівчинка чи жінка.'))
     return dict(n=4, emoji='🏠', title='my · your · his · her · its · our · their', short='my · his · her', item='kite', words=words,
                 wtasks=wtasks, game=game_balloons(words), gtasks=G)
 
@@ -679,10 +816,16 @@ def build_block5():
         sent_item('Has he got big feet?', 'Yes, he has.', [("No, he hasn't.", why('Подивись: у хлопчика величезні ступні → Yes.')),
                                                            ('Yes, he have.', why('he — одна людина → Yes, he has.'))], pics('big-feet-2')),
     ]))
-    G.append(write_card('Напиши про себе і про свою тваринку (чи іграшкову): два речення.', "I've got two ears. My dog has got four legs."))
-    G.append('<div class="card final"><h3>🎁 Остання картка</h3><p>Напиши в зошит <b>три речення про себе</b>: хто ти, що в тебе є і що твоє. '
-             'Зошит — <b>звичайний у лінію</b>, не робочий зошит Fly High.</p><p class="wmodel"><span class="wtag">Зразок</span> '
-             '<span lang="en">I\'m happy. I\'ve got a bike. My bike is red.</span></p></div>')
+    G.append(writing(
+        task_no(G),
+        S(['I', 'have', 'got', 'a', 'bike', '.'], ['me', 'bike@thing'], 'has', why(hh_why('I', 'have')), {1: 'Тут — have чи has.', 2: 'Далі завжди got.', 3: 'Спершу a, потім слово.', 4: 'Тепер — слово з картинки.'}, dslot=1, drole='це have чи has'),
+        [S(['She', 'has', 'got', 'a', 'doll', '.'], ['girl-doll'], 'have', why(hh_why('she', 'has')), {1: 'Тут — have чи has.', 2: 'Далі завжди got.', 3: 'Спершу a, потім слово.', 4: 'Тепер — слово з картинки.'}, dslot=1, drole='це have чи has'),
+         S(['They', 'have', 'got', 'bikes', '.'], ['children', 'blue-bikes@thing'], 'has', why(hh_why('they', 'have')), {1: 'Тут — have чи has.', 2: 'Далі завжди got.', 3: 'Тепер — що в них.'}, dslot=1, drole='це have чи has'),
+         S(['He', 'has', 'got', 'big', 'ears', '.'], ['big-ears'], 'have', why(hh_why('he', 'has')), {1: 'Тут — have чи has.', 2: 'Далі завжди got.', 3: 'Спершу — який розмір.', 4: 'Тепер — слово з картинки.'}, dslot=1, drole='це have чи has')],
+        ['I am ___.', 'I have got a ___.', 'My ___ has got a ___.'],
+        ['happy', 'strong', 'funny', 'bike', 'ball', 'robot', 'car', 'bag', 'mum', 'dad', 'sister'],
+        'I am happy. I have got a bike. My dad has got a car.',
+        'Це останнє письмо: три речення про себе і про рідних.'))
     return dict(n=5, emoji='🦋', title='have got · has got', short='have got', item='butterfly', words=words, wtasks=wtasks,
                 game=game_memory(['eye', 'ear', 'nose', 'mouth', 'leg', 'wing']), gtasks=G)
 
@@ -732,7 +875,7 @@ PARENTS = '''<div class="card key parents">
     <li><span class="bad-good" lang="en"><s>It's he kite</s> → It's his kite</span>, <span class="bad-good" lang="en"><s>her doll</s> (про хлопчика) → his doll</span></li>
     <li><span class="bad-good" lang="en"><s>He have got</s> → He has got</span>, <span class="bad-good" lang="en"><s>She've got</s> → She's got</span></li>
   </ol>
-  <p>Сторінку можна проходити самостійно: 10 днів, по ~15 хвилин на день, у будь-якому порядку, але краще по черзі. У кожної теми два дні: «Слова» і «Граматика». Неправильна відповідь не штрафується: під нею з'являється пояснення. Разом на всі канікули — приблизно 2,5 години. Письмо в зошиті — два речення в кінці кожного дня «Граматика» і три речення наприкінці. Помилку в зошиті не закреслюйте жирно — виправте поруч і запишіть речення ще раз.</p>
+  <p>Сторінку можна проходити самостійно: 10 днів, по ~15 хвилин на день, у будь-якому порядку, але краще по черзі. У кожної теми два дні: «Слова» і «Граматика». Неправильна відповідь не штрафується: під нею з'являється пояснення. Разом на всі канікули — приблизно 2,5 години. Письмо — наприкінці кожного дня «Граматика»: дитина складає на екрані три речення, переписує їх у зошит і пише свої (в останній день — три свої). Помилку в зошиті не закреслюйте жирно — виправте поруч і запишіть речення ще раз.</p>
   <p>Прогрес зберігається в цьому браузері на цьому пристрої: біля дня з'являється ✓, коли зліплено його сніговика. Якщо відкрити сторінку на іншому пристрої або очистити дані браузера, відмітки почнуться з початку.</p>
 </div>'''
 

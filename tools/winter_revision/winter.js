@@ -3,6 +3,7 @@
 'use strict';
 const KEY = 'winter-revision:';
 const SUFFIX = ' Спробуй ще раз 🙂';
+const SB_SUFFIX = ' Ще раз 🙂'; // у «Склади речення» підказки довші, тож закінчення коротше
 const PARTS = 8;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -109,7 +110,7 @@ class Half {
     this.box = $('.snowman', root); buildSnowman(this.box);
     this.label = $('.hlabel', root);
     this.units = $$('.q:not(.sample)', root).length + $$('[data-units]', root).reduce((s, n) => s + (+n.dataset.units), 0);
-    this.count = 0;
+    this.count = 0; this.seen = new Set();
     this.wasDone = store.get(this.id) === '1';
     this.finished = false;
     if (this.wasDone) { setParts(this.box, PARTS); this.say('❄️ Пройдено'); this.root.classList.add('isdone'); }
@@ -117,11 +118,14 @@ class Half {
     halves[this.id] = this;
   }
   say(t) { this.label.textContent = t; }
-  step() {
-    if (this.wasDone) { this.wasDone = false; this.root.classList.remove('isdone'); setParts(this.box, 0); }
-    if (this.finished) return;
+  // Кожна одиниця (завдання, гра-пара, кулька, будиночок…) рахується лише раз: повтор гри нічого не додає
+  step(uid) {
+    if (uid !== undefined && this.seen.has(uid)) return;
+    // Пройдений день лишається пройденим: повтор гри чи завдання не зменшує сніговика, підпис і ✓
+    if (this.wasDone || this.finished) return;
+    if (uid !== undefined) this.seen.add(uid);
     this.count++;
-    const n = this.count >= this.units ? PARTS : Math.ceil(PARTS * this.count / this.units);
+    const n = this.count >= this.units ? PARTS : Math.min(PARTS - 1, Math.ceil(PARTS * this.count / this.units));
     setParts(this.box, n);
     if (this.count >= this.units) {
       this.finished = true;
@@ -134,6 +138,7 @@ class Half {
 }
 $$('.half').forEach(h => new Half(h));
 const halfOf = node => halves[node.closest('.half').dataset.half];
+const uidOf = (node, sub) => $$('.q:not(.sample),.hbox,.sb:not(.sample),.wown,.game', node.closest('.half')).indexOf(node) + (sub === undefined ? '' : ':' + sub);
 const isDone = id => store.get(id) === '1';
 
 // ── Вкладки днів: День 1 = тема 1 «Слова», День 2 = тема 1 «Граматика», … День 10 = тема 5 «Граматика» ──
@@ -166,6 +171,11 @@ $$('[data-goto]').forEach(b => b.addEventListener('click', () => showDay(+b.data
   for (let d = 1; d <= DAYS; d++) { if (!dayDone(d)) { first = d; break; } }
   showDay(m ? +m[1] : mb ? 2 * +mb[1] - 1 : first, false);
   refreshTabs();
+  window.addEventListener('hashchange', () => {
+    const a = /^#d(10|[1-9])$/.exec(location.hash), b = /^#b([1-5])$/.exec(location.hash);
+    const d = a ? +a[1] : b ? 2 * +b[1] - 1 : 0;
+    if (d && !$('.tab.sel[data-d="' + d + '"]')) showDay(d, false);
+  });
 }
 
 // ── Завдання з вибором: кожен хибний варіант має своє пояснення ──
@@ -182,13 +192,14 @@ $$('.quiz').forEach(quiz => {
         result.textContent = (c.dataset.why || '') + SUFFIX; result.className = 'result bad';
         return;
       }
+      $$('.choice.wrong', q).forEach(x => x.classList.toggle('wrong', false));
       c.classList.add('right'); q.dataset.done = '1'; q.classList.add('solved');
       const g = $('.gap', q);
       if (g) { g.textContent = c.textContent; g.classList.add('filled'); }
       result.textContent = '✅ ' + q.dataset.res; result.className = 'result ok';
       done++; if (!missed) first++;
       if (score) score.textContent = done === qs.length ? '🎉 Готово! З першої спроби: ' + first + ' з ' + qs.length : 'Зроблено: ' + done + ' з ' + qs.length;
-      halfOf(q).step();
+      halfOf(q).step(uidOf(q));
     }));
   });
 });
@@ -213,7 +224,7 @@ $$('.unq:not(.sample)').forEach(q => {
     result.textContent = '✅ ' + q.dataset.res; result.className = 'result ok';
     const all = $$('.q:not(.sample)', q.closest('.quiz')), d = all.filter(x => x.dataset.done).length;
     if (score) score.textContent = d === all.length ? '🎉 Готово!' : 'Зроблено: ' + d + ' з ' + all.length;
-    halfOf(q).step();
+    halfOf(q).step(uidOf(q));
   }));
 });
 
@@ -244,7 +255,7 @@ $$('.hbox').forEach(box => {
     sel = null; done++;
     houses.forEach(x => x.classList.remove('wait'));
     status(done === houses.length ? '🎉 Усі будиночки заселено!' : '✅ ' + h.dataset.pron + ' → ' + h.dataset.pos + ' · Зроблено: ' + done + ' з ' + houses.length, 'ok');
-    halfOf(box).step();
+    halfOf(box).step(uidOf(box, houses.indexOf(h)));
   }
   const houseAt = (x, y) => document.elementsFromPoint(x, y).map(e => e.closest('.house')).find(h => h && !h.classList.contains('full') && !h.classList.contains('demo'));
   tiles.forEach(t => t.addEventListener('pointerdown', e => {
@@ -277,6 +288,68 @@ $$('.hbox').forEach(box => {
   }));
 });
 
+// ── Письмо, крок 1: склади речення (плитки по порядку або перетягни на лінію) ──
+$$('.sb:not(.sample)').forEach(card => {
+  const toks = JSON.parse(card.dataset.tokens), why = JSON.parse(card.dataset.why);
+  const slots = $$('.bslot', card), tiles = $$('.btile', card), built = $('.built', card), result = $('.result', card);
+  const idx = $$('.sb:not(.sample)', card.parentNode).indexOf(card);
+  let pos = 0;
+  function place(t) {
+    if (card.dataset.done || t.disabled) return;
+    const w = t.textContent;
+    if (w !== toks[pos]) {
+      shake(t); t.classList.add('wrongb'); setTimeout(() => t.classList.remove('wrongb'), 700);
+      result.textContent = ((why[pos] && why[pos][w]) || '') + SB_SUFFIX; result.className = 'result bad';
+      return;
+    }
+    slots[pos].classList.add('filled'); slots[pos].removeAttribute('aria-hidden');
+    t.classList.add('used'); t.disabled = true; pos++;
+    result.textContent = ''; result.className = 'result';
+    if (pos < toks.length) return;
+    card.dataset.done = '1'; card.classList.add('solved');
+    result.textContent = '✅ ' + card.dataset.res; result.className = 'result ok';
+    const li = $('.copyl li[data-i="' + idx + '"]', card.closest('.half'));
+    if (li) li.classList.add('on');
+    halfOf(card).step(uidOf(card));
+  }
+  const onLine = (x, y) => { const r = built.getBoundingClientRect(); return x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 16 && y <= r.bottom + 16; };
+  tiles.forEach(t => {
+    t.addEventListener('click', () => { if (t.dataset.dragged) { delete t.dataset.dragged; return; } place(t); });
+    t.addEventListener('pointerdown', e => {
+      if (t.disabled || card.dataset.done) return;
+      const sx = e.clientX, sy = e.clientY;
+      let moved = false;
+      t.setPointerCapture(e.pointerId);
+      const move = ev => {
+        const dx = ev.clientX - sx, dy = ev.clientY - sy;
+        if (!moved && Math.hypot(dx, dy) < 10) return;
+        moved = true; t.classList.add('moving'); t.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+        built.classList.toggle('over', onLine(ev.clientX, ev.clientY));
+      };
+      const up = ev => {
+        t.removeEventListener('pointermove', move); t.removeEventListener('pointerup', up); t.removeEventListener('pointercancel', up);
+        built.classList.remove('over'); t.classList.remove('moving'); t.style.transform = '';
+        if (!moved) return;
+        t.dataset.dragged = '1';
+        setTimeout(() => delete t.dataset.dragged, 400);
+        if (ev.type === 'pointerup' && onLine(ev.clientX, ev.clientY)) place(t);
+      };
+      t.addEventListener('pointermove', move); t.addEventListener('pointerup', up); t.addEventListener('pointercancel', up);
+    });
+  });
+});
+
+// ── Письмо, крок 3: «Я написав(-ла)» рахується в сніговика ──
+$$('.wown').forEach(box => {
+  const btn = $('.wdone', box), res = $('.wres', box);
+  btn.addEventListener('click', () => {
+    if (box.dataset.done) return;
+    box.dataset.done = '1'; btn.disabled = true; btn.textContent = '✅ Записано';
+    res.textContent = 'Молодець! Перевір: великі літери і крапки на місці.';
+    halfOf(box).step(uidOf(box));
+  });
+});
+
 // ── Гра «Пам'ять»: слово ↔ картинка ──
 $$('.game[data-game="memory"]').forEach(box => {
   const words = JSON.parse(box.dataset.words);
@@ -306,7 +379,7 @@ $$('.game[data-game="memory"]').forEach(box => {
     if (x.c.w === y.c.w && x.c.pic !== y.c.pic) {
       x.classList.replace('up', 'done'); y.classList.replace('up', 'done');
       msg.textContent = '✅ ' + x.c.w.en + ' — ' + x.c.w.ua;
-      half.step();
+      half.step(uidOf(box, x.c.w.en));
       if (++found === words.length) {
         ptext.textContent = '🎉 Усі ' + words.length + ' пар за ' + moves + ' спроб!';
         peek.disabled = true;
@@ -396,6 +469,7 @@ $$('.game[data-game="balloons"]').forEach(box => {
   function burst(b) {
     const body = $('.bbody', b), r = body.getBoundingClientRect(), s = sky.getBoundingClientRect();
     const cx = r.left - s.left + r.width / 2, cy = r.top - s.top + r.height / 2, col = getComputedStyle(b).getPropertyValue('--c');
+    $$('.bln.wrongb', sky).forEach(x => x.classList.remove('wrongb'));
     b.classList.add('popped'); b.disabled = true;
     const fl = document.createElement('i'); fl.className = 'popflash'; fl.textContent = 'POP!';
     Object.assign(fl.style, { left: cx + 'px', top: cy + 'px' }); sky.appendChild(fl);
@@ -419,7 +493,7 @@ $$('.game[data-game="balloons"]').forEach(box => {
     locked = true; hits++; hud();
     sfx.pop(); burst(b); speak(target.en);
     msg.textContent = '✅ ' + target.en + ' — ' + target.ua;
-    half.step();
+    half.step(uidOf(box, hits - 1));
     if (hits >= ROUNDS) { setTimeout(finish, 900); return; }
     setTimeout(newRound, 1300);
   }
