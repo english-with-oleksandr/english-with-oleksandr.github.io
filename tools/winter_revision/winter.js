@@ -1,4 +1,4 @@
-// Зимове повторення, v3. Один скрипт на всю сторінку: 10 днів-вкладок, завдання, ігри, сніговики, збереження.
+// Зимове повторення, v4. Один скрипт на всю сторінку: 10 днів-вкладок, завдання, ігри, сніговики, збереження.
 (() => {
 'use strict';
 const KEY = 'winter-revision:';
@@ -345,7 +345,7 @@ $$('.wown').forEach(box => {
   btn.addEventListener('click', () => {
     if (box.dataset.done) return;
     box.dataset.done = '1'; btn.disabled = true; btn.textContent = '✅ Записано';
-    res.textContent = 'Молодець! Перевір: великі літери і крапки на місці.';
+    res.textContent = 'Молодець! Перевір: велика літера на початку, ' + (box.dataset.q === '1' ? 'крапка чи «?» в кінці.' : 'крапка в кінці.');
     halfOf(box).step(uidOf(box));
   });
 });
@@ -441,28 +441,40 @@ const sfx = {
   boop: () => tone(220, .22, 'sine', .16, 150),
 };
 
-// ── Гра «Кульки»: послухай слово і лопни кульку з ним ──
+// ── Гра «Кульки»: послухай слово і лопни кульку з цією картинкою ──
 $$('.game[data-game="balloons"]').forEach(box => {
   const words = JSON.parse(box.dataset.words), ROUNDS = +box.dataset.units;
+  const CONFUSE = JSON.parse(box.dataset.confuse || '[]'); // групи схожих картинок: у раунді не більше однієї з групи
+  const BALLOONS = 4;
   const sky = $('.sky', box), start = $('.gstart', box), msg = $('.gmsg', box), stat = $('.gstat', box);
   const COLORS = ['#ff6b6b', '#4dabf7', '#51cf66', '#ffd43b', '#b197fc', '#ffa94d'];
   const half = halfOf(box);
   let target = null, queue = [], hits = 0, miss = 0, locked = false, running = false;
   const hud = () => { stat.textContent = 'Лопнуто: ' + hits + ' з ' + ROUNDS + ' · Промахів: ' + miss; };
+  const confusable = (a, b) => CONFUSE.some(g => g.includes(a.en) && g.includes(b.en));
+  // Раунд: ціль і ще 3 слова, чиї картинки не схожі на ціль і одна на одну
+  function pickOthers(t) {
+    const others = [];
+    shuffle(words.filter(w => w !== t)).forEach(w => {
+      if (others.length < BALLOONS - 1 && !confusable(t, w) && !others.some(o => confusable(o, w))) others.push(w);
+    });
+    return others;
+  }
   function newRound() {
     const t = queue.shift(); target = t; locked = false; sky.dataset.target = t.en;
-    const others = shuffle(words.filter(w => w !== t)).slice(0, 3);
+    const others = pickOthers(t);
     const colors = shuffle(COLORS);
     sky.textContent = '';
     shuffle([t, ...others]).forEach((w, i) => {
       const b = document.createElement('button');
       b.className = 'bln'; b.type = 'button'; b.style.setProperty('--c', colors[i]); b.style.setProperty('--d', (i * 0.35) + 's');
-      b.innerHTML = '<span class="bbody"><span class="bw" lang="en">' + w.en + '</span></span><span class="bstr"></span>';
+      b.setAttribute('aria-label', 'Кулька');
+      b.innerHTML = '<span class="bbody"><img class="bpic" src="' + w.img + '" alt=""></span><span class="bstr"></span>';
       b.w = w;
       b.addEventListener('click', () => shoot(b));
       sky.appendChild(b);
     });
-    msg.textContent = 'Послухай слово 🔊 і лопни кульку з ним.';
+    msg.textContent = 'Послухай слово 🔊 і лопни кульку з цією картинкою.';
     setTimeout(() => { if (running) speak(t.en); }, 250);
   }
   // Лопання: кулька набрякає й гасне на місці (слот лишається порожнім, висота не стрибає), 9 уламків розлітаються
@@ -471,8 +483,14 @@ $$('.game[data-game="balloons"]').forEach(box => {
     const cx = r.left - s.left + r.width / 2, cy = r.top - s.top + r.height / 2, col = getComputedStyle(b).getPropertyValue('--c');
     $$('.bln.wrongb', sky).forEach(x => x.classList.remove('wrongb'));
     b.classList.add('popped'); b.disabled = true;
-    const fl = document.createElement('i'); fl.className = 'popflash'; fl.textContent = 'POP!';
-    Object.assign(fl.style, { left: cx + 'px', top: cy + 'px' }); sky.appendChild(fl);
+    const fl = document.createElement('i'); fl.className = 'popflash';
+    fl.append('POP!', document.createElement('br'), b.w.en);
+    // напис лишається в колонці своєї кульки: ширина колонки, шрифт зменшується, поки слово влазить (з запасом на збільшення 1.15)
+    const colW = b.getBoundingClientRect().width, maxW = Math.max(40, colW - 6) / 1.15;
+    fl.style.width = maxW + 'px'; sky.appendChild(fl);
+    let fs = 26; fl.style.fontSize = fs + 'px';
+    while (fs > 10 && fl.scrollWidth > maxW + 0.5) { fs -= 1; fl.style.fontSize = fs + 'px'; }
+    Object.assign(fl.style, { left: cx + 'px', top: cy + 'px' });
     for (let i = 0; i < 9; i++) {
       const p = document.createElement('i'); p.className = 'shard';
       const a = (i / 9) * Math.PI * 2 + Math.random() * .5, d = 46 + Math.random() * 44;
@@ -487,7 +505,7 @@ $$('.game[data-game="balloons"]').forEach(box => {
     if (locked || !running) return;
     if (b.w !== target) {
       miss++; hud(); shake(b); b.classList.add('wrongb'); sfx.boop();
-      msg.textContent = 'На цій кульці — «' + b.w.en + '» (' + b.w.ua + ').' + SUFFIX;
+      msg.textContent = 'Це — ' + b.w.ua + ' (' + b.w.en + '). Послухай ще раз 🔊';
       return;
     }
     locked = true; hits++; hud();

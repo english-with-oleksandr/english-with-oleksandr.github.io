@@ -1,4 +1,6 @@
-/* Зимова тема, v3: затишна. Світла: теплий крем, ялинковий зелений, журавлинний акцент, золоті дрібниці. Темна: зимова ніч. */
+/* Шрифт зошита для зразків письма: Andika (SIL, OFL), з нашого блогу, не з CDN */
+@font-face{font-family:Andika;src:url(../fonts/Andika-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+/* Зимова тема, v4: затишна. Світла: теплий крем, ялинковий зелений, журавлинний акцент, золоті дрібниці. Темна: зимова ніч. */
 :root{
   --bg:#fbf6ee;--card:#fff;--ink:#3b3028;--muted:#6e6157;--line:#e8dfd0;
   --pine:#1f5c45;--accent:#1f5c45;--berry:#a8324a;--gold:#d9a93a;
@@ -54,6 +56,8 @@ main{max-width:880px}
 .tab .te{font-size:26px;line-height:1.15}
 .tab small{display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:600;color:var(--muted);text-align:center;line-height:1.2}
 .tab small span{display:block;white-space:nowrap}
+.tab small .tks{display:none}
+.spk{margin-right:-.2em}
 .tab:hover{border-color:var(--pine)}
 .tab.on:not(.sel){background:var(--this)}
 .tab.sel{background:var(--pine);border-color:var(--pine);color:#fff;box-shadow:0 4px 0 var(--berry)}
@@ -96,7 +100,7 @@ main{max-width:880px}
 .wt .wu{color:var(--muted);font-size:16px;line-height:1.25;min-height:2.5em}
 
 /* Завдання */
-.quiz{grid-template-columns:repeat(auto-fill,minmax(330px,1fr));margin:12px 0}
+.quiz{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));margin:12px 0}
 .quiz .q .pics{display:flex;align-items:center;justify-content:center;gap:10px;min-height:124px}
 .quiz .q .pics:has(.tall){min-height:160px}
 .pics img{max-width:none;flex:none}
@@ -135,6 +139,7 @@ main{max-width:880px}
 .fcard{display:flex;align-items:center;gap:14px;margin:0}
 .fpics{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:100%}
 .fpics img{height:92px;width:auto;max-width:140px;object-fit:contain;border-radius:10px}
+.fcard:not(.many) .fpics img.tall{height:124px}
 .fbody{flex:1 1 220px;min-width:0}
 .fform{font-size:25px;font-weight:700;line-height:1.25}
 .fform b{color:var(--that-ink)}
@@ -160,7 +165,19 @@ main{max-width:880px}
 .wr{background:var(--that)!important;border:2px dashed var(--that-ink)}
 .wr h3{color:var(--that-ink);margin:0 0 4px}
 .wr p{margin:6px 0}
-.wmodel{font-size:20px;font-weight:600}
+/* Зразок письма: сторінка зошита — світлий лінований папір із синіми лінійками й червоним полем, чорнило темно-синє в обох темах */
+.wsample{margin:0 0 10px}
+.wsample .tag{display:inline-block;margin-bottom:6px}
+.nbook{--nl:40px;position:relative;padding:0 14px 0 54px;border-radius:10px;border:1px solid #cfd8e6;box-shadow:0 2px 6px #0002;color:#1f2d4d;
+  font-family:Andika,"Comic Sans MS","Trebuchet MS",sans-serif;font-size:25px;font-weight:400;
+  background:linear-gradient(90deg,transparent 40px,#e4616f 40px,#e4616f 42px,transparent 42px),
+    repeating-linear-gradient(#fffdf4 0,#fffdf4 calc(var(--nl) - 2px),#8fb4e6 calc(var(--nl) - 2px),#8fb4e6 var(--nl));
+  background-color:#fffdf4}
+.nbook::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:14px;
+  background:radial-gradient(circle at 7px 50%,#d9d2bf 5px,transparent 6px) 0 0/14px 40px repeat-y}
+.nbook .nl{margin:0;line-height:var(--nl)}
+.nlp{display:inline-block;white-space:nowrap;margin-right:.45em}
+.nl .nlp:last-child{margin-right:0}
 .wtag{font-size:14px;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:999px;padding:0 10px;line-height:1.6;margin-right:6px;white-space:nowrap}
 .final{background:var(--this)!important;border:3px solid var(--this-ink);border-radius:22px}
 .final h3{margin:0 0 6px;color:var(--this-ink);font-size:22px}
@@ -168,7 +185,7 @@ main{max-width:880px}
 /* Письмо: 1) склади речення, 2) перепиши в зошит, 3) напиши своє */
 .wstep{display:flex;align-items:center;gap:10px;margin:26px 0 6px;font-size:21px;color:var(--pine)}
 .wn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--pine);color:#fff;font-size:19px;font-weight:800}
-.sbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin:12px 0}
+.sbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px;margin:12px 0}
 .sb{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .sb .ask{font-size:22px;line-height:1.3}
 .sb .pics{display:flex;align-items:center;justify-content:center;gap:10px;min-height:124px}
@@ -179,7 +196,7 @@ main{max-width:880px}
 .sb .icon.art.thing.tall{height:120px}
 .bprompt{margin:0;font-size:24px;font-weight:700;color:var(--that-ink)}
 .built{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;width:100%;min-height:56px}
-.bslot{display:inline-block;min-width:14px;padding:0 6px;border-bottom:4px solid var(--accent);font-size:25px;font-weight:700;line-height:1.5;color:transparent;text-align:center}
+.bslot{display:inline-block;box-sizing:border-box;min-width:var(--sw,14px);padding:0 6px;border-bottom:4px solid var(--accent);font-size:25px;font-weight:700;line-height:1.5;color:transparent;text-align:center}
 .bslot.filled,.sample .bslot{color:var(--ok);border-bottom-color:var(--ok)}
 .sb .ask{position:relative;max-width:calc(100% - 116px)} /* по 58px з обох боків: справа місце під 🔊, що з'являється після розв'язання, зліва — для симетрії */
 .bsay{visibility:hidden;position:absolute;left:100%;top:50%;transform:translateY(-50%);margin:0 0 0 2px}
@@ -196,20 +213,22 @@ main{max-width:880px}
 .btile.wrongb{border-color:var(--bad);color:var(--bad)}
 .sb .result{min-height:3em;line-height:1.45;font-size:16px;text-align:center}
 .copy .copyl{margin:8px 0 0;padding-left:26px;font-size:22px;font-weight:600}
-.copy .copyl li{margin:6px 0;color:transparent;border-bottom:2px dotted var(--line);max-width:14em}
-.copy .copyl li.on{color:var(--ink);border-bottom-color:transparent}
-.fpart{display:inline-block;white-space:nowrap}
-.frame{margin:8px 0;font-size:24px;font-weight:700;line-height:1.7}
-.blank{display:inline-block;width:3.6em;border-bottom:3px solid var(--accent);margin:0 4px}
+.copy .copyl li{margin:6px 0;color:transparent;max-width:14em}
+.copy .copyl li.on{color:var(--ink)}
+.bend{display:inline-flex;align-items:baseline;white-space:nowrap}
+.bend .bslot{text-align:right;padding-right:0}
+.bpunct{margin-left:2px;padding:0;font-size:25px;font-weight:700;line-height:1.5;color:var(--ink)}
+.winstr{margin:0 0 8px;font-size:19px;font-weight:600;line-height:1.4}
 .bank{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0}
+.bbr{flex-basis:100%;height:0;margin:0}
 .bank figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;width:84px}
 .bank .icon.art{height:64px;width:auto;max-width:84px;object-fit:contain;border-radius:10px;box-sizing:border-box;padding:3px;background:#fff}
 .bank figcaption{font-size:16px;font-weight:700;line-height:1.2;text-align:center}
 .wnote{margin:4px 0;color:var(--muted);font-size:15px}
-.wr .sample{margin-top:10px}
 .wdone{display:block;margin:12px auto 0;min-height:52px;padding:6px 26px;border:3px solid var(--pine);background:var(--pine);color:#fff;box-shadow:0 4px 0 var(--berry);border-radius:999px;font-size:19px;font-weight:700;touch-action:manipulation}
 .wdone:disabled{background:var(--this);color:var(--this-ink);border-color:var(--this-ink);box-shadow:none;cursor:default}
 .wres{min-height:3em;margin:8px 0 0;text-align:center;font-size:16px;line-height:1.45;color:var(--ok);font-weight:600}
+@media (max-width:340px){.wres{min-height:4.4em}}
 
 /* Будиночки */
 .houses{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin:12px auto;max-width:560px}
@@ -259,19 +278,19 @@ main{max-width:880px}
 .mc .w{font-size:25px;line-height:1.1;word-break:normal;overflow-wrap:normal;hyphens:none}
 .gmsg{min-height:3em;margin:6px 0 0;text-align:center;font-size:16px;line-height:1.45;color:var(--muted)}
 .party{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;min-height:60px;font-size:21px;font-weight:700;margin:6px 0 0}
-.sky{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:230px;padding:14px 10px 10px;border-radius:18px;background:linear-gradient(#d9e9ee,#f3f7f4);overflow:hidden;align-items:start}
+.sky{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:262px;padding:14px 10px 10px;border-radius:18px;background:linear-gradient(#d9e9ee,#f3f7f4);overflow:hidden;align-items:start}
 .sky:empty{display:flex;align-items:center;justify-content:center;font-size:54px}
 .sky:empty::before{content:"🎈🎈🎈"}
 .bln{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;animation:bob 3s ease-in-out infinite;animation-delay:var(--d);touch-action:manipulation}
-.bbody{position:relative;display:flex;align-items:center;justify-content:center;width:min(100%,150px);height:130px;background:var(--c);border-radius:50% 50% 48% 48%/58% 58% 42% 42%;box-shadow:inset -10px -10px 0 #0002,inset 8px 8px 0 #fff5}
+.bbody{position:relative;display:flex;align-items:center;justify-content:center;width:min(100%,164px);height:164px;background:var(--c);border-radius:50% 50% 48% 48%/58% 58% 42% 42%;box-shadow:inset -10px -10px 0 #0002,inset 8px 8px 0 #fff5}
 .bbody::after{content:"";position:absolute;bottom:-8px;left:50%;margin-left:-7px;border:7px solid transparent;border-bottom:9px solid var(--c);border-top:0}
-.bw{font-weight:800;font-size:20px;line-height:1.1;color:#23304a;text-align:center;background:#fffc;border-radius:10px;padding:2px 6px;max-width:92%;word-break:break-word}
+.bpic{display:block;width:72%;height:72%;margin-bottom:8px;object-fit:contain;background:#fffdf7;border-radius:24px;padding:5px;box-sizing:border-box;pointer-events:none}
 .bstr{display:block;width:2px;height:36px;margin-top:8px;background:#8a8f99}
 .bln.popped{animation:none;pointer-events:none}
 .bln.popped .bbody{animation:swell .16s ease-out forwards}
 .bln.popped .bstr{animation:fadeout .16s forwards}
 .shard{position:absolute;z-index:3;width:16px;height:12px;margin:-6px 0 0 -8px;border-radius:3px 8px 3px 8px;box-shadow:0 0 0 1.5px #0003,inset 2px 2px 0 #fff5;pointer-events:none;animation:shard .5s cubic-bezier(.2,.7,.4,1) forwards}
-.popflash{position:absolute;z-index:4;margin:0;font-style:normal;font-weight:900;font-size:26px;color:var(--berry);text-shadow:0 0 0 #fff,2px 2px 0 #fff,-2px -2px 0 #fff;pointer-events:none;transform:translate(-50%,-50%);animation:popflash .42s ease-out forwards}
+.popflash{position:absolute;z-index:4;margin:0;font-style:normal;font-weight:900;font-size:26px;line-height:1.1;text-align:center;white-space:normal;overflow-wrap:normal;color:var(--berry);text-shadow:0 0 0 #fff,2px 2px 0 #fff,-2px -2px 0 #fff;pointer-events:none;transform:translate(-50%,-50%);animation:popflash .42s ease-out forwards}
 .bln.wrongb .bbody{box-shadow:inset -10px -10px 0 #0002,inset 8px 8px 0 #fff5,0 0 0 4px var(--bad)}
 @keyframes bob{50%{transform:translateY(-9px)}}
 @keyframes swell{60%{transform:scale(1.28)}100%{transform:scale(1.5);opacity:0}}
@@ -284,7 +303,7 @@ main{max-width:880px}
 .key b{color:var(--this-ink)}
 .key ol{margin:6px 0 10px;padding-left:22px}
 .key li{margin:6px 0}
-.bad-good{white-space:nowrap}
+.bad-good{white-space:normal;overflow-wrap:break-word}
 .bad-good s{color:var(--bad)}
 
 @media (max-width:560px){
@@ -295,14 +314,18 @@ main{max-width:880px}
   .hero p.site{font-size:13px}
   .hero .lead{font-size:16px;line-height:1.45}
   .snow{width:112px}
-  .tabs{gap:6px;margin:12px 0 4px}
+  .tabs{gap:5px;margin:12px -2px 4px}
   .tab{min-height:72px;padding:14px 0 6px;border-radius:14px}
   .trophy{font-size:16px}
-  .tab .tn{font-size:12.5px}
+  .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tab{padding-left:4px;padding-right:4px}
+  .tab .tn{font-size:13px;white-space:nowrap}
   .tab .te{font-size:22px}
-  .tab small{font-size:10.5px;letter-spacing:-.3px}
+  .tab small{font-size:13px;letter-spacing:-.2px}
+  .tab small .tl,.tab small .tk{display:none}
+  .tab small .tks{display:block}
   .tab{min-height:90px}
-  .tab .fl{top:-9px;right:-5px;width:19px;height:19px;font-size:11px;line-height:15px}
+  .tab .fl{top:-10px;right:-5px;width:22px;height:22px;font-size:13px;line-height:18px}
   .hh{font-size:24px}
   .dayno{font-size:14px}
   .snowman{width:74px;height:97px}
@@ -352,8 +375,8 @@ main{max-width:880px}
   .grid{grid-template-columns:repeat(3,1fr);gap:8px}
   .mc .w{font-size:21px}
   .gmsg{min-height:4.4em}
-  .sky{grid-template-columns:repeat(2,1fr);height:370px}
-  .bbody{height:120px}
+  .sky{grid-template-columns:repeat(2,1fr);height:452px}
+  .bbody{height:150px;width:min(100%,150px)}
   .party{font-size:19px;min-height:108px}
   .sb .icon.art{height:104px}
   .sb .icon.art.thing{height:68px}
@@ -366,7 +389,10 @@ main{max-width:880px}
   .bslot{font-size:22px;padding:0 4px}
   .sb .tile{min-width:52px;font-size:21px;padding:4px 10px}
   .sbs{grid-template-columns:minmax(0,1fr)}
-  .frame{font-size:21px}
+  .nbook{--nl:38px;font-size:22px;padding-left:46px;padding-right:8px;background:linear-gradient(90deg,transparent 34px,#e4616f 34px,#e4616f 36px,transparent 36px),
+    repeating-linear-gradient(#fffdf4 0,#fffdf4 calc(var(--nl) - 2px),#8fb4e6 calc(var(--nl) - 2px),#8fb4e6 var(--nl));background-color:#fffdf4}
+  .nbook::before{left:8px;background-size:14px 38px}
+  .bpunct{font-size:22px}
   .copy .copyl{font-size:20px}
   .bank figure{width:72px}
   .bank .icon.art{height:56px;max-width:72px}
@@ -423,3 +449,6 @@ main{max-width:880px}
 
 /* вузькі телефони: слова в memory не рвуться посеред слова (360–380 px) */
 @media (max-width:380px){.mc .w{font-size:16px}.mc .face{padding:2px}}
+
+/* 320 px: пояснення помилки — до 3 рядків, сторінка не стрибає */
+@media (max-width:340px){.quiz .q .result,.sb .result{min-height:4.4em}}
